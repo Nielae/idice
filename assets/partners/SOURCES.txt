@@ -1,0 +1,12 @@
+Backer logos on the Home 'Supported by' strip.
+Logos and their order follow 'Co-financiers' Brand Attributions' (Downloads/LOGOS/LOGOS):
+Federal Government of Nigeria, AfDB, AFD, IsDB, Bank of Industry.
+
+fgn-arms.png  from Coat_of_arms_of_Nigeria.svg (1).png
+afdb.png      from AfDB Logos En + Fr 2-02.png
+afd.png       from AFD_logo.png
+isdb.png      from IsDB logo.png
+boi-logo.png  rendered from BOI_Logo_Colour (2).pdf
+
+Each was trimmed to its content and saved at twice its display height (3 December 2026).
+boi.png, afd.svg and isdb.svg are the earlier versions and are no longer used.

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Screen-reader test script | iDICE</title>
+<meta name="description" content="A step-by-step check of the founder journey with TalkBack, VoiceOver and NVDA.">
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<link rel="icon" href="assets/logo/logo-dark.png">
+<link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=185">
+<script src="assets/js/site.js?v=170" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="iDICE home"><picture><source srcset="assets/logo/logo-light.png" media="not all" data-logo-dark><img src="assets/logo/logo-dark.png" width="200" height="52" alt="iDICE: Investment in Digital and Creative Enterprises Programme"></picture></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="funding.html">Funding</a><a href="notes.html#not-built">Programmes</a><a href="how-to-apply.html">How to apply</a><a href="stories.html">Stories</a><a href="notes.html#not-built">About</a><a href="notes.html#not-built">Help</a></nav>
+    <div class="head-end">
+    <button class="set-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings" data-set-btn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.11v5.77C3 17 3 17 5 18.35l5.5 3.18c.83.48 2.18.48 3 0l5.5-3.18c2-1.35 2-1.35 2-3.46V9.11C21 7 21 7 19 5.65l-5.5-3.18c-.82-.48-2.17-.48-3 0L5 5.65C3 7 3 7 3 9.11Z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></button>
+    <div class="set-panel" id="settings" role="dialog" aria-label="Settings" data-set-panel hidden>
+      <form data-settings>
+        <div class="set-top"><p class="set-title">Settings</p><p class="set-sub">Saved in this browser only.</p></div>
+        <div class="set-group">
+        <fieldset class="set-row"><legend>Theme</legend><span class="seg"><label class="seg-opt"><input type="radio" name="theme" value="light"><span data-tip="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">Light</span></span></label><label class="seg-opt"><input type="radio" name="theme" value="dark"><span data-tip="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="currentColor"/></svg><span class="vh">Dark</span></span></label><label class="seg-opt"><input type="radio" name="theme" value="device"><span data-tip="Match device"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor"/></svg><span class="vh">Match device</span></span></label></span></fieldset>
+        <fieldset class="set-row"><legend>Text size</legend><span class="seg"><label class="seg-opt aa aa-s"><input type="radio" name="text" value="small"><span><span class="vh">Small</span></span></label><label class="seg-opt aa"><input type="radio" name="text" value="normal"><span><span class="vh">Normal</span></span></label><label class="seg-opt aa aa-l"><input type="radio" name="text" value="big"><span><span class="vh">BIG</span></span></label></span></fieldset>
+        <div class="set-row"><label for="set-contrast">Contrast</label><span class="set-select"><select id="set-contrast" name="contrast"><button type="button"><selectedcontent></selectedcontent></button><option value="device">Match device</option><option value="standard">Standard</option><option value="more">Higher</option><option value="bw">Black and white</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div>
+        <div class="set-row"><label for="set-cvd">Colour vision</label><span class="set-select"><select id="set-cvd" name="cvd"><button type="button"><selectedcontent></selectedcontent></button><option value="normal">Standard</option><option value="protan">Red-weak</option><option value="deutan">Green-weak</option><option value="tritan">Blue-weak</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div>
+        </div>
+        <div class="set-group">
+        <fieldset class="set-row"><legend>Motion</legend><span class="seg"><label class="seg-opt"><input type="radio" name="motion" value="normal"><span>Normal</span></label><label class="seg-opt"><input type="radio" name="motion" value="reduce"><span>Reduced</span></label></span></fieldset>
+        <fieldset class="set-row"><legend>Headline font</legend><span class="seg"><label class="seg-opt ff-grotesk"><input type="radio" name="font" value="normal"><span>Grotesk</span></label><label class="seg-opt ff-fraunces"><input type="radio" name="font" value="fraunces"><span>Fraunces</span></label></span></fieldset>
+        </div>
+        <div class="set-foot">
+          <button class="set-link" type="reset">Reset all</button>
+          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </form>
+    </div>
+    <a class="btn btn-ink btn-sm head-apply" href="how-to-apply.html#check">Apply</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap" style="padding-top: clamp(28px, 5vw, 64px)">
+    <h1 class="display">Screen-reader test script</h1>
+    <p class="lede">A step-by-step check of the founder journey with a screen reader. Work through it on at least one phone and one computer. Print it and tick each step, or note what you heard instead.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">Before you start</h2></div>
+    <div class="scroll-x"><table class="table">
+      <thead><tr><th scope="col">Device</th><th scope="col">Screen reader</th><th scope="col">Browser</th><th scope="col">How to turn it on</th></tr></thead>
+      <tbody>
+        <tr><td>Android phone</td><td>TalkBack (built in)</td><td>Chrome</td><td>Settings, Accessibility, TalkBack. Swipe right and left to move; double-tap to activate.</td></tr>
+        <tr><td>iPhone</td><td>VoiceOver (built in)</td><td>Safari</td><td>Settings, Accessibility, VoiceOver. Swipe right and left to move; double-tap to activate.</td></tr>
+        <tr><td>Windows computer</td><td>NVDA (free, nvaccess.org)</td><td>Chrome or Edge</td><td>Ctrl + Alt + N. Tab moves between controls; H jumps between headings; Insert + Space switches between reading and typing.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose" style="margin-top: 20px">
+      <p>The exact words differ a little between screen readers: one says <q>toggle button</q>, another <q>switch</q>. A step passes when the meaning is the same and nothing is missing, repeated or read out of order.</p>
+      <p>Note anything that is read twice, skipped, or announced without a name (for example just <q>button</q> or <q>link</q>). Those are the problems this script is looking for.</p>
+    </div>
+  </div>
+</section>
+<section class="section sr-task" id="t1">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">1. Arriving on the site</h2><p class="lede measure">Start on <a href="index.html">Home</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Load the page and listen.</td><td>The page title: <q>Funding for Nigeria's tech and creative founders, iDICE</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Press Tab once (on a phone, swipe right from the top).</td><td><q>Skip to content, link</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>Activate it.</td><td>Reading continues at the main headline, not the menu.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">4</td><td>List the landmarks (NVDA: D; TalkBack and VoiceOver: the landmarks reading control).</td><td>Banner, Main navigation, Main, Content info (the footer). Fund pages also have Breadcrumb.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">5</td><td>List the headings (NVDA: Insert + F7, then Headings).</td><td>One level-1 heading per page. On Home: <q>Funding for Nigeria's Tech and Creative Founders</q>, read as one line, not word by word.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t2">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">2. The header</h2><p class="lede measure">Start on <a href="index.html">Home</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Move to the moon button beside Apply.</td><td><q>Dark mode, toggle button, not pressed</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Activate it.</td><td><q>Pressed</q>. The page turns dark. Activate again to turn it back.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>On a phone, move to the menu button.</td><td><q>Open menu, button, collapsed</q>. Activate it: <q>Close menu, expanded</q>, and the menu links follow.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t3">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">3. The backers strip</h2><p class="lede measure">Start on <a href="index.html">Home</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Move to <q>Supported by</q>.</td><td>A heading, then a list of 5 items: Federal Government of Nigeria, African Development Bank Group, Agence Française de Développement, Islamic Development Bank, Bank of Industry. Each is read once, even though the strip repeats on screen.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Move to the round button beside the heading.</td><td><q>Pause the moving logos, button</q>. Activate it: the strip stops and the button becomes <q>Play the moving logos</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t4">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">4. Founder stories</h2><p class="lede measure">Start on <a href="index.html">Home</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Move into the stories.</td><td><q>Founder stories, carousel</q>. Then three buttons: <q>Previous story</q>, <q>Next story</q> and <q>Pause the stories</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Activate <q>Pause the stories</q>.</td><td>It becomes <q>Play the stories</q>. Moving focus into the stories also holds them still, paused or not.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>Read on into the story.</td><td><q>1 of 5: FreshChain, slide</q>, then the founder's name, quote, valuation and loan. Only the current story is read; hidden stories are skipped.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">4</td><td>Tab to the growth chart.</td><td><q>Valuation by quarter. Use the arrow keys to read each quarter, slider, Q4 2026: ₦1.5bn</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">5</td><td>Press Left Arrow four times (VoiceOver and TalkBack: swipe down while on the slider).</td><td>Each quarter in turn. On the fourth: <q>Q1 2026: ₦640m, the quarter of the iDICE loan</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">6</td><td>Press Home, then End.</td><td><q>Q1 2025: ₦380m</q>, then <q>Q4 2026: ₦1.5bn</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">7</td><td>With the stories paused, activate <q>Next story</q>.</td><td>The new story is announced, for example <q>2 of 5: Medisight Diagnostics</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t5">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">5. Finding funding</h2><p class="lede measure">Start on <a href="funding.html">Funding</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Move through the finder.</td><td>Three groups of choices, each with its question read as the group name.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Pick an answer in each group.</td><td>After each pick, a short update such as <q>3 options fit your answers</q>, without focus moving.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>Pick answers that rule everything out.</td><td><q>No match for those answers</q>, and a link to what to do next.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t6">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">6. A fund page</h2><p class="lede measure">Start on <a href="fund-boi-debt.html">the BOI–iDICE Debt Fund</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Read from the top.</td><td>The breadcrumb (<q>Funding, BOI–iDICE Debt Fund</q>), <q>Applications open</q>, then the headline and the four facts: amount, cost, repayment, breathing space.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Move to <q>See all 18 eligible sectors</q>.</td><td><q>Collapsed</q>. Activate it: <q>expanded</q>, and the sectors are read as a list.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>Move to a question at the bottom, for example <q>How much can I borrow?</q></td><td><q>Collapsed</q>. Activate it and the answer follows.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">4</td><td>On a phone, swipe to the end of the page.</td><td>The bar fixed at the bottom: <q>Free to apply, About 25 minutes, Check if you qualify, link</q>. Nothing it covers is skipped.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t7">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">7. Checking you qualify</h2><p class="lede measure">Start on <a href="how-to-apply.html#check">How to apply</a>. Reload the page between rounds to start clean.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Move to the first question.</td><td>The question, then <q>Yes, radio button</q> and <q>No, radio button</q>, in a group of 2.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Answer Yes to all three.</td><td>After the third: <q>Result: you look eligible. You meet the three basic requirements. Start application is below.</q></td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>Change the second answer to No.</td><td><q>Result: the debt funds are not the right fit yet. The debt funds are for tech and creative businesses only. Other options are below.</q></td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t8">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">8. The document checklist</h2><p class="lede measure">Start on <a href="how-to-apply.html#documents">How to apply</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Move to the first document.</td><td>Its name and <q>checkbox, not checked</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Tick it.</td><td><q>Checked</q>, and soon after: <q>1 of 5 ready</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>Tick the rest.</td><td><q>All 5 ready. You can apply.</q></td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t9">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">9. Leaving for the bank's portal</h2><p class="lede measure">Start on <a href="how-to-apply.html">How to apply</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Answer Yes to the three questions, then activate <q>Start application</q>.</td><td>A page saying you are about to leave for idice.boi.ng, what it is, and what it takes, before anything opens.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section sr-task" id="t10">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">10. Text size and motion</h2><p class="lede measure">Start on <a href="notes.html#settings">the notes page, Test settings</a>.</p></div>
+    <div class="scroll-x"><table class="table sr-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Set Text size to BIG, then visit Home and a fund page.</td><td>Everything is still read in the same order. Nothing is cut off or overlapping on screen.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Set Motion to Reduced, then go to Home.</td><td>The stories stand still and their button reads <q>Play the stories</q>. The logo strip is a still list with no button. Nothing slides or fades.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>Set Contrast to Higher, and Theme to Dark.</td><td>No change to what is read. On screen, every link is underlined.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">4</td><td>Press <q>Reset all settings</q>.</td><td>Back to normal. The strip at the top of each page disappears.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
+        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+      </div>
+      <div>
+        <h2>Funding</h2>
+        <ul>
+          <li><a href="fund-boi-debt.html">BOI–iDICE Debt Fund</a></li>
+          <li><a href="fund-isdb-debt.html">IsDB–iDICE Debt Fund</a></li>
+          <li><a href="fund-founders-lab.html">Startup Bridge</a></li>
+          <li><a href="funding.html">All funding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Applying</h2>
+        <ul>
+          <li><a href="how-to-apply.html">How to apply</a></li>
+          <li><a href="how-to-apply.html#check">Check if you qualify</a></li>
+          <li><a href="how-to-apply.html#documents">What you will need</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@boi.ng</a></li>
+          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="mailto:whistleblowing@afdb.org">Report a concern</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sign-off">iDICE is a programme of the Federal Government of Nigeria implemented by the Bank of Industry and co-financed by the AfDB, AFD, IsDB and BOI.</p>
+    
+    <div class="foot-base">
+      <span>© 2026 iDICE.</span>
+      <a class="proto" href="notes.html">Prototype: see what is sample content</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Fonts, downloaded 2026-12-03 from Google Fonts (fonts.gstatic.com), the same files the site used to load from there.
+  Poppins 400, 500, 600 (Indian Type Foundry). Space Grotesk, variable 300 to 700 (Florian Karsten).
+  Both under the SIL Open Font License 1.1: free to use, embed and serve on a website.
+  Each comes as two files: basic Latin, and Latin-extended (which holds the naira sign).
+
+Fraunces, variable weight 100 to 900 (Undercase Type), downloaded 2026-12-04 from Fontsource on cdn.jsdelivr.net
+  (fontsource/fonts/fraunces:vf, latin-wght-normal and latin-ext-wght-normal), a mirror of Google Fonts.
+  SIL Open Font License 1.1. On test as the headline font; the Test setting "Headline font" switches back to Space Grotesk.
+
+Icons (in assets/icons/ui), downloaded 2026-12-03 from cdn.jsdelivr.net:
+  Iconsax "linear" set, @rah-emil/iconsax 1.0.0 (MIT licence): arrow-right, brush, cpu, document-text, export-3,
+  gallery, info-circle, monitor, more, shield-tick, sms, tick-circle.
+  Phosphor Icons, @phosphor-icons/core 2.1.1 (MIT licence): check-bold.

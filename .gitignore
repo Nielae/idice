@@ -1,0 +1,9 @@
+# Local Vercel link and any env/token files the Vercel CLI may write
+.vercel/
+.env
+.env.*
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

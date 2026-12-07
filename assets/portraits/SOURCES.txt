@@ -1,0 +1,25 @@
+Founder portrait placeholders. Stock photographs from Pexels, used under the Pexels licence.
+The people shown are models, not iDICE founders. Replace before anything goes public.
+
+founder-hero.jpg  https://www.pexels.com/photo/confident-young-nurse-in-hijab-with-stethoscope-30722675/   by "creative photographer"
+founder-1.jpg     https://www.pexels.com/photo/confident-female-doctor-with-stethoscope-portrait-30722678/  by "creative photographer"
+founder-2.jpg     https://www.pexels.com/photo/confident-man-holding-laptop-in-studio-setting-32071844/     by McFollis
+founder-3.jpg     https://www.pexels.com/photo/woman-standing-beside-plants-in-tilt-shift-lens-6508949/     by Tima Miroshnichenko
+
+Downloaded 2 December 2026, 1600 px wide.
+
+amina-bello.jpg   a 4:5 crop (1440 x 1800) of portrait-young-muslim-woman-wearing-hijab-looking-camera.jpg
+                  https://www.magnific.com/free-photo/portrait-young-muslim-woman-wearing-hijab-looking-camera_20269031.htm   by prostooleh
+                  Magnific free licence: attribution required. Credited in Home's footer.
+                  Added 3 December 2026; the original 6720 x 4480 file is kept beside it.
+
+founder-4.jpg     a 4:5 crop (1440 x 1800) of young-african-dressmaker-woman-sews-clothes-sewing-machine-tailor-office-black-seamstress-women.jpg
+                  https://www.magnific.com/free-photo/young-african-dressmaker-woman-sews-clothes-sewing-machine-tailor-office-black-seamstress-women_26152868.htm   by ASphotofamily
+                  Magnific free licence: attribution required. Credited in Home's footer.
+founder-5.jpg     a 4:5 crop (1440 x 1800) of african-man-traditional-clothes-glasses-sitting-laptop-outdoor-caffe-with-mobile-phone.jpg
+                  https://www.magnific.com/free-photo/african-man-traditional-clothes-glasses-sitting-laptop-outdoor-caffe-with-mobile-phone_27685574.htm   by ASphotofamily
+                  Magnific free licence: attribution required. Credited in Home's footer.
+                  Added 4 December 2026; the original 4256 x 2832 files are kept beside them.
+
+Reframed 4 December 2026 so each face sits in the upper third: amina-bello.jpg, founder-4.jpg and founder-5.jpg
+recropped from their originals; founder-2-crop.jpg is a new 4:5 crop of founder-2.jpg (used for Kola).

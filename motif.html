@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Multi-colour motif lab | iDICE</title>
+<meta name="description" content="Experiments with the iDICE logo's colours as a quiet motif: lines, a loader, a swirl and small marks.">
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<link rel="icon" href="assets/logo/logo-dark.png">
+<link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=185">
+<script src="assets/js/site.js?v=170" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="iDICE home"><picture><source srcset="assets/logo/logo-light.png" media="not all" data-logo-dark><img src="assets/logo/logo-dark.png" width="200" height="52" alt="iDICE: Investment in Digital and Creative Enterprises Programme"></picture></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="funding.html">Funding</a><a href="notes.html#not-built">Programmes</a><a href="how-to-apply.html">How to apply</a><a href="stories.html">Stories</a><a href="notes.html#not-built">About</a><a href="notes.html#not-built">Help</a></nav>
+    <div class="head-end">
+    <button class="set-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings" data-set-btn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.11v5.77C3 17 3 17 5 18.35l5.5 3.18c.83.48 2.18.48 3 0l5.5-3.18c2-1.35 2-1.35 2-3.46V9.11C21 7 21 7 19 5.65l-5.5-3.18c-.82-.48-2.17-.48-3 0L5 5.65C3 7 3 7 3 9.11Z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></button>
+    <div class="set-panel" id="settings" role="dialog" aria-label="Settings" data-set-panel hidden>
+      <form data-settings>
+        <div class="set-top"><p class="set-title">Settings</p><p class="set-sub">Saved in this browser only.</p></div>
+        <div class="set-group">
+        <fieldset class="set-row"><legend>Theme</legend><span class="seg"><label class="seg-opt"><input type="radio" name="theme" value="light"><span data-tip="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">Light</span></span></label><label class="seg-opt"><input type="radio" name="theme" value="dark"><span data-tip="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="currentColor"/></svg><span class="vh">Dark</span></span></label><label class="seg-opt"><input type="radio" name="theme" value="device"><span data-tip="Match device"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor"/></svg><span class="vh">Match device</span></span></label></span></fieldset>
+        <fieldset class="set-row"><legend>Text size</legend><span class="seg"><label class="seg-opt aa aa-s"><input type="radio" name="text" value="small"><span><span class="vh">Small</span></span></label><label class="seg-opt aa"><input type="radio" name="text" value="normal"><span><span class="vh">Normal</span></span></label><label class="seg-opt aa aa-l"><input type="radio" name="text" value="big"><span><span class="vh">BIG</span></span></label></span></fieldset>
+        <div class="set-row"><label for="set-contrast">Contrast</label><span class="set-select"><select id="set-contrast" name="contrast"><button type="button"><selectedcontent></selectedcontent></button><option value="device">Match device</option><option value="standard">Standard</option><option value="more">Higher</option><option value="bw">Black and white</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div>
+        <div class="set-row"><label for="set-cvd">Colour vision</label><span class="set-select"><select id="set-cvd" name="cvd"><button type="button"><selectedcontent></selectedcontent></button><option value="normal">Standard</option><option value="protan">Red-weak</option><option value="deutan">Green-weak</option><option value="tritan">Blue-weak</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div>
+        </div>
+        <div class="set-group">
+        <fieldset class="set-row"><legend>Motion</legend><span class="seg"><label class="seg-opt"><input type="radio" name="motion" value="normal"><span>Normal</span></label><label class="seg-opt"><input type="radio" name="motion" value="reduce"><span>Reduced</span></label></span></fieldset>
+        <fieldset class="set-row"><legend>Headline font</legend><span class="seg"><label class="seg-opt ff-grotesk"><input type="radio" name="font" value="normal"><span>Grotesk</span></label><label class="seg-opt ff-fraunces"><input type="radio" name="font" value="fraunces"><span>Fraunces</span></label></span></fieldset>
+        </div>
+        <div class="set-foot">
+          <button class="set-link" type="reset">Reset all</button>
+          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </form>
+    </div>
+    <a class="btn btn-ink btn-sm head-apply" href="how-to-apply.html#check">Apply</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap seq" style="padding-top: clamp(28px, 5vw, 64px)">
+    <h1 class="display" data-sk>Multi-colour motif lab</h1>
+    <p class="lede" data-sk>The logo's colours as a quiet thread through the site: hairlines, a loader, the swirl and a few small marks. An experiment, not yet on any page.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">How it is used</h2></div>
+    <div class="lab-rules">
+  <p><b>Lines, rings and dots only</b>Never on text, never behind words, never filling a button.</p>
+  <p><b>One appearance per view</b>Like the one orange action: if a screen already has one, the next idea waits.</p>
+  <p><b>Never carries meaning</b>Status stays green and grey with a word and a shape; the spectrum is decoration, marked aria-hidden.</p>
+  <p><b>Thin and small</b>Hairlines of 2 to 4px, rings up to 48px, dots of 6px.</p>
+</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2 class="h1">The assets</h2><p class="lede measure">Each is a live CSS piece and, where useful, an SVG file in assets/motif.</p></div>
+    <ul class="lab-rows"><li class="lab-row">
+  <div><h3 class="h3">The spectrum</h3><p>The logo's own colours, ordered once round the colour wheel: yellow to sky. Every asset below uses these seven, in this order.</p><p class="small">There is no green in the logo, so the order skips it: gradients run bright all the way through instead of turning muddy in the middle.</p></div>
+  <div class="lab-spec"><div class="lab-palette"><div><i style="background:var(--mc-1)"></i><b>Yellow</b><span>#FBB721</span></div><div><i style="background:var(--mc-2)"></i><b>Orange</b><span>#F57E1F</span></div><div><i style="background:var(--mc-3)"></i><b>Orange-red</b><span>#EE5123</span></div><div><i style="background:var(--mc-4)"></i><b>Magenta</b><span>#E53265</span></div><div><i style="background:var(--mc-5)"></i><b>Violet</b><span>#7A1EC4</span></div><div><i style="background:var(--mc-6)"></i><b>Blue</b><span>#3A7CF0</span></div><div><i style="background:var(--mc-7)"></i><b>Sky</b><span>#3AA8F0</span></div></div><span class="mc-line" style="--h: 6px" aria-hidden="true"></span></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">The swirl, in the spectrum</h3><p>Home's hero swirl with one gradient running across all 47 strands. Shown beside today's orange swirl.</p><p class="small">The tinted version mixes each colour 42% toward white, so it sits back on the warm page the way the orange one does; the full-strength one is for a dark band or a 404 page.</p></div>
+  <div class="lab-spec"><div class="lab-swirl">
+  <figure><div class="lab-frame"><img src="assets/swirl.svg" alt="" width="626" height="280"></div><figcaption>Today: orange</figcaption></figure>
+  <figure><div class="lab-frame"><img src="assets/motif/swirl-tint.svg" alt="" width="626" height="280"></div><figcaption>Spectrum, tinted (for Home)</figcaption></figure>
+  <figure><div class="lab-frame is-dark"><img src="assets/motif/swirl-spectrum.svg" alt="" width="626" height="280"></div><figcaption>Spectrum, full strength</figcaption></figure>
+</div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Line: hard colours</h3><p>Seven equal blocks, like the bar on every page of the brand guide. As a 3px rule along the very top of each page, or where the dark closing band meets the page.</p><p class="small">Hard stops read as a deliberate mark, a signature; keep it to one per page.</p></div>
+  <div class="lab-spec"><span class="cap">2px</span><span class="mc-line is-hard" aria-hidden="true"></span>
+<span class="cap">4px</span><span class="mc-line is-hard" style="--h: 4px" aria-hidden="true"></span>
+<div class="lab-frame is-mock"><div class="mc-line is-hard" style="--h: 3px" aria-hidden="true"></div><div class="lab-mockhead"><span>iDICE</span><span>Apply</span></div></div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Line: gradient</h3><p>The same seven colours blended. For anything that shows travel or progress: the line between the steps of applying, a scroll-progress hairline, a link underline as it draws in.</p><p class="small">Blended reads as motion and continuity, hard reads as identity: that split decides which line goes where.</p></div>
+  <div class="lab-spec"><span class="cap">2px</span><span class="mc-line" aria-hidden="true"></span>
+<span class="cap">4px</span><span class="mc-line" style="--h: 4px" aria-hidden="true"></span></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Loader: ring</h3><p>For a wait the founder should see: the eligibility check thinking, a fund page loading on a slow connection, a button that is sending.</p><p class="small">Soft at both ends: it fades in over 400ms on the site's soft curve and settles from 0.92. The gradient arc chases round: its head runs ahead as it grows, then its tail catches up, so it only ever moves forward and completes a full turn each cycle. The hard ring eases into and out of each turn. With reduced motion it stops turning and breathes in opacity instead.</p></div>
+  <div class="lab-spec"><div class="lab-rings">
+  <div class="lab-frame"><span class="mc-ring is-gradient" style="--s: 20px; --t: 2.5px" role="status" aria-label="Loading"></span><span class="mc-ring is-gradient" role="status" aria-label="Loading"></span><span class="mc-ring is-gradient" style="--s: 48px; --t: 4px" role="status" aria-label="Loading"></span></div>
+  <div class="lab-frame"><span class="mc-ring is-hard" style="--s: 20px; --t: 2.5px" role="status" aria-label="Loading"></span><span class="mc-ring is-hard" role="status" aria-label="Loading"></span><span class="mc-ring is-hard" style="--s: 48px; --t: 4px" role="status" aria-label="Loading"></span></div>
+  <div class="lab-frame is-dark"><span class="mc-ring is-gradient" role="status" aria-label="Loading"></span><span class="mc-ring is-hard" role="status" aria-label="Loading"></span></div>
+</div>
+<div><a class="btn btn-ghost" href="#" onclick="return false" aria-disabled="true"><span class="mc-ring is-gradient" style="--s: 18px; --t: 2.5px" aria-hidden="true"></span>Checking your answers</a></div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Loader: five dots</h3><p>For a quiet wait inside text or a small space: a line saying the portal is opening, a list still loading, a search result on its way.</p><p class="small">The dots rise 4px and brighten in turn, 90ms apart, so a small wave runs left to right every 1.2s. With reduced motion they only brighten in turn.</p></div>
+  <div class="lab-spec"><div class="lab-rings"><div class="lab-frame"><span class="mc-dots is-loading" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i></span></div><div class="lab-frame is-dark"><span class="mc-dots is-loading" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i></span></div><p style="margin:0; display:flex; align-items:center; gap:12px">Opening the Bank of Industry portal <span class="mc-dots is-loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p></div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Earmark for titles</h3><p>A short gradient bar above a title, 40px by 3px with rounded ends. Now on every page title and section title across the site (not the fund pages, where the status leads, and not headings inside a section).</p><p class="small">A mark rather than a label, so the heading still speaks for itself. Shown at the three heading sizes; one per view, like the rest of the motif.</p></div>
+  <div class="lab-spec"><div class="lab-frame" style="padding: 28px 28px 30px; display: grid; gap: 34px"><p class="display mc-earmark" style="font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem)">Founders iDICE has backed</p><p class="h1 mc-earmark">Open for applications now</p><p class="h3 mc-earmark">What you will need</p></div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Five dots</h3><p>A small mark where a section or story ends: under the last paragraph of a founder's story, or before the footer.</p><p class="small">Five of the seven colours, 6px each. Small enough to be punctuation.</p></div>
+  <div class="lab-spec"><div><span class="mc-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></div>
+</li></ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2 class="h1">Woven into what is already there</h2><p class="lede measure">Small changes to elements the site already has, each live below.</p></div>
+    <ul class="lab-rows"><li class="lab-row">
+  <div><h3 class="h3">Countdown ring on the founder carousel</h3><p>The ring on each founder's photo already counts down to the next story. It could sweep round in the spectrum instead of white.</p><p class="small">It is already there and already moving; changing its colour adds the motif without adding a thing.</p></div>
+  <div class="lab-spec"><div class="lab-frame" style="display:grid; place-items:center; min-height:96px"><span class="mc-count" aria-hidden="true"></span></div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Link underline that draws in</h3><p>Text links keep their plain underline; on hover the spectrum draws across beneath it from the left in 420ms.</p><p class="small">Only on hover with a mouse, and only 2px tall, so reading is never touched.</p></div>
+  <div class="lab-spec"><p style="max-width:none">Read the <a class="mc-link" href="#" onclick="return false">full guide to applying</a> before you start.</p></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">The route between the steps of applying</h3><p>On Home and the fund pages, the line joining step 1 to step 4 becomes the gradient: it reads as the way from here to the money.</p><p class="small">The step dots stay neutral, so no colour seems to mean a status.</p></div>
+  <div class="lab-spec"><div class="lab-frame"><div class="lab-steps"><span><b>1</b>Check</span><span><b>2</b>Gather</span><span><b>3</b>Apply</span><span><b>4</b>Decision</span></div></div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Scroll progress under the header</h3><p>A 2px hairline beneath the sticky header that fills as you read a long page: How to apply, a story, Help. Scroll inside the box.</p><p class="small">Shows how much is left, which is useful on a long guide; absent on short pages.</p></div>
+  <div class="lab-spec"><div class="lab-scroll" tabindex="0" aria-label="Scrolling example"><div class="lab-mockhead"><span>How to apply</span><span>Apply</span><span class="mc-progress" aria-hidden="true"></span></div><p>Paragraph 1 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 2 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 3 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 4 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 5 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 6 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 7 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 8 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 9 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 10 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 11 of a long guide. Scroll to see the line under the header fill.</p><p>Paragraph 12 of a long guide. Scroll to see the line under the header fill.</p></div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">The main button's glow</h3><p>Now on every main button: the glossy orange face stays, and the soft glow under it is the spectrum instead of orange.</p><p class="small">Replaces a shadow rather than adding one, so the Three Shadows rule still holds.</p></div>
+  <div class="lab-spec"><div style="padding: 10px 0 16px"><a class="btn btn-main" href="#" onclick="return false">Find your funding</a></div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">The closing band's top edge</h3><p>The dark band at the foot of every page opens with a 3px hard-colour rule.</p><p class="small">It frames the one dark region the design allows, and echoes the guide's bar without colouring a single word.</p></div>
+  <div class="lab-spec"><div class="lab-close"><span class="mc-line is-hard" style="--h: 3px" aria-hidden="true"></span>Ready when you are.</div></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">A figure's underline</h3><p>A key amount, such as a fund's range, gets a 2px gradient line under it rather than colour in the digits.</p><p class="small">The number stays ink, at full contrast; the line only says this figure matters. Use on one figure per page at most.</p></div>
+  <div class="lab-spec"><span class="lab-figure"><span>₦10m – ₦1bn</span><span class="mc-line" aria-hidden="true"></span></span></div>
+</li><li class="lab-row">
+  <div><h3 class="h3">Loading skeleton</h3><p>The grey placeholder shown on a slow connection keeps its shimmer; the moving highlight carries a breath of magenta and blue.</p><p class="small">Only the highlight, mixed 18% into the existing grey. Most visitors will never see it.</p></div>
+  <div class="lab-spec"><div class="lab-pair"><span class="mc-skel" style="height: 18px"></span><span class="mc-skel" style="height: 18px; width: 70%"></span></div><span class="mc-skel" style="height: 44px; width: 60%"></span></div>
+</li></ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2 class="h1">Beyond this prototype</h2><p class="lede measure">Ideas that need tools, people or files this prototype doesn't have.</p></div>
+    <ul class="lab-list">
+  <li><b>An animated logo build</b> for the first visit or a video sting: the map pieces arrive in the spectrum's order, then settle. Needs a motion tool (After Effects to Lottie) and the logo's source vector, not the PNG we have.</li>
+  <li><b>Founder photography with a spectrum light leak</b>: real shoots where a coloured gel or prism throws a soft band of the colours across the frame. A photographer's job; it can't be faked honestly in code.</li>
+  <li><b>Social cards</b> for sharing a fund or a story: the headline in ink on white, the hard-colour bar along the foot. I could make these as images next.</li>
+  <li><b>A favicon that becomes the ring</b> while the portal hand-off waits. Needs testing across browsers, which this prototype can't do.</li>
+  <li><b>The emblem as a 3D or printed object</b>: lanyards, event backdrops, a desk sign at an ICE Centre, with the swirl at full strength.</li>
+  <li><b>Email headers</b> for application confirmations, with the hard bar as an image, since email clients drop CSS gradients.</li>
+</ul>
+    <div style="margin-top: 40px"><span class="mc-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
+        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+      </div>
+      <div>
+        <h2>Funding</h2>
+        <ul>
+          <li><a href="fund-boi-debt.html">BOI–iDICE Debt Fund</a></li>
+          <li><a href="fund-isdb-debt.html">IsDB–iDICE Debt Fund</a></li>
+          <li><a href="fund-founders-lab.html">Startup Bridge</a></li>
+          <li><a href="funding.html">All funding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Applying</h2>
+        <ul>
+          <li><a href="how-to-apply.html">How to apply</a></li>
+          <li><a href="how-to-apply.html#check">Check if you qualify</a></li>
+          <li><a href="how-to-apply.html#documents">What you will need</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@boi.ng</a></li>
+          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="mailto:whistleblowing@afdb.org">Report a concern</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sign-off">iDICE is a programme of the Federal Government of Nigeria implemented by the Bank of Industry and co-financed by the AfDB, AFD, IsDB and BOI.</p>
+    
+    <div class="foot-base">
+      <span>© 2026 iDICE.</span>
+      <a class="proto" href="notes.html">Prototype: see what is sample content</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

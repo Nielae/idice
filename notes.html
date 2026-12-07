@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Prototype notes | iDICE</title>
+<meta name="description" content="What this prototype covers, what is sample content, and how to see every state.">
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<link rel="icon" href="assets/logo/logo-dark.png">
+<link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=185">
+<script src="assets/js/site.js?v=170" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="iDICE home"><picture><source srcset="assets/logo/logo-light.png" media="not all" data-logo-dark><img src="assets/logo/logo-dark.png" width="200" height="52" alt="iDICE: Investment in Digital and Creative Enterprises Programme"></picture></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="funding.html">Funding</a><a href="notes.html#not-built">Programmes</a><a href="how-to-apply.html">How to apply</a><a href="stories.html">Stories</a><a href="notes.html#not-built">About</a><a href="notes.html#not-built">Help</a></nav>
+    <div class="head-end">
+    <button class="set-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings" data-set-btn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.11v5.77C3 17 3 17 5 18.35l5.5 3.18c.83.48 2.18.48 3 0l5.5-3.18c2-1.35 2-1.35 2-3.46V9.11C21 7 21 7 19 5.65l-5.5-3.18c-.82-.48-2.17-.48-3 0L5 5.65C3 7 3 7 3 9.11Z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></button>
+    <div class="set-panel" id="settings" role="dialog" aria-label="Settings" data-set-panel hidden>
+      <form data-settings>
+        <div class="set-top"><p class="set-title">Settings</p><p class="set-sub">Saved in this browser only.</p></div>
+        <div class="set-group">
+        <fieldset class="set-row"><legend>Theme</legend><span class="seg"><label class="seg-opt"><input type="radio" name="theme" value="light"><span data-tip="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">Light</span></span></label><label class="seg-opt"><input type="radio" name="theme" value="dark"><span data-tip="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="currentColor"/></svg><span class="vh">Dark</span></span></label><label class="seg-opt"><input type="radio" name="theme" value="device"><span data-tip="Match device"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor"/></svg><span class="vh">Match device</span></span></label></span></fieldset>
+        <fieldset class="set-row"><legend>Text size</legend><span class="seg"><label class="seg-opt aa aa-s"><input type="radio" name="text" value="small"><span><span class="vh">Small</span></span></label><label class="seg-opt aa"><input type="radio" name="text" value="normal"><span><span class="vh">Normal</span></span></label><label class="seg-opt aa aa-l"><input type="radio" name="text" value="big"><span><span class="vh">BIG</span></span></label></span></fieldset>
+        <div class="set-row"><label for="set-contrast">Contrast</label><span class="set-select"><select id="set-contrast" name="contrast"><button type="button"><selectedcontent></selectedcontent></button><option value="device">Match device</option><option value="standard">Standard</option><option value="more">Higher</option><option value="bw">Black and white</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div>
+        <div class="set-row"><label for="set-cvd">Colour vision</label><span class="set-select"><select id="set-cvd" name="cvd"><button type="button"><selectedcontent></selectedcontent></button><option value="normal">Standard</option><option value="protan">Red-weak</option><option value="deutan">Green-weak</option><option value="tritan">Blue-weak</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div>
+        </div>
+        <div class="set-group">
+        <fieldset class="set-row"><legend>Motion</legend><span class="seg"><label class="seg-opt"><input type="radio" name="motion" value="normal"><span>Normal</span></label><label class="seg-opt"><input type="radio" name="motion" value="reduce"><span>Reduced</span></label></span></fieldset>
+        <fieldset class="set-row"><legend>Headline font</legend><span class="seg"><label class="seg-opt ff-grotesk"><input type="radio" name="font" value="normal"><span>Grotesk</span></label><label class="seg-opt ff-fraunces"><input type="radio" name="font" value="fraunces"><span>Fraunces</span></label></span></fieldset>
+        </div>
+        <div class="set-foot">
+          <button class="set-link" type="reset">Reset all</button>
+          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </form>
+    </div>
+    <a class="btn btn-ink btn-sm head-apply" href="how-to-apply.html#check">Apply</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap" style="padding-top: clamp(28px, 5vw, 64px)">
+    <h1 class="display">Prototype notes</h1>
+    <p class="lede">This is a working prototype of the core founder journey for the new idice.ng. It is not the live site. This page lists what is real, what is sample content, and how to see every state.</p>
+  </div>
+</section>
+
+<section class="section" id="settings">
+  <div class="wrap">
+    <div class="head"><h2 class="h1">Test settings</h2>
+      <p class="lede measure">Change how the whole prototype looks in this browser, to see how it holds up. Your choice stays until you reset it, and a strip at the top of every page reminds you it is on.</p></div>
+    <form class="settings" data-settings>
+      <fieldset class="setting"><legend>Text size</legend>
+        <p class="setting-note">BIG doubles every piece of text, the most a website must cope with under WCAG. Nothing should overlap or be cut off.</p>
+        <div class="chips"><label class="chip"><input type="radio" name="text" value="small"><span>Small</span></label><label class="chip"><input type="radio" name="text" value="normal"><span>Normal</span></label><label class="chip"><input type="radio" name="text" value="big"><span>BIG</span></label></div>
+      </fieldset>
+      <fieldset class="setting"><legend>Theme</legend>
+        <p class="setting-note">Light is the default. Dark is remembered once chosen. Every setting here is also in the settings menu (the gear at the top right of every page). Device follows this computer or phone.</p>
+        <div class="chips"><label class="chip"><input type="radio" name="theme" value="light"><span>Light</span></label><label class="chip"><input type="radio" name="theme" value="dark"><span>Dark</span></label><label class="chip"><input type="radio" name="theme" value="device"><span>Device</span></label></div>
+      </fieldset>
+      <fieldset class="setting"><legend>Contrast</legend>
+        <p class="setting-note">Higher makes all text darker (lighter in the dark theme), lines and outlines stronger, and underlines every link. Black and white is higher contrast with every colour taken out: pure black on white (white on black in the dark theme), photos and the swirl in greyscale. Device follows the contrast setting of this computer or phone.</p>
+        <div class="chips"><label class="chip"><input type="radio" name="contrast" value="device"><span>Device</span></label><label class="chip"><input type="radio" name="contrast" value="standard"><span>Standard</span></label><label class="chip"><input type="radio" name="contrast" value="more"><span>Higher</span></label><label class="chip"><input type="radio" name="contrast" value="bw"><span>Black and white</span></label></div>
+        <h3 class="h3" style="margin-top: 28px">Colour vision</h3>
+        <p class="setting-note">Swaps the colours that carry meaning (status labels, ticks, errors and notices) for ones that stay easy to tell apart with red-weak, green-weak or blue-weak colour vision, and re-tunes the multicolour spectrum (the swirls, rings, lines and title marks) so its neighbouring colours stay distinct. Photos and the logo are left as they are.</p>
+        <div class="chips"><label class="chip"><input type="radio" name="cvd" value="normal"><span>Standard</span></label><label class="chip"><input type="radio" name="cvd" value="protan"><span>Red-weak (protan)</span></label><label class="chip"><input type="radio" name="cvd" value="deutan"><span>Green-weak (deutan)</span></label><label class="chip"><input type="radio" name="cvd" value="tritan"><span>Blue-weak (tritan)</span></label></div>
+      </fieldset>
+      <fieldset class="setting"><legend>Motion</legend>
+        <p class="setting-note">Reduced turns off movement, as for someone who has asked their device for less motion.</p>
+        <div class="chips"><label class="chip"><input type="radio" name="motion" value="normal"><span>Normal</span></label><label class="chip"><input type="radio" name="motion" value="reduce"><span>Reduced</span></label></div>
+      </fieldset>
+      <fieldset class="setting"><legend>Headline font</legend>
+        <p class="setting-note">A font test. Space Grotesk is the default for big headlines; switch to Fraunces to compare the same page both ways. Everything else stays in Poppins.</p>
+        <div class="chips"><label class="chip"><input type="radio" name="font" value="normal"><span>Space Grotesk</span></label><label class="chip"><input type="radio" name="font" value="fraunces"><span>Fraunces</span></label></div>
+      </fieldset>
+      <button class="btn btn-ghost" type="reset" data-settings-reset>Reset all settings</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2 class="h1">The journey to test</h2></div>
+    <ol class="steps">
+      <li><h3 class="h3"><a href="index.html">Home</a></h3><p>Tap “Find your funding”.</p></li>
+      <li><h3 class="h3"><a href="funding.html">Funding</a></h3><p>Answer the three questions, then open a fund.</p></li>
+      <li><h3 class="h3"><a href="fund-boi-debt.html">Fund page</a></h3><p>Read the terms, then tap “Check if you qualify”.</p></li>
+      <li><h3 class="h3"><a href="how-to-apply.html">How to apply</a></h3><p>Pass the check, then start the application. It ends at the <a href="handoff.html">hand-off</a>.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="states">
+  <div class="wrap">
+    <div class="head"><h2 class="h1">Every state, and where to see it</h2></div>
+    <div class="scroll-x"><table class="table">
+      <thead><tr><th>State</th><th>How to see it</th></tr></thead>
+      <tbody>
+        <tr><td>Loading skeleton</td><td>Add <b>?loading=slow</b> to any page: <a href="index.html?loading=slow">Home</a>, <a href="funding.html?loading=slow">Funding</a>, <a href="fund-boi-debt.html?loading=slow">Fund page</a>, <a href="how-to-apply.html?loading=slow">How to apply</a>. On the live site it appears only if a page takes longer than 150 ms.</td></tr>
+        <tr><td>Fund open</td><td><a href="fund-boi-debt.html">BOI–iDICE Debt Fund</a> and <a href="fund-isdb-debt.html">IsDB–iDICE Debt Fund</a></td></tr>
+        <tr><td>Fund closed, with “tell me when it opens”</td><td><a href="fund-founders-lab.html">Startup Bridge: Founders Lab</a>. See the <a href="fund-founders-lab.html?notify=error">error</a> and the <a href="fund-founders-lab.html?notify=sent">confirmation</a>, or send the form yourself.</td></tr>
+        <tr><td>Finder: no match</td><td><a href="funding.html?sector=other#finder">Funding, with “Something else” chosen</a></td></tr>
+        <tr><td>Finder: one result</td><td><a href="funding.html?sector=tech&stage=idea&need=grant#finder">Tech, an idea, training and a grant</a></td></tr>
+        <tr><td>Eligibility: qualifies, and does not</td><td><a href="how-to-apply.html?check=yes#check">Qualifies</a> and <a href="how-to-apply.html?check=no#check">does not qualify</a>. Or answer the questions yourself.</td></tr>
+        <tr><td>Documents checklist</td><td><a href="how-to-apply.html#documents">How to apply</a>. Tick the boxes to fill the bar.</td></tr>
+        <tr><td>Mobile menu and fixed Apply bar</td><td>Open any page on a phone, or narrow the browser window.</td></tr>
+        <tr><td>On-load animation off</td><td>Turn on “reduce motion” on your device. Movement stops and fades remain.</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="block">
+      <h3 class="h2" style="margin-bottom: 20px">Status and buttons</h3>
+      <div class="row"><span class="status open">Open</span><span class="status closing">Closing on 14 March</span><span class="status closed">Closed</span><span class="status upcoming">Upcoming</span></div>
+      <div class="row" style="margin-top: 20px"><a class="btn btn-main" href="#states">Main action <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ink" href="#states">Second action</a><a class="btn btn-ghost" href="#states">Quiet action</a><button class="btn" disabled>Disabled</button><a class="textlink" href="#states"><span>Text link</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div>
+      <p class="small quiet" style="margin-top: 14px">“Closing on” is shown here as a state only. No live fund has a closing date at present.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sample">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h1">What is sample content</h2>
+      <p class="lede measure">These were invented so the prototype reads as real. Replace each one before anything goes public.</p>
+    </div>
+    <div class="scroll-x"><table class="table">
+      <thead><tr><th>Sample item</th><th>Where it appears</th><th>What is needed</th></tr></thead>
+      <tbody>
+        <tr><td>Five founders, their businesses, quotes, amounts, valuations and growth charts (Chidinma Okafor, Amina Bello, Tunde Adeyemi, Zainab Yusuf, Emeka Nwosu)</td><td>Home, Stories, the five story pages</td><td>Real funded founders who agree to be featured, with figures they confirm</td></tr>
+        <tr><td>The five founders’ stories, about 250 words each</td><td>The five story pages</td><td>Interviews with real founders, written up and approved by them</td></tr>
+        <tr><td>Nineteen more founders, their businesses, states, funds, amounts and years</td><td>Stories</td><td>The programme’s list of funded businesses, and each founder’s consent to be listed</td></tr>
+        <tr><td>“Results to 30 November 2026. Source: Bank of Industry programme records.”</td><td>Stories</td><td>The real date and source of the results</td></tr>
+        <tr><td>Founder photographs</td><td>Home, Stories, the five story pages</td><td>These are stock photographs of models from Pexels and Magnific, not iDICE founders. Sources are listed in assets/portraits/SOURCES.txt. Replace them with real founders</td></tr>
+        <tr><td>Results: 412 businesses, ₦38.6bn, 31 states, 9,800 jobs</td><td>Home, Stories</td><td>Real results to date, with a source and date</td></tr>
+        <tr><td>Timings: 25 minutes, 10, 30 and 14 working days</td><td>Home, Fund page, How to apply, Hand-off</td><td>The bank's real timings for each stage</td></tr>
+        <tr><td>The five documents</td><td>Fund page, How to apply, Hand-off</td><td>The bank's real document list for each fund</td></tr>
+        <tr><td>“It is already trading and can show it is growing”</td><td>Fund page, eligibility check</td><td>The exact eligibility rules</td></tr>
+        <tr><td>“You can save your application”, the confirmation email and reference number</td><td>Fund page, How to apply, Hand-off</td><td>Confirmation of how the portal behaves</td></tr>
+        <tr><td>“We reply within 2&nbsp;working days”</td><td>Contact blocks</td><td>The live site makes this promise on its contact form. Confirm it holds for email and phone</td></tr>
+        <tr><td>“Partners to be listed” for DICE equity funds</td><td>Funding</td><td>How founders reach the partner fund managers</td></tr>
+        <tr><td>The checklist PDF</td><td>How to apply</td><td>The file itself. The link comes here for now</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small quiet" style="margin-top: 16px">Fund names, amounts, interest rate, repayment terms, partner banks, backers and contact details were taken from idice.ng on 1 December 2026.</p>
+  </div>
+</section>
+
+<section class="section" id="photos">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h1">Replacing the photos</h2>
+      <p class="lede measure">Stock photographs are in place for now. To replace one, save the new photo into the <b>assets/portraits</b> folder under the name below, then run <b>tools/prototype/make_photos.py</b>, <b>carousel_stories.py</b> and <b>build_proto.py</b>. The first makes the small web copies the pages actually load.</p>
+    </div>
+    <div class="scroll-x"><table class="table">
+      <thead><tr><th>File name</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>founder-3-crop.jpg</td><td>Founder stories: FreshChain</td></tr>
+        <tr><td>amina-bello.jpg</td><td>Founder stories: Medisight Diagnostics. A 4:5 crop of portrait-young-muslim-woman-wearing-hijab-looking-camera.jpg (Magnific. Its free licence asks for a credit; the footer credit was removed at the owner's request on 4 December, so this photo needs a paid licence or a replacement before anything goes public)</td></tr>
+        <tr><td>founder-2-crop.jpg</td><td>Founder stories: Kola Animation Studio. A 4:5 crop of founder-2.jpg</td></tr>
+        <tr><td>founder-4.jpg</td><td>Founder stories: Adire House. A 4:5 crop of young-african-dressmaker-woman-sews-clothes-sewing-machine-tailor-office-black-seamstress-women.jpg (Magnific. Its free licence asks for a credit; the footer credit was removed at the owner's request on 4 December, so this photo needs a paid licence or a replacement before anything goes public)</td></tr>
+        <tr><td>founder-5.jpg</td><td>Founder stories: Ledgerly. A 4:5 crop of african-man-traditional-clothes-glasses-sitting-laptop-outdoor-caffe-with-mobile-phone.jpg (Magnific. Its free licence asks for a credit; the footer credit was removed at the owner's request on 4 December, so this photo needs a paid licence or a replacement before anything goes public)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="prose" style="margin-top: 20px">Portrait shape, 4 wide by 5 tall, at least 1200 pixels wide. Natural light, the founder in their own workplace, relaxed and looking at the camera or mid-work. Keep the lower third of the frame fairly dark or plain, because the name sits over it.</p>
+  </div>
+</section>
+
+<section class="section" id="system">
+  <div class="wrap">
+    <div class="head"><h2 class="h1">Colour and type</h2><p class="lede measure">Colours are iDICE's own, read from the live site's stylesheet. Big headers are set in Space Grotesk (Fraunces can be tried under the Test setting). Everything else is Poppins.</p></div>
+    <div class="swatches">
+      <div class="sw"><i style="background:#ffffff"></i><span><b>White</b><br><span class="num">#ffffff</span><br><span class="quiet">Most of every page</span></span></div><div class="sw"><i style="background:#2a2d34"></i><span><b>Charcoal</b><br><span class="num">#2a2d34</span><br><span class="quiet">Text, selected answers, dark buttons, closing band, footer</span></span></div><div class="sw"><i style="background:#f97316"></i><span><b>Brand orange</b><br><span class="num">#f97316</span><br><span class="quiet">Arrows, dots and the shading of the main button</span></span></div><div class="sw"><i style="background:#ffad5a"></i><span><b>Soft orange</b><br><span class="num">#ffad5a</span><br><span class="quiet">The one main action per view</span></span></div><div class="sw"><i style="background:#6b21d6"></i><span><b>Brand purple</b><br><span class="num">#6b21d6</span><br><span class="quiet">Links, current page, focus</span></span></div><div class="sw"><i style="background:#f3f3f5"></i><span><b>Light grey</b><br><span class="num">#f3f3f5</span><br><span class="quiet">One alternate section per page</span></span></div><div class="sw"><i style="background:#77d663"></i><span><b>Green</b><br><span class="num">#77d663</span><br><span class="quiet">Ticks, checked boxes and progress; its deep step #2b6f1f writes “Open”</span></span></div>
+    </div>
+    <p class="small quiet" style="margin-top: 16px">White text on brand orange measures 2.8 to 1, which fails accessibility checks, so the main button uses a lighter step of the brand orange with indigo text (9 to 1).</p>
+  </div>
+</section>
+
+<section class="section" id="sr-test">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h1">Screen-reader test script</h2>
+      <p class="lede measure">A step-by-step check of the founder journey with TalkBack, VoiceOver or NVDA, with what each step should sound like. It prints cleanly, for ticking off.</p>
+    </div>
+    <a class="btn btn-ink" href="screen-reader-test.html">Open the test script <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+    <p style="margin-top: 20px"><a class="textlink" href="motif.html"><span>See the multi-colour motif lab (an experiment)</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
+    <p style="margin-top: 12px"><a class="textlink" href="home-3d.html"><span>See Home with the swirl moving in 3D (an experiment)</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
+  </div>
+</section>
+
+<section class="section" id="not-built">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h1">Not in this prototype</h2>
+      <p class="lede measure">Programmes, About and Help are in the menu but have not been designed yet. Their menu links bring you here. </p>
+    </div>
+    <a class="btn btn-ink" href="index.html">Back to Home <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
+        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+      </div>
+      <div>
+        <h2>Funding</h2>
+        <ul>
+          <li><a href="fund-boi-debt.html">BOI–iDICE Debt Fund</a></li>
+          <li><a href="fund-isdb-debt.html">IsDB–iDICE Debt Fund</a></li>
+          <li><a href="fund-founders-lab.html">Startup Bridge</a></li>
+          <li><a href="funding.html">All funding</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Applying</h2>
+        <ul>
+          <li><a href="how-to-apply.html">How to apply</a></li>
+          <li><a href="how-to-apply.html#check">Check if you qualify</a></li>
+          <li><a href="how-to-apply.html#documents">What you will need</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@boi.ng</a></li>
+          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="mailto:whistleblowing@afdb.org">Report a concern</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sign-off">iDICE is a programme of the Federal Government of Nigeria implemented by the Bank of Industry and co-financed by the AfDB, AFD, IsDB and BOI.</p>
+    
+    <div class="foot-base">
+      <span>© 2026 iDICE.</span>
+      <a class="proto" href="notes.html">Prototype: see what is sample content</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
