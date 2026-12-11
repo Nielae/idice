@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Hackathons and Creathons | iDICE</title>
+<meta name="description" content="Challenge events for Nigerian tech and creative talent, with mentoring for the winners. Dates to be announced.">
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<link rel="icon" href="assets/logo/logo-dark.png">
+<link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=191">
+<script src="assets/js/site.js?v=170" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="util" aria-label="For partners and help"><div class="wrap"><a href="partners.html">For partners</a><a href="contact.html">Contact</a><a href="https://grm.idice.ng">Make a complaint</a></div></nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="iDICE home"><picture><source srcset="assets/logo/logo-light.png" media="not all" data-logo-dark><img src="assets/logo/logo-dark.png" width="200" height="52" alt="iDICE: Investment in Digital and Creative Enterprises Programme"></picture></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a href="programmes.html" aria-current="page">Programmes</a><a href="results.html">Results</a><a href="news.html">News</a><a href="resources.html">Resources</a><a href="about.html">About</a><a class="nav-util" href="partners.html">For partners</a><a class="nav-util" href="contact.html">Contact</a><a class="nav-util" href="https://grm.idice.ng">Make a complaint</a></nav>
+    <div class="head-end">
+    <button class="set-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings" data-set-btn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.11v5.77C3 17 3 17 5 18.35l5.5 3.18c.83.48 2.18.48 3 0l5.5-3.18c2-1.35 2-1.35 2-3.46V9.11C21 7 21 7 19 5.65l-5.5-3.18c-.82-.48-2.17-.48-3 0L5 5.65C3 7 3 7 3 9.11Z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></button>
+    <div class="set-panel" id="settings" role="dialog" aria-label="Settings" data-set-panel hidden>
+      <form data-settings>
+        <div class="set-top"><p class="set-title">Settings</p><p class="set-sub">Saved in this browser only.</p></div>
+        <div class="set-group">
+        <fieldset class="set-row"><legend>Theme</legend><span class="seg"><label class="seg-opt"><input type="radio" name="theme" value="light"><span data-tip="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">Light</span></span></label><label class="seg-opt"><input type="radio" name="theme" value="dark"><span data-tip="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="currentColor"/></svg><span class="vh">Dark</span></span></label><label class="seg-opt"><input type="radio" name="theme" value="device"><span data-tip="Match device"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor"/></svg><span class="vh">Match device</span></span></label></span></fieldset>
+        <fieldset class="set-row"><legend>Text size</legend><span class="seg"><label class="seg-opt aa aa-s"><input type="radio" name="text" value="small"><span><span class="vh">Small</span></span></label><label class="seg-opt aa"><input type="radio" name="text" value="normal"><span><span class="vh">Normal</span></span></label><label class="seg-opt aa aa-l"><input type="radio" name="text" value="big"><span><span class="vh">BIG</span></span></label></span></fieldset>
+        <div class="set-row"><label for="set-contrast">Contrast</label><span class="set-select"><select id="set-contrast" name="contrast"><button type="button"><selectedcontent></selectedcontent></button><option value="device">Match device</option><option value="standard">Standard</option><option value="more">Higher</option><option value="bw">Black and white</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div>
+        <div class="set-row"><label for="set-cvd">Colour vision</label><span class="set-select"><select id="set-cvd" name="cvd"><button type="button"><selectedcontent></selectedcontent></button><option value="normal">Standard</option><option value="protan">Red-weak</option><option value="deutan">Green-weak</option><option value="tritan">Blue-weak</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></div>
+        </div>
+        <div class="set-group">
+        <fieldset class="set-row"><legend>Motion</legend><span class="seg"><label class="seg-opt"><input type="radio" name="motion" value="normal"><span>Normal</span></label><label class="seg-opt"><input type="radio" name="motion" value="reduce"><span>Reduced</span></label></span></fieldset>
+        <fieldset class="set-row"><legend>Headline font</legend><span class="seg"><label class="seg-opt ff-grotesk"><input type="radio" name="font" value="normal"><span>Grotesk</span></label><label class="seg-opt ff-fraunces"><input type="radio" name="font" value="fraunces"><span>Fraunces</span></label></span></fieldset>
+        </div>
+        <div class="set-foot">
+          <button class="set-link" type="reset">Reset all</button>
+          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </form>
+    </div>
+    <a class="btn btn-ink btn-sm head-apply" href="opportunities.html">Apply</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="programmes.html">Programmes</a><span aria-hidden="true">/</span><a href="programmes.html#skills">Enterprise and Skills</a><span aria-hidden="true">/</span><span>Hackathons and Creathons</span></nav>
+  <div class="page-head seq">
+    <span class="status upcoming" data-sk>Dates to be announced</span>
+    <h1 class="display" data-sk>Hackathons and Creathons</h1>
+    <p class="lede" data-sk>Challenge events where teams build a product or a creative work in a few days. Winners get mentoring and a route into further support.</p>
+  </div>
+
+  <div class="fund-layout">
+    <div>
+      <dl class="facts"><div><dt>Hackathons</dt><dd>Tech<small>For developers and designers</small></dd></div><div><dt>Creathons</dt><dd>Creative<small>Film, animation, gaming, music and design</small></dd></div><div><dt>Dates</dt><dd>To come<small>None announced yet</small></dd></div><div><dt>Winners get</dt><dd>Mentoring<small>And a route into incubation</small></dd></div></dl>
+
+      <section class="block">
+        <div class="notice">
+      <span class="ic ic-info-circle" style="--s: 28px" aria-hidden="true"></span>
+      <div><h2 class="h3">No dates have been announced</h2><p>When an event is announced it will appear on the Opportunities page, with its date, place and how to enter.</p></div>
+    </div>
+      </section>
+
+      <section class="block">
+        <h2 class="h2">How they work</h2>
+        <div class="prose"><p>A hackathon sets a problem and gives teams a short time to build a working answer to it. A creathon does the same for creative work, such as a short film, a game or a design.</p><p>Teams present what they made. The winners get mentoring, and can move into incubation: longer support to turn the idea into a business.</p></div>
+      </section>
+
+      <section class="block">
+        <h2 class="h2">Who it is for</h2>
+        <ul class="checks"><li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>Developers, designers and other tech talent.</span></li><li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>People who work in film, animation, gaming, music or design.</span></li><li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>Teams, or people willing to join one at the event.</span></li></ul>
+      </section>
+
+      <section class="block">
+        <h2 class="h2">Progress so far</h2>
+        <ul class="ledger"><li><span class="kind target">Target</span><span class="fig num">10</span><span class="what">hackathons and challenge competitions over the life of the programme.<small>Source: African Development Bank appraisal report, 2021</small></span></li></ul><p class="src-note">No event has been reported as held yet.</p>
+      </section>
+
+      <section class="block" style="padding-bottom: var(--section)">
+        <aside class="contact">
+          <h2 class="h3">Still unsure? Ask a person.</h2>
+          <p>The iDICE team replies within 2&nbsp;working days.</p>
+          <ul>
+            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+          </ul>
+      <div class="contact-sub">
+        <h3>Something gone wrong? Make a complaint.</h3>
+        <p>If you are unhappy with how iDICE or a partner has treated you, tell the iDICE complaints desk.</p>
+        <ul>
+          <li><a class="contact-row" href="https://grm.idice.ng"><span class="contact-k">Online</span><span class="contact-v">grm.idice.ng</span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+        </aside>
+      </section>
+    </div>
+
+    <aside class="apply-panel seq-late" aria-label="What to do next">
+      <h2 class="h3">Dates to come</h2>
+      <p>Events will appear on the Opportunities page when they are announced.</p>
+      <a class="btn btn-ink" href="opportunities.html">See what is open <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="mailto:idiceprogramme@boi.ng"><span>Ask the iDICE team</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+    </aside>
+  </div>
+</div>
+<div class="apply-bar">
+  <span class="small"><b>Upcoming</b><br><span class="quiet">Dates to come</span></span>
+  <a class="btn btn-ink" href="opportunities.html">See what is open</a>
+</div>
+<script>document.body.classList.add('has-apply-bar');</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
+        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+      </div>
+      <div>
+        <h2>Programmes</h2>
+        <ul>
+          <li><a href="programmes.html#skills">Enterprise and Skills</a></li>
+          <li><a href="programmes.html#finance">Access to Finance</a></li>
+          <li><a href="programmes.html#environment">Enabling Environment</a></li>
+          <li><a href="opportunities.html">All opportunities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Open now</h2>
+        <ul>
+          <li><a href="fund-boi-debt.html">BOI–iDICE Debt Fund</a></li>
+          <li><a href="fund-isdb-debt.html">IsDB–iDICE Debt Fund</a></li>
+          <li><a href="programme-skills-to-jobs.html">Skills to Jobs</a></li>
+          <li><a href="how-to-apply.html">How to apply for a fund</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@boi.ng</a></li>
+          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="https://grm.idice.ng">Report a concern</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>The programme</h2>
+        <ul>
+          <li><a href="about.html">About iDICE</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="stories.html">Founder stories</a></li>
+          <li><a href="partners.html">For partners</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sign-off">iDICE is a programme of the Federal Government of Nigeria implemented by the Bank of Industry and co-financed by the AfDB, AFD, IsDB and BOI.</p>
+    
+    <div class="foot-base">
+      <span>© 2026 iDICE.</span>
+      <a class="proto" href="notes.html">Prototype: see what is sample content</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

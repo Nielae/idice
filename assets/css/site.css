@@ -741,6 +741,67 @@ html[data-contrast="more"] .fs-chart:has(.fs-plot:focus-visible) { outline-width
 .contact-row:active .contact-v { opacity: 0.75; }
 @media (hover: hover) and (pointer: fine) { .contact-row:hover .contact-v { text-decoration: underline; text-underline-offset: 0.2em; } .contact-row:hover .ic { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .contact-row:hover .ic { transform: none; } }
+/* Complaints route at the foot of the contact panel: a quieter second heading, same rows as above. */
+.contact-sub { margin-top: clamp(28px, 4vw, 40px); }
+.contact-sub h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+
+/* ---------- whole-programme pages (7 December 2026) ---------- */
+/* The slim bar above the header: routes for people who are not applying. On a phone its links join the menu sheet. */
+.util { background: var(--mist); font-size: 0.8125rem; }
+.util .wrap { display: flex; justify-content: flex-end; align-items: center; gap: 4px 24px; min-height: 40px; }
+.util a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink-2); text-decoration: none; }
+.util a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.nav .nav-util { display: none; }
+@media (max-width: 940px) {
+  .util { display: none; }
+  .nav .nav-util { display: inline-flex; font-size: 1rem; color: var(--ink-2); min-height: 52px; }
+}
+/* Six menu items and Home need a little less room each between the phone menu and a wide screen. */
+@media (min-width: 941px) and (max-width: 1180px) { .nav a { padding: 0 9px; font-size: 0.875rem; } .site-head .wrap { gap: 12px; } }
+
+/* A component: its name, one line and budget, then its streams as fund rows. */
+.comp + .comp { margin-top: clamp(56px, 7vw, 96px); }
+.comp { scroll-margin-top: 104px; }
+.comp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin-bottom: 22px; }
+.comp-head p { margin-top: 8px; color: var(--ink-2); max-width: 56ch; }
+.comp-fig { text-align: right; }
+.comp-fig dt { font-size: 0.8125rem; color: var(--ink-3); }
+.comp-fig dd { margin-top: 2px; font-size: clamp(1.25rem, 1.08rem + 0.8vw, 1.625rem); font-weight: 600; letter-spacing: -0.018em; }
+@media (max-width: 640px) { .comp-fig { text-align: left; } }
+.src-note { margin-top: 20px; font-size: 0.8125rem; color: var(--ink-3); max-width: 62ch; }
+#open-now { scroll-margin-top: 88px; }
+/* On a phone a row's two facts sit side by side: line their labels up when one value wraps. */
+@media (max-width: 860px) { .fund dl > div { align-self: start; } }
+.head-apply { white-space: nowrap; }
+
+/* The ledger: results and targets, each with a label, a figure, what it counts and its source. Also the news list. */
+.ledger { list-style: none; padding: 0; border-top: 1px solid var(--rule-open); }
+.ledger li { display: grid; grid-template-columns: 5.5rem minmax(0, 13rem) minmax(0, 1fr); gap: 6px 28px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.ledger .fig { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.ledger .what { color: var(--ink); max-width: 58ch; }
+.ledger .what b { font-weight: 500; }
+.ledger small { display: block; margin-top: 6px; font-size: 0.8125rem; color: var(--ink-3); }
+/* Result is a filled label and Target an outlined one, so the difference never rests on colour alone. */
+.kind { justify-self: start; align-self: center; display: inline-flex; align-items: center; min-height: 26px; padding: 2px 11px; border-radius: 999px; font-size: 0.8125rem; font-weight: 500; }
+.kind.result { background: var(--solid); color: var(--on-solid, #fff); }
+.kind.target { box-shadow: inset 0 0 0 1.5px var(--rule-open); color: var(--ink-2); }
+.ledger.news li { grid-template-columns: 7.5rem minmax(0, 1fr); }
+.ledger .when { font-size: 0.875rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ledger .what a { font-weight: 500; overflow-wrap: anywhere; }
+.ledger.keys li { grid-template-columns: 13rem minmax(0, 1fr); }
+.ledger.sums li { grid-template-columns: 9rem minmax(0, 1fr); }
+.ledger.sums .when { font-size: 1.125rem; font-weight: 600; color: var(--ink); }
+section[id] { scroll-margin-top: 88px; }
+.fund-layout .ledger li { grid-template-columns: 5.5rem minmax(0, 9rem) minmax(0, 1fr); gap: 6px 20px; }
+.fund-layout .ledger .fig { font-size: 1.25rem; }
+@media (max-width: 700px) {
+  .ledger li, .fund-layout .ledger li, .ledger.news li, .ledger.keys li, .ledger.sums li { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
+}
+
+/* Quick links for partners, funders and the press: two columns of ruled text links. */
+.quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 64px); border-top: 1px solid var(--rule-open); }
+.quick .textlink { justify-content: space-between; min-height: 64px; border-bottom: 1px solid var(--rule); }
+@media (max-width: 700px) { .quick { grid-template-columns: 1fr; } }
 .notice { display: grid; grid-template-columns: 28px 1fr; gap: 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: clamp(20px, 3vw, 28px); background: var(--surface); }
 .notice .ic { margin-top: 2px; }
 .notice p { margin-top: 6px; color: var(--ink-2); }
@@ -758,7 +819,7 @@ html[data-contrast="more"] .fs-chart:has(.fs-plot:focus-visible) { outline-width
 .close a:not(.btn) { color: #fff; }
 .close :focus-visible, .site-foot :focus-visible { outline-color: var(--amber); }
 .site-foot { background: var(--field); color: #d3d5da; padding-block: 0 40px; font-size: 0.9375rem; }
-.foot-grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; padding-top: 48px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 40px 32px; padding-top: 48px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
 .site-foot h2 { font-size: 0.875rem; font-weight: 500; color: #fff; margin-bottom: 10px; }
 .site-foot a { color: #d3d5da; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; }
 .site-foot a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
