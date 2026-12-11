@@ -5,17 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Prototype notes | iDICE</title>
-<meta name="description" content="What this prototype covers, what is sample content, and how to see every state.">
+<meta name="description" content="What this prototype covers and how to see every state.">
 <script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=191">
-<script src="assets/js/site.js?v=170" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=224">
+<script src="assets/js/site.js?v=178" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="util" aria-label="For partners and help"><div class="wrap"><a href="partners.html">For partners</a><a href="contact.html">Contact</a><a href="https://grm.idice.ng">Make a complaint</a></div></nav>
+<nav class="util" aria-label="For partners and help"><div class="wrap"><a href="partners.html">For partners</a><div class="contact-menu">
+      <button class="contact-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="contact-panel-top"><span>Contact</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="contact-panel" id="contact-panel-top" hidden>
+        <ul class="contact-list">
+        <li class="contact-item" style="--item: var(--mc-7)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20.5H7c-3 0-5-1.5-5-5v-7c0-3.5 2-5 5-5h10c3 0 5 1.5 5 5v7c0 3.5-2 5-5 5Z"/><path d="m17 9-3.13 2.5c-1.03.82-2.72.82-3.75 0L7 9"/></svg></span>
+          <span class="contact-text"><a class="contact-link" href="contact.html#write" data-topic="question"><strong>Ask a question</strong></a><span>About the programme or applying. The iDICE team replies within 2 working days.</span></span>
+        </li>
+        <li class="contact-item" style="--item: var(--mc-1)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.97 18.33c0 .36-.08.73-.25 1.09-.17.36-.39.7-.68 1.02-.49.54-1.03.93-1.64 1.18-.6.25-1.25.38-1.95.38-1.02 0-2.11-.24-3.26-.73s-2.3-1.15-3.44-1.98a28.75 28.75 0 0 1-3.28-2.8 28.42 28.42 0 0 1-2.79-3.27c-.82-1.14-1.48-2.28-1.96-3.41C2.24 8.67 2 7.58 2 6.54c0-.68.12-1.33.36-1.93.24-.61.62-1.17 1.15-1.67C4.15 2.31 4.85 2 5.59 2c.28 0 .56.06.81.18.26.12.49.3.67.56l2.32 3.27c.18.25.31.48.4.7.09.21.14.42.14.61 0 .24-.07.48-.21.71-.13.23-.32.47-.56.71l-.76.79c-.11.11-.16.24-.16.4 0 .08.01.15.03.23.03.08.06.14.08.2.18.33.49.76.93 1.28.45.52.93 1.05 1.45 1.58.54.53 1.06 1.02 1.59 1.47.52.44.95.74 1.29.92.05.02.11.05.18.08.08.03.16.04.25.04.17 0 .3-.06.41-.17l.76-.75c.25-.25.49-.44.72-.56.23-.14.46-.21.71-.21.19 0 .39.04.61.13.22.09.45.22.7.39l3.31 2.35c.26.18.44.39.55.64.1.25.16.5.16.78Z"/></svg></span>
+          <span class="contact-text"><a class="contact-link" href="tel:07002255264"><strong>Call the Bank of Industry</strong></a><span>For help with a debt fund application: <span class="num">0700 225 5264</span>.</span></span>
+        </li>
+        <li class="contact-item" style="--item: var(--mc-5)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.75 20.5c0-3.4 2.8-5.75 6.25-5.75s6.25 2.35 6.25 5.75"/><path d="M15.4 4.3a3.5 3.5 0 0 1 0 6.4"/><path d="M17.6 14.9c2.1.65 3.65 2.6 3.65 5.1"/></svg></span>
+          <span class="contact-text"><a class="contact-link" href="contact.html#write" data-topic="partner"><strong>Partner with iDICE</strong></a><span>Fund managers, universities, hubs, funders and press.</span></span>
+        </li>
+        <li class="contact-item" style="--item: var(--mc-4)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.15 2v20"/><path d="M5.15 4h11.2c2.7 0 3.3 1.5 1.4 3.4l-1.2 1.2c-.8.8-.8 2.1 0 2.8l1.2 1.2c1.9 1.9 1.2 3.4-1.4 3.4H5.15"/></svg></span>
+          <span class="contact-text"><a class="contact-link" href="https://grm.idice.ng"><strong>Make a complaint</strong></a><span>You can stay anonymous, and track what happens.</span></span>
+        </li>
+        </ul>
+      </div>
+    </div><a href="https://grm.idice.ng">Make a complaint</a></div></nav>
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="iDICE home"><picture><source srcset="assets/logo/logo-light.png" media="not all" data-logo-dark><img src="assets/logo/logo-dark.png" width="200" height="52" alt="iDICE: Investment in Digital and Creative Enterprises Programme"></picture></a>
@@ -52,7 +74,7 @@
 <section class="page-head">
   <div class="wrap" style="padding-top: clamp(28px, 5vw, 64px)">
     <h1 class="display">Prototype notes</h1>
-    <p class="lede">This is a working prototype of the core founder journey for the new idice.ng. It is not the live site. This page lists what is real, what is sample content, and how to see every state.</p>
+    <p class="lede">This is a working prototype of the core founder journey for the new idice.ng. It is not the live site. This page lists what it covers and how to see every state.</p>
   </div>
 </section>
 
@@ -125,34 +147,6 @@
       <div class="row" style="margin-top: 20px"><a class="btn btn-main" href="#states">Main action <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ink" href="#states">Second action</a><a class="btn btn-ghost" href="#states">Quiet action</a><button class="btn" disabled>Disabled</button><a class="textlink" href="#states"><span>Text link</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div>
       <p class="small quiet" style="margin-top: 14px">“Closing on” is shown here as a state only. No live fund has a closing date at present.</p>
     </div>
-  </div>
-</section>
-
-<section class="section" id="sample">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h1">What is sample content</h2>
-      <p class="lede measure">These were invented so the prototype reads as real. Replace each one before anything goes public.</p>
-    </div>
-    <div class="scroll-x"><table class="table">
-      <thead><tr><th>Sample item</th><th>Where it appears</th><th>What is needed</th></tr></thead>
-      <tbody>
-        <tr><td>Five founders, their businesses, quotes, amounts, valuations and growth charts (Chidinma Okafor, Amina Bello, Tunde Adeyemi, Zainab Yusuf, Emeka Nwosu)</td><td>Home, Stories, the five story pages</td><td>Real funded founders who agree to be featured, with figures they confirm</td></tr>
-        <tr><td>The five founders’ stories, about 250 words each</td><td>The five story pages</td><td>Interviews with real founders, written up and approved by them</td></tr>
-        <tr><td>Nineteen more founders, their businesses, states, funds, amounts and years</td><td>Stories</td><td>The programme’s list of funded businesses, and each founder’s consent to be listed</td></tr>
-        <tr><td>“Results to 30 November 2026. Source: Bank of Industry programme records.”</td><td>Stories</td><td>The real date and source of the results</td></tr>
-        <tr><td>Founder photographs</td><td>Home, Stories, the five story pages</td><td>These are stock photographs of models from Pexels and Magnific, not iDICE founders. Sources are listed in assets/portraits/SOURCES.txt. Replace them with real founders</td></tr>
-        <tr><td>Results: 412 businesses, ₦38.6bn, 31 states, 9,800 jobs</td><td>Home, Stories</td><td>Real results to date, with a source and date</td></tr>
-        <tr><td>Timings: 25 minutes, 10, 30 and 14 working days</td><td>Home, Fund page, How to apply, Hand-off</td><td>The bank's real timings for each stage</td></tr>
-        <tr><td>The five documents</td><td>Fund page, How to apply, Hand-off</td><td>The bank's real document list for each fund</td></tr>
-        <tr><td>“It is already trading and can show it is growing”</td><td>Fund page, eligibility check</td><td>The exact eligibility rules</td></tr>
-        <tr><td>“You can save your application”, the confirmation email and reference number</td><td>Fund page, How to apply, Hand-off</td><td>Confirmation of how the portal behaves</td></tr>
-        <tr><td>“We reply within 2&nbsp;working days”</td><td>Contact blocks</td><td>The live site makes this promise on its contact form. Confirm it holds for email and phone</td></tr>
-        <tr><td>“Partners to be listed” for DICE equity funds</td><td>Funding</td><td>How founders reach the partner fund managers</td></tr>
-        <tr><td>The checklist PDF</td><td>How to apply</td><td>The file itself. The link comes here for now</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small quiet" style="margin-top: 16px">Fund names, amounts, interest rate, repayment terms, partner banks, backers and contact details were taken from idice.ng on 1 December 2026.</p>
   </div>
 </section>
 
@@ -236,9 +230,9 @@
       <div>
         <h2>Contact</h2>
         <ul>
-          <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@boi.ng</a></li>
+          <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
           <li><a href="tel:07002255264">0700 225 5264</a></li>
-          <li><a href="https://grm.idice.ng">Report a concern</a></li>
+          <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
       <div>
@@ -256,9 +250,48 @@
     
     <div class="foot-base">
       <span>© 2026 iDICE.</span>
-      <a class="proto" href="notes.html">Prototype: see what is sample content</a>
     </div>
   </div>
 </footer>
+<div class="contact-menu contact-fab" inert data-fab>
+      <button class="contact-trigger fab-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="contact-panel-fab" aria-label="Contact iDICE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20.5H7c-3 0-5-1.5-5-5v-7c0-3.5 2-5 5-5h10c3 0 5 1.5 5 5v7c0 3.5-2 5-5 5Z"/><path d="m17 9-3.13 2.5c-1.03.82-2.72.82-3.75 0L7 9"/></svg></button>
+      <div class="contact-panel contact-panel--up" id="contact-panel-fab" hidden>
+        <ul class="contact-list">
+        <li class="contact-item" style="--item: var(--mc-7)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20.5H7c-3 0-5-1.5-5-5v-7c0-3.5 2-5 5-5h10c3 0 5 1.5 5 5v7c0 3.5-2 5-5 5Z"/><path d="m17 9-3.13 2.5c-1.03.82-2.72.82-3.75 0L7 9"/></svg></span>
+          <span class="contact-text"><a class="contact-link" href="contact.html#write" data-topic="question"><strong>Ask a question</strong></a><span>About the programme or applying. The iDICE team replies within 2 working days.</span></span>
+        </li>
+        <li class="contact-item" style="--item: var(--mc-1)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.97 18.33c0 .36-.08.73-.25 1.09-.17.36-.39.7-.68 1.02-.49.54-1.03.93-1.64 1.18-.6.25-1.25.38-1.95.38-1.02 0-2.11-.24-3.26-.73s-2.3-1.15-3.44-1.98a28.75 28.75 0 0 1-3.28-2.8 28.42 28.42 0 0 1-2.79-3.27c-.82-1.14-1.48-2.28-1.96-3.41C2.24 8.67 2 7.58 2 6.54c0-.68.12-1.33.36-1.93.24-.61.62-1.17 1.15-1.67C4.15 2.31 4.85 2 5.59 2c.28 0 .56.06.81.18.26.12.49.3.67.56l2.32 3.27c.18.25.31.48.4.7.09.21.14.42.14.61 0 .24-.07.48-.21.71-.13.23-.32.47-.56.71l-.76.79c-.11.11-.16.24-.16.4 0 .08.01.15.03.23.03.08.06.14.08.2.18.33.49.76.93 1.28.45.52.93 1.05 1.45 1.58.54.53 1.06 1.02 1.59 1.47.52.44.95.74 1.29.92.05.02.11.05.18.08.08.03.16.04.25.04.17 0 .3-.06.41-.17l.76-.75c.25-.25.49-.44.72-.56.23-.14.46-.21.71-.21.19 0 .39.04.61.13.22.09.45.22.7.39l3.31 2.35c.26.18.44.39.55.64.1.25.16.5.16.78Z"/></svg></span>
+          <span class="contact-text"><a class="contact-link" href="tel:07002255264"><strong>Call the Bank of Industry</strong></a><span>For help with a debt fund application: <span class="num">0700 225 5264</span>.</span></span>
+        </li>
+        <li class="contact-item" style="--item: var(--mc-5)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.75 20.5c0-3.4 2.8-5.75 6.25-5.75s6.25 2.35 6.25 5.75"/><path d="M15.4 4.3a3.5 3.5 0 0 1 0 6.4"/><path d="M17.6 14.9c2.1.65 3.65 2.6 3.65 5.1"/></svg></span>
+          <span class="contact-text"><a class="contact-link" href="contact.html#write" data-topic="partner"><strong>Partner with iDICE</strong></a><span>Fund managers, universities, hubs, funders and press.</span></span>
+        </li>
+        <li class="contact-item" style="--item: var(--mc-4)">
+          <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.15 2v20"/><path d="M5.15 4h11.2c2.7 0 3.3 1.5 1.4 3.4l-1.2 1.2c-.8.8-.8 2.1 0 2.8l1.2 1.2c1.9 1.9 1.2 3.4-1.4 3.4H5.15"/></svg></span>
+          <span class="contact-text"><a class="contact-link" href="https://grm.idice.ng"><strong>Make a complaint</strong></a><span>You can stay anonymous, and track what happens.</span></span>
+        </li>
+        </ul>
+      </div>
+    </div>
+<template id="talk-tpl"><div class="talk" data-talk>
+      <h2 class="h2" id="write-h">Write to the iDICE team</h2>
+      <p class="talk-sub">Pick what it is about, so it reaches the right team first time. The team replies within 2&nbsp;working days.</p>
+      <form class="talk-form" novalidate>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
+        <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
+        <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>
+        <div class="talk-go"><button class="btn btn-ink" type="submit">Write the email</button>
+        <p class="talk-note">This opens your email app with your message ready to send to <b data-to-label>idiceprogramme@boi.ng</b>. Nothing is sent until you press send there.</p></div>
+      </form>
+      <div class="talk-done" hidden tabindex="-1">
+        <p class="talk-done-h">Thanks, <span data-first></span>.</p>
+        <p>Your email app should now have your message, addressed to <b data-to-done></b>. If nothing opened, write to <a data-mail href="mailto:idiceprogramme@boi.ng">idiceprogramme@boi.ng</a> directly.</p>
+        <button class="btn btn-ghost" type="button" data-talk-again>Write another message</button>
+      </div>
+    </div></template>
 </body>
 </html>

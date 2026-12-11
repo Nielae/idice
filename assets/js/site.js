@@ -505,6 +505,213 @@
     });
     window.addEventListener("afterprint", function () { openedForPrint.forEach(function (d) { d.open = false; }); openedForPrint = []; });
 
+    /* ---- Contact menus (top bar and floating button) ------------------------
+       After the DKT contact-menu pattern. A disclosure, not a modal: a button with aria-expanded and a small panel
+       of four routes sorted by who is asking. Both placements render the same list; only one is open at a time.
+       Escape closes and returns focus to the button; a click outside or on an item closes; arrow keys move
+       between items. The floating button appears once the top of the page has mostly scrolled away (60% of a
+       screen), hides while the footer is on screen, and is inert whenever hidden. */
+    (function () {
+      var menus = Array.prototype.slice.call(document.querySelectorAll(".contact-menu"));
+      if (!menus.length) return;
+      var still = function () { return (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce"; };
+      function parts(m) { return { btn: m.querySelector(".contact-trigger"), panel: m.querySelector(".contact-panel") }; }
+      function links(m) { return Array.prototype.slice.call(m.querySelectorAll(".contact-link")); }
+      function close(m, refocus) {
+        var p = parts(m);
+        if (!p.panel || p.panel.hidden) return;
+        p.panel.classList.remove("is-open");
+        p.btn.setAttribute("aria-expanded", "false");
+        clearTimeout(m._t);
+        m._t = setTimeout(function () { if (!p.panel.classList.contains("is-open")) p.panel.hidden = true; }, still() ? 0 : 200);
+        if (refocus) p.btn.focus();
+      }
+      function open(m, focusEdge) {
+        menus.forEach(function (o) { if (o !== m) close(o); });
+        var p = parts(m);
+        clearTimeout(m._t);
+        p.panel.hidden = false;
+        p.btn.setAttribute("aria-expanded", "true");
+        requestAnimationFrame(function () { p.panel.classList.add("is-open"); });
+        if (focusEdge) { var l = links(m); (focusEdge === "last" ? l[l.length - 1] : l[0]).focus(); }
+      }
+      menus.forEach(function (m) {
+        var p = parts(m), up = p.panel.classList.contains("contact-panel--up");
+        p.btn.addEventListener("click", function () { if (p.panel.hidden) open(m); else close(m); });
+        p.btn.addEventListener("keydown", function (e) {
+          if ((e.key === "ArrowDown" && !up) || (e.key === "ArrowUp" && up)) { e.preventDefault(); open(m, up ? "last" : "first"); }
+        });
+        p.panel.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+          var l = links(m), i = l.indexOf(document.activeElement);
+          if (i < 0) return;
+          e.preventDefault();
+          l[(i + (e.key === "ArrowDown" ? 1 : -1) + l.length) % l.length].focus();
+        });
+        p.panel.addEventListener("click", function (e) { if (e.target.closest("a")) close(m); });
+      });
+      document.addEventListener("click", function (e) { menus.forEach(function (m) { if (!m.contains(e.target)) close(m); }); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        menus.forEach(function (m) { var p = parts(m); if (!p.panel.hidden && p.panel.classList.contains("is-open")) close(m, true); });
+      });
+
+      /* the floating button */
+      var fab = document.querySelector("[data-fab]");
+      var foot = document.querySelector(".site-foot");
+      if (!fab || !("IntersectionObserver" in window)) return;
+      var past = false, atFoot = false;
+      function sync() {
+        var show = past && !atFoot;
+        fab.classList.toggle("is-shown", show);
+        if (show) fab.removeAttribute("inert"); else { close(fab); fab.setAttribute("inert", ""); }
+      }
+      /* the top of the page (hero or page head, where the top bar's Contact sits) has mostly scrolled away:
+         more than 60% of a screen. One rule for every page, whatever its first block. */
+      var ticking = false;
+      function measure() {
+        ticking = false;
+        var was = past;
+        past = (window.scrollY || window.pageYOffset) > window.innerHeight * 0.6;
+        if (past !== was) sync();
+      }
+      window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
+      window.addEventListener("resize", measure);
+      measure(); sync();
+      if (foot) new IntersectionObserver(function (es) { es.forEach(function (e) { atFoot = e.isIntersecting; sync(); }); }).observe(foot);
+    })();
+
+    /* ---- Contact form ----------------------------------------------------------
+       One form, many doors: every link to contact.html#write opens it, and data-topic picks the topic first.
+       On the Contact page it sits in the page; elsewhere the script lifts it from its <template> into a dialog
+       (a centred card; a bottom sheet on phones). No server: once the fields check out, it opens the visitor's
+       email app with the message ready, addressed to the team the topic belongs to. */
+    (function () {
+      var inPage = document.getElementById("write");
+      var tpl = document.getElementById("talk-tpl");
+      var dialog = null;
+      function setup(card) {
+        var f = card.querySelector("form"), done = card.querySelector(".talk-done");
+        var toLabel = card.querySelector("[data-to-label]");
+        function chosen() { return f.querySelector('input[name="topic"]:checked'); }
+        function syncTo() { var c = chosen(); if (c && toLabel) toLabel.textContent = c.getAttribute("data-to"); }
+        f.addEventListener("change", function (e) { if (e.target.name === "topic") syncTo(); });
+        function check(field) {
+          var input = field.querySelector("input, textarea"), v = input.value.trim(), ok = !!v;
+          if (ok && input.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+          field.classList.toggle("invalid", !ok);
+          if (ok) input.removeAttribute("aria-invalid"); else input.setAttribute("aria-invalid", "true");
+          return ok;
+        }
+        f.querySelectorAll(".field").forEach(function (field) {
+          var input = field.querySelector("input, textarea");
+          input.addEventListener("input", function () { if (field.classList.contains("invalid")) check(field); });
+        });
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var bad = null;
+          f.querySelectorAll(".field").forEach(function (field) { if (!check(field) && !bad) bad = field; });
+          if (bad) { bad.querySelector("input, textarea").focus(); return; }
+          var c = chosen(), to = c.getAttribute("data-to"), topic = c.nextElementSibling.textContent;
+          var el = function (n) { return f.elements.namedItem(n); };   /* not f.name: that is the form's own name */
+          var name = el("name").value.trim(), first = name.split(/\s+/)[0];
+          var body = el("message").value.trim() + "\n\n" + name + "\n" + el("email").value.trim();
+          location.href = "mailto:" + to + "?subject=" + encodeURIComponent("iDICE: " + topic) + "&body=" + encodeURIComponent(body);
+          card.querySelector("[data-first]").textContent = first;
+          card.querySelector("[data-to-done]").textContent = to;
+          var mail = card.querySelector("[data-mail]"); mail.href = "mailto:" + to; mail.textContent = to;
+          f.hidden = true; done.hidden = false; done.focus();
+          card.classList.add("is-sent");
+        });
+        card.querySelector("[data-talk-again]").addEventListener("click", function () { reset(card); f.querySelector("input:checked").focus(); });
+        syncTo();
+        return card;
+      }
+      function reset(card) {
+        var f = card.querySelector("form");
+        f.reset(); f.querySelectorAll(".field").forEach(function (x) { x.classList.remove("invalid"); x.querySelector("input, textarea").removeAttribute("aria-invalid"); });
+        f.hidden = false; card.querySelector(".talk-done").hidden = true; card.classList.remove("is-sent");
+        var c = f.querySelector('input[name="topic"]:checked'); card.querySelector("[data-to-label]").textContent = c.getAttribute("data-to");
+      }
+      function pick(card, topic) {
+        if (!topic || card.classList.contains("is-sent")) return;
+        var r = card.querySelector('input[name="topic"][value="' + topic + '"]');
+        if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+      var card = null;
+      if (inPage) card = setup(inPage.querySelector("[data-talk]"));
+      else if (tpl && window.HTMLDialogElement) {
+        dialog = document.createElement("dialog");
+        dialog.className = "talk-dialog";
+        dialog.setAttribute("aria-labelledby", "write-h");
+        dialog.appendChild(tpl.content.cloneNode(true));
+        card = dialog.querySelector("[data-talk]");
+        var x = document.createElement("button");
+        x.type = "button"; x.className = "talk-x"; x.setAttribute("aria-label", "Close");
+        x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+        card.insertBefore(x, card.firstChild);
+        document.body.appendChild(dialog);
+        setup(card);
+        x.addEventListener("click", function () { dialog.close(); });
+        dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener("close", function () { if (card.classList.contains("is-sent")) reset(card); });
+      }
+      if (!card) return;
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest('a[href="contact.html#write"], a[href="#write"]');
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        pick(card, a.getAttribute("data-topic"));
+        if (dialog) {
+          dialog.showModal();
+          var c = card.querySelector('input[name="topic"]:checked'); if (c && !card.classList.contains("is-sent")) card.querySelector("#talk-name").focus();
+        } else {
+          inPage.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" });
+          setTimeout(function () { card.querySelector("#talk-name").focus({ preventScroll: true }); }, still() ? 0 : 450);
+        }
+      });
+      function still() { return (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce"; }
+    })();
+
+    /* ---- Rolling figures (the results ledgers) ------------------------------
+       Each digit of a ledger figure is a strip of 0-9 twice over, in a one-line window. When the figure first
+       comes into view, every strip rolls down to its digit (1.1s on --ease-out, 60ms apart from left to right),
+       so the number settles like an odometer. It never counts: the figure is the real one from the first frame
+       to the last. Letters and punctuation ("6 zones", "300,000") stay still. Screen readers get the plain figure;
+       the rolling copy is hidden from them. Reduced motion, or no IntersectionObserver: the figure is left as text. */
+    (function () {
+      var figs = document.querySelectorAll(".ledger .fig");
+      var still = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce";
+      if (!figs.length || still || !("IntersectionObserver" in window)) return;
+      var DATE = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i;   // dates are not quantities: they stay still
+      figs = Array.prototype.filter.call(figs, function (f) { return !DATE.test(f.textContent); });
+      figs.forEach(function (fig) {
+        var text = fig.textContent, i = 0;
+        var plain = document.createElement("span"); plain.className = "vh"; plain.textContent = text;
+        var line = document.createElement("span"); line.className = "roll-line"; line.setAttribute("aria-hidden", "true");
+        text.split("").forEach(function (ch) {
+          var cell = document.createElement("span");
+          if (/\d/.test(ch)) {
+            cell.className = "roll";
+            cell.style.setProperty("--to", 10 + Number(ch));
+            cell.style.setProperty("--i", i++);
+            var strip = document.createElement("span"); strip.className = "roll-strip";   // its digits are drawn by CSS, so find and copy never see them
+            cell.appendChild(strip);
+          } else { cell.className = "roll-still"; cell.textContent = ch; }
+          line.appendChild(cell);
+        });
+        fig.textContent = ""; fig.appendChild(plain); fig.appendChild(line); fig.classList.add("can-roll");
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var f = e.target; io.unobserve(f); f.classList.add("is-rolled");
+          setTimeout(function () { f.classList.add("is-settled"); }, 1900);
+        });
+      }, { threshold: 0.6 });
+      figs.forEach(function (f) { io.observe(f); });
+    })();
+
     /* ---- Scroll reveal (lists only) -------------------------------------- */
     /* Blocks that reveal on scroll. Anything in a first-screen sequence, or that the visitor
        operates (the finder, the eligibility check), is left alone. */

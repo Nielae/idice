@@ -7,3 +7,6 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Impeccable critique snapshots and live-server state (internal notes, not for the public site)
+.impeccable/
