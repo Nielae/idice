@@ -1945,6 +1945,32 @@ html[data-motion="reduce"] .set-select select::picker(select) { translate: none 
 @media (forced-colors: active) { .set-panel { border: 1px solid CanvasText; } .set-btn svg { stroke: ButtonText; } .seg input:checked + span { outline: 2px solid Highlight; } }
 @media print { .set-btn, .set-panel { display: none !important; } }
 
+/* ---------- Media page: press kit, photos, and what is still to come (14 Dec 2026) ---------- */
+.kit { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.kit-boiler { margin: 14px 0 0; padding: 20px 22px; border-radius: var(--radius); background: var(--mist); font-size: 1.0625rem; line-height: 1.6; }
+.kit-copy { margin-top: 14px; }
+.kit-logos { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.kit-logo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; padding: 14px; border: 1px solid var(--rule); border-radius: 18px; }
+.kit-logo-show { display: grid; place-items: center; height: 112px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); }
+.kit-logo.is-dark .kit-logo-show { background: #16171b; box-shadow: none; }
+.kit-logo-show img { width: min(200px, 80%); height: auto; }
+.kit-logo-text { display: grid; gap: 6px; justify-items: start; }
+.kit-logo-text b { font-weight: 500; }
+.kit-rows { margin-top: clamp(32px, 4vw, 48px); }
+.media-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.media-photo { display: block; color: inherit; text-decoration: none; }
+.media-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; background: var(--mist); transition: transform 420ms var(--ease-out); }
+.media-photo { overflow: hidden; border-radius: 18px; }
+.media-cap { display: grid; gap: 2px; padding: 12px 2px 0; }
+.media-cap b { font-weight: 600; }
+.media-cap span { font-size: 0.875rem; color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) { .media-photo:hover .media-cap b { text-decoration: underline; text-underline-offset: 0.2em; } }
+.media-later { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@supports (corner-shape: squircle) { .kit-logo, .media-photo, .media-photo img { corner-shape: squircle; border-radius: 26px; } .kit-logo-show, .kit-boiler { corner-shape: squircle; border-radius: 18px; } }
+@media (max-width: 1060px) { .media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .kit { grid-template-columns: minmax(0, 1fr); } .media-later { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .kit-logo { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Contact menu, floating contact button and the message form (11 Dec 2026) ----------
    After the DKT contact-menu pattern, in this site's own parts. The panel is the settings panel's sibling: the same
    glass, edge, shadow and ink tokens, so the header's two popovers read as one family. Rows are routes sorted by who
@@ -2523,6 +2549,17 @@ html[data-motion="reduce"] .head-apply:hover, html[data-contrast="more"] .head-a
 @media (max-width: 1720px) {
   html[data-text="big"] .story-head { grid-template-columns: 1fr; gap: 28px; }
   html[data-text="big"] .story-portrait { max-width: 420px; }
+}
+@media (max-width: 2120px) {
+  html[data-text="big"] .media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1720px) {
+  html[data-text="big"] .kit { grid-template-columns: minmax(0, 1fr); }
+  html[data-text="big"] .media-later { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1120px) {
+  html[data-text="big"] .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  html[data-text="big"] .kit-logo { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1720px) {
   html[data-text="big"] .contact-fab { right: 16px; bottom: 16px; }

@@ -505,6 +505,20 @@
     });
     window.addEventListener("afterprint", function () { openedForPrint.forEach(function (d) { d.open = false; }); openedForPrint = []; });
 
+    /* ---- Copy buttons (the Media page's one-paragraph description) ----------
+       Hidden without script; with it, copies the text and says so for two seconds. */
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      var src = document.getElementById(b.getAttribute("data-copy"));
+      if (!src || !navigator.clipboard) return;
+      var label = b.textContent;
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(src.textContent.trim()).then(function () {
+          b.textContent = "Copied"; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = label; }, 2000);
+        });
+      });
+    });
+
     /* ---- Contact menus (top bar and floating button) ------------------------
        After the DKT contact-menu pattern. A disclosure, not a modal: a button with aria-expanded and a small panel
        of four routes sorted by who is asking. Both placements render the same list; only one is open at a time.
