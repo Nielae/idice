@@ -167,12 +167,15 @@
     var setBtn = document.querySelector("[data-set-btn]");
     var setPanel = document.querySelector("[data-set-panel]");
     if (setBtn && setPanel) {
+      /* On phones the gear is hidden and the menu's Settings row opens the panel; the panel then grows from, and
+         hands focus back to, the menu button, which is what stays on screen. */
+      var setOrigin = function () { return setBtn.offsetParent ? setBtn : (document.querySelector(".menu-btn") || setBtn); };
       var setOpen = function (open, refocus) {
         setBtn.setAttribute("aria-expanded", String(open));
         if (open) {
           setPanel.hidden = false;
           /* grow out of the gear wherever it sits in the header (Apply now stands to its right) */
-          var g = setBtn.getBoundingClientRect(), pr = setPanel.getBoundingClientRect();
+          var g = setOrigin().getBoundingClientRect(), pr = setPanel.getBoundingClientRect();
           setPanel.style.transformOrigin = Math.round(g.left + g.width / 2 - pr.left) + "px -4px";
           void setPanel.offsetWidth;   /* lay it out closed first, so the opening transition runs */
           setPanel.classList.add("is-open");
@@ -182,10 +185,17 @@
           setPanel.classList.remove("is-open");
           clearTimeout(setOpen.t);
           setOpen.t = setTimeout(function () { if (!setPanel.classList.contains("is-open")) setPanel.hidden = true; }, 200);
-          if (refocus) setBtn.focus();
+          if (refocus) setOrigin().focus();
         }
       };
       setBtn.addEventListener("click", function () { setOpen(setBtn.getAttribute("aria-expanded") !== "true"); });
+      document.querySelectorAll("[data-set-open]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var mb = document.querySelector(".menu-btn");
+          if (mb && root.classList.contains("menu-open")) mb.click();
+          setOpen(true);
+        });
+      });
       setPanel.querySelectorAll("[data-set-close]").forEach(function (b) { b.addEventListener("click", function () { setOpen(false, true); }); });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && setPanel.classList.contains("is-open")) {
@@ -196,7 +206,7 @@
         }
       });
       document.addEventListener("pointerdown", function (e) {
-        if (setPanel.classList.contains("is-open") && !setPanel.contains(e.target) && !setBtn.contains(e.target)) setOpen(false);
+        if (setPanel.classList.contains("is-open") && !setPanel.contains(e.target) && !setBtn.contains(e.target) && !e.target.closest("[data-set-open]")) setOpen(false);
       });
       /* tabbing past the last control closes it, so focus never sits behind a closed panel */
       setPanel.addEventListener("focusout", function (e) {
@@ -505,6 +515,62 @@
     });
     window.addEventListener("afterprint", function () { openedForPrint.forEach(function (d) { d.open = false; }); openedForPrint = []; });
 
+    /* ---- The hero's open line: cycle through the open calls ----------------
+       Every 5s the name and terms roll to the next open call (and the link goes with them). Holds while the pointer
+       or keyboard focus is on it, while it is off screen or the tab is hidden, and never starts with reduced motion
+       (the Motion setting, or the device's). Screen readers get the link as it stands; nothing is announced. */
+    (function () {
+      var line = document.querySelector(".open-line[data-cycle]");
+      if (!line) return;
+      var items; try { items = JSON.parse(line.getAttribute("data-cycle")); } catch (e) { return; }
+      var b = line.querySelector("b"), terms = line.querySelector(".terms"), dots = (line.nextElementSibling && line.nextElementSibling.matches(".cycle-dots")) ? line.nextElementSibling.querySelectorAll("i") : [];
+      if (!items || items.length < 2 || !b || !terms) return;
+      var i = 0, timer = null, held = false, visible = true;
+      function still() { return (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce"; }
+      /* Roll one slot to new content, like a counter: the old line goes up and out, the new one comes up from below,
+         and the slot eases from the old width to the new. Content comes from this page's own data-cycle. */
+      function roll(slot, html) {
+        var old = slot.querySelector(".roll-line:not(.is-leaving)");
+        if (!old) { slot.innerHTML = html; return; }
+        slot.querySelectorAll(".roll-line.is-leaving").forEach(function (n) { n.remove(); });
+        var w0 = slot.getBoundingClientRect().width;
+        var next = document.createElement("span");
+        next.className = "roll-line is-below"; next.innerHTML = html;
+        old.classList.add("is-leaving");
+        slot.appendChild(next);
+        slot.style.width = "";
+        var w1 = slot.getBoundingClientRect().width;
+        slot.style.width = w0 + "px";
+        void slot.offsetWidth;
+        slot.style.width = w1 + "px";
+        old.classList.add("is-above");
+        next.classList.remove("is-below");
+        clearTimeout(slot._t);
+        slot._t = setTimeout(function () { old.remove(); slot.style.width = ""; }, 640);
+      }
+      function show(k) {
+        var it = items[k];
+        roll(b, it.name); roll(terms, it.terms); line.setAttribute("href", it.href);
+        dots.forEach(function (d, n) { d.classList.toggle("is-on", n === k); });
+      }
+      function tick() {
+        if (line.matches(":hover") || line.contains(document.activeElement)) return;   /* belt and braces for the hold */
+        i = (i + 1) % items.length; show(i);
+      }
+      function run() {
+        clearInterval(timer); timer = null;
+        if (!held && visible && !document.hidden && !still()) timer = setInterval(tick, 5000);
+      }
+      line.addEventListener("mouseenter", function () { held = true; run(); });
+      line.addEventListener("mouseleave", function () { held = false; run(); });
+      line.addEventListener("focusin", function () { held = true; run(); });
+      line.addEventListener("focusout", function () { held = false; run(); });
+      document.addEventListener("visibilitychange", run);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; run(); }).observe(line);
+      new MutationObserver(run).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+      run();
+    })();
+
     /* ---- Copy buttons (the Media page's one-paragraph description) ----------
        Hidden without script; with it, copies the text and says so for two seconds. */
     document.querySelectorAll("[data-copy]").forEach(function (b) {
@@ -563,6 +629,14 @@
           l[(i + (e.key === "ArrowDown" ? 1 : -1) + l.length) % l.length].focus();
         });
         p.panel.addEventListener("click", function (e) { if (e.target.closest("a")) close(m); });
+        /* "All contact details": glide to the footer's Contact column and put focus there */
+        p.panel.addEventListener("click", function (e) {
+          var a = e.target.closest('a[href="#site-contact"]'), to = document.getElementById("site-contact");
+          if (!a || !to) return;
+          e.preventDefault();
+          to.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "center" });
+          var h = to.querySelector("h2"); if (h) h.focus({ preventScroll: true });
+        });
       });
       document.addEventListener("click", function (e) { menus.forEach(function (m) { if (!m.contains(e.target)) close(m); }); });
       document.addEventListener("keydown", function (e) {
@@ -571,14 +645,30 @@
       });
 
       /* the floating button */
-      var fab = document.querySelector("[data-fab]");
+      var fabs = Array.prototype.slice.call(document.querySelectorAll("[data-fab]"));   /* the contact button, and on Home the contents button */
       var foot = document.querySelector(".site-foot");
-      if (!fab || !("IntersectionObserver" in window)) return;
+      if (!fabs.length || !("IntersectionObserver" in window)) return;
       var past = false, atFoot = false;
       function sync() {
         var show = past && !atFoot;
-        fab.classList.toggle("is-shown", show);
-        if (show) fab.removeAttribute("inert"); else { close(fab); fab.setAttribute("inert", ""); }
+        fabs.forEach(function (fab) {
+          fab.classList.toggle("is-shown", show);
+          if (show) fab.removeAttribute("inert"); else { close(fab); fab.setAttribute("inert", ""); }
+        });
+      }
+      /* the contents list marks the section on screen (aria-current), so it reads as "you are here" */
+      var toc = document.querySelector(".toc-list");
+      if (toc) {
+        var tocLinks = Array.prototype.slice.call(toc.querySelectorAll("a[href^='#']"));
+        var targets = tocLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+        var spy = function () {
+          var line = window.innerHeight * 0.35, cur = -1;
+          targets.forEach(function (t, n) { if (t && t.getBoundingClientRect().top <= line) cur = n; });
+          tocLinks.forEach(function (a, n) { if (n === cur) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+        };
+        var spyTick = false;
+        window.addEventListener("scroll", function () { if (!spyTick) { spyTick = true; requestAnimationFrame(function () { spyTick = false; spy(); }); } }, { passive: true });
+        spy();
       }
       /* the top of the page (hero or page head, where the top bar's Contact sits) has mostly scrolled away:
          more than 60% of a screen. One rule for every page, whatever its first block. */
@@ -1025,4 +1115,139 @@
       });
     }
   });
+})();
+
+/* ---- A sprinkle of star-like particles: the Home hero, and the closing band plus footer ----
+   A sparse field of small dots and a few four-point glints, coloured from the iDICE palette (so the colour-vision
+   setting recolours them). In the hero it is denser towards the swirl on the right and thin behind the words. The
+   closing band and the footer (data-stars="night", always dark) share ONE field: their canvases each draw their own
+   slice of a single sky, so stars drift up out of the footer into the band with no seam. Each star twinkles on its
+   own slow clock and the field drifts upwards very slowly. Drawing stops while a field is off screen or the tab is
+   hidden; with reduced motion each field is drawn once and holds still. */
+(function () {
+  var root = document.documentElement;
+  var still = function () { return (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce"; };
+  var dark = function () { return root.getAttribute("data-theme") === "dark"; };
+  var palette = [];
+  function readPalette() {
+    var cs = getComputedStyle(root);
+    palette = [1, 2, 4, 5, 6, 7].map(function (n) { return cs.getPropertyValue("--mc-" + n).trim() || "#f97316"; });
+  }
+  readPalette();
+
+  /* group the canvases: the closing band joins the footer when it sits directly on top of it */
+  var groups = [];
+  var hero = document.querySelector(".hero-stars"), close = document.querySelector(".close-stars"), foot = document.querySelector(".foot-stars");
+  if (hero) groups.push([hero]);
+  document.querySelectorAll(".wash-stars").forEach(function (c) { groups.push([c]); });
+  if (close && foot) {
+    var cb = close.parentElement.getBoundingClientRect(), fb = foot.parentElement.getBoundingClientRect();
+    if (Math.abs(cb.bottom - fb.top) < 4) groups.push([close, foot]); else { groups.push([close]); groups.push([foot]); }
+  } else if (close || foot) groups.push([close || foot]);
+
+  var fields = [];
+  groups.forEach(function (cvs) {
+    if (!cvs[0].getContext) return;
+    var parts = cvs.map(function (cv) { return { cv: cv, ctx: cv.getContext("2d"), box: cv.parentElement, top: 0, h: 0 }; });
+    var night = cvs[0].getAttribute("data-stars") === "night";
+    var gray = cvs[0].getAttribute("data-stars") === "gray";   /* the results panel: greys, a background texture */
+    var GREYS = [["#8a8e99", "#a3a6b0", "#6f7380", "#b6b9c1", "#7d818c", "#989ba5"], ["#c4c6cd", "#9a9da8", "#e2e3e7", "#adb0b8", "#d3d5da", "#8a8e99"]];
+    var skew = night || gray ? 1 : 1.6, per = night ? 14000 : gray ? 12000 : 11000, most = night ? 120 : 110;
+    var stars = [], w = 0, h = 0, raf = 0, seen = 0, last = 0;
+    var px = function () { return (1 - Math.pow(1 - Math.random(), skew)) * w; };   /* skew > 1 leans to the right */
+    function seed() {
+      stars = [];
+      var n = Math.round(Math.min(most, Math.max(30, (w * h) / per)));
+      for (var i = 0; i < n; i++) {
+        var glint = Math.random() < 0.24;
+        stars.push({
+          x: px(), y: Math.random() * h,
+          r: glint ? 4.5 + Math.random() * 4 : 1 + Math.random() * 1.4,
+          glint: glint, c: Math.floor(Math.random() * 6),
+          base: 0.55 + Math.random() * 0.4,
+          tw: 2600 + Math.random() * 3800,       /* twinkle period, ms */
+          ph: Math.random() * Math.PI * 2,
+          vy: 3 + Math.random() * 5              /* drift, px per second */
+        });
+      }
+    }
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), y0 = null;
+      w = 0; h = 0;
+      parts.forEach(function (p) {
+        var r = p.box.getBoundingClientRect();
+        if (y0 === null) y0 = r.top;
+        p.top = Math.round(r.top - y0); p.h = Math.max(1, Math.round(r.height));
+        w = Math.max(w, Math.round(r.width));
+        p.cv.width = Math.max(1, Math.round(r.width)) * dpr; p.cv.height = p.h * dpr;
+        p.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        h = Math.max(h, p.top + p.h);
+      });
+      seed();
+    }
+    function draw(t) {
+      var white = night || dark(), calm = still();
+      parts.forEach(function (p) {
+        var ctx = p.ctx;
+        ctx.clearRect(0, 0, w, p.h);
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i], y = s.y - p.top;
+          if (y < -10 || y > p.h + 10) continue;   /* each canvas draws only its own slice of the sky */
+          var a = calm ? s.base : s.base * (0.55 + 0.45 * Math.sin(t / s.tw * Math.PI * 2 + s.ph));
+          ctx.globalAlpha = Math.max(0, a) * (night && !s.glint ? 0.8 : 1);
+          ctx.fillStyle = gray ? GREYS[dark() ? 1 : 0][s.c % 6] : white && !s.glint ? "#ffffff" : palette[s.c % palette.length];
+          ctx.beginPath();
+          if (s.glint) {
+            /* a four-point glint: four tapered points meeting at the centre */
+            var r = s.r;
+            ctx.moveTo(s.x, y - r); ctx.quadraticCurveTo(s.x, y, s.x + r, y);
+            ctx.quadraticCurveTo(s.x, y, s.x, y + r); ctx.quadraticCurveTo(s.x, y, s.x - r, y);
+            ctx.quadraticCurveTo(s.x, y, s.x, y - r); ctx.closePath();
+          } else {
+            ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      });
+    }
+    function frame(t) {
+      raf = 0;
+      var dt = last ? Math.min(64, t - last) : 16; last = t;
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        s.y -= s.vy * dt / 1000;
+        if (s.y < -8) { s.y = h + 8; s.x = px(); }
+      }
+      draw(t);
+      loop();
+    }
+    function loop() {
+      if (raf || still() || !seen || document.hidden) { last = 0; return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; }
+    function refresh() { stop(); draw(performance.now()); loop(); }
+    size(); draw(performance.now());
+    requestAnimationFrame(function () { parts.forEach(function (p) { p.cv.classList.add("is-on"); }); });
+    if ("IntersectionObserver" in window) {
+      var vis = new Map();
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { vis.set(e.target, e.isIntersecting); });
+        seen = 0; vis.forEach(function (v) { if (v) seen++; });
+        if (seen) loop(); else stop();
+      });
+      parts.forEach(function (p) { io.observe(p.box); });
+    } else { seen = 1; loop(); }
+    if ("ResizeObserver" in window) {
+      var rt, ro = new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(function () { size(); refresh(); }, 120); });
+      parts.forEach(function (p) { ro.observe(p.box); });
+    }
+    fields.push({ stop: stop, loop: loop, refresh: refresh });
+  });
+  if (!fields.length) return;
+  document.addEventListener("visibilitychange", function () { fields.forEach(function (f) { if (document.hidden) f.stop(); else f.loop(); }); });
+  var all = function () { readPalette(); fields.forEach(function (f) { f.refresh(); }); };
+  new MutationObserver(all).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-motion", "data-cvd"] });
+  if (window.matchMedia) { var mq = matchMedia("(prefers-reduced-motion: reduce)"); if (mq.addEventListener) mq.addEventListener("change", all); }
 })();

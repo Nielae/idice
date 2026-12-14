@@ -1,0 +1,8 @@
+News thumbnails (Home). Stock photographs from Pexels, used under the Pexels licence (free, no attribution required).
+They show training sessions and a business meeting, not the events in the stories. Replace with the programme's own photos when it has them.
+
+skills-lab.jpg     https://www.pexels.com/photo/30879379/   by Kenneth Chiamaka Ejiofor   (computer lab with trainer)
+skills-class.jpg   https://www.pexels.com/photo/30879380/   by Kenneth Chiamaka Ejiofor   (trainer at screen, "Basic concepts")
+fund-meeting.jpg   https://www.pexels.com/photo/diverse-team-in-business-meeting-at-lagos-office-30677714/   by Ninthgrid   (meeting, Lagos office)
+
+Downloaded 14 December 2026 at 1920 px wide; 480 and 960 px WebP copies are what the page loads.
