@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>About iDICE | iDICE</title>
 <meta name="description" content="What iDICE is, who pays for it, who runs it and how to raise a concern.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -72,29 +72,56 @@
 <main id="main">
 
 <div class="wrap">
-  <div class="page-head seq" style="padding-top: clamp(32px, 5vw, 64px)">
-    <h1 class="display" data-sk>About iDICE</h1>
-    <p class="lede" data-sk>iDICE stands for Investment in Digital and Creative Enterprises. It is a Federal Government of Nigeria programme of about US$618 million that funds, trains and supports the country's tech and creative industries.</p>
+  <div class="page-head seq about-top" style="padding-top: clamp(32px, 5vw, 64px)">
+    <h1 class="display">About iDICE</h1>
+    <p class="lede">iDICE is a Federal Government of Nigeria programme that funds, trains and supports the country's tech and creative industries. The name stands for Investment in Digital and Creative Enterprises.</p>
+    <picture class="about-art"><source srcset="assets/about/team-dark.svg" media="not all" data-logo-dark><img src="assets/about/team-light.svg" width="936" height="505" alt=""></picture>
   </div>
 </div>
 
 <section class="section" style="padding-top: 0">
+  <div class="wrap split">
+    <div class="head">
+      <h2 class="h1">Why iDICE exists</h2>
+      <p class="lede">Nigeria has one of the world's largest youth populations and a fast-growing digital economy. But people building tech and creative businesses still face three problems.</p>
+    </div>
+    <ul class="whys reveal">
+      <li>Too little early funding</li>
+      <li>Not enough places to build</li>
+      <li>Gaps in skills and support</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
     <div class="head">
-      <h2 class="h1">What it does</h2>
+      <h2 class="h1">What we do</h2>
     </div>
-    <div class="choices reveal">
-      <div class="choice-cell"><a class="choice" href="programmes.html#skills">
-        <span class="choice-ic"><span class="ic ic-monitor" style="--s: 22px" aria-hidden="true"></span></span>
-        <span class="choice-text"><b>Enterprise and Skills</b><span>Training, innovation centres and early support that build talent and new businesses.</span></span>
-      </a></div><div class="choice-cell"><a class="choice" href="programmes.html#finance">
-        <span class="choice-ic"><span class="ic ic-coins" style="--s: 22px" aria-hidden="true"></span></span>
-        <span class="choice-text"><b>Access to Finance</b><span>Loans, grants and equity for tech and creative businesses at every stage.</span></span>
-      </a></div><div class="choice-cell"><a class="choice" href="programmes.html#environment">
-        <span class="choice-ic"><span class="ic ic-shield-tick" style="--s: 22px" aria-hidden="true"></span></span>
-        <span class="choice-text"><b>Enabling Environment</b><span>The laws, policies and standards that let those businesses start and grow.</span></span>
-      </a></div>
-    </div><p class="funds-foot"><a class="textlink" href="programmes.html"><span>See every programme and whether it is open</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
+    <div class="areas reveal">
+      <div class="area">
+        <span class="ic ic-monitor" style="--s: 28px" aria-hidden="true"></span>
+        <h3 class="h3">Enterprise and Skills</h3>
+        <p class="area-lead">Training, innovation centres and early support that build talent and new businesses.</p>
+        <p>People aged 15 to 35 train for free and get help finding work. Founders get mentoring and grants when a round opens, and 66 innovation centres are planned.</p>
+        <p class="area-sum"><b class="num">US$155.0M</b> budget</p>
+        <a class="btn btn-ghost btn-sm" href="programmes.html#skills">See skills programmes</a>
+      </div><div class="area">
+        <span class="ic ic-coins" style="--s: 28px" aria-hidden="true"></span>
+        <h3 class="h3">Access to Finance</h3>
+        <p class="area-lead">Loans, grants and equity for tech and creative businesses at every stage.</p>
+        <p>Two debt funds are open to businesses that are already trading. Grants for early founders come in rounds, and equity will come through professional fund managers.</p>
+        <p class="area-sum"><b class="num">US$442.7M</b> budget</p>
+        <a class="btn btn-ghost btn-sm" href="programmes.html#finance">See finance programmes</a>
+      </div><div class="area">
+        <span class="ic ic-shield-tick" style="--s: 28px" aria-hidden="true"></span>
+        <h3 class="h3">Enabling Environment</h3>
+        <p class="area-lead">The laws, policies and standards that let those businesses start and grow.</p>
+        <p>We help put the Nigeria Startup Act into practice and work on a national framework for ICT qualifications. There is nothing to apply for, but the results affect every business.</p>
+        <p class="area-sum"><b class="num">US$13.7M</b> budget</p>
+        <a class="btn btn-ghost btn-sm" href="programmes.html#environment">See our policy work</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -102,29 +129,77 @@
   <div class="wrap">
     <div class="head">
       <h2 class="h1">Who pays for it</h2>
-      <p class="lede measure">The money comes from the Federal Government, three development banks and private investors.</p>
+      <p class="lede measure">The Federal Government, three development banks and private money.</p>
     </div>
-    <ul class="ledger news sums reveal"><li><span class="when">US$170.0M</span><span class="what"><b>African Development Bank</b></span></li><li><span class="when">US$116.0M</span><span class="what"><b>Agence Française de Développement</b><small>A loan of €100 million</small></span></li><li><span class="when">US$70.0M</span><span class="what"><b>Islamic Development Bank</b></span></li><li><span class="when">US$45.0M</span><span class="what"><b>Federal Government of Nigeria, through the Bank of Industry</b></span></li><li><span class="when">US$208.0M</span><span class="what"><b>Private investors</b><small>Expected to invest alongside the Government in the DICE Funds</small></span></li><li><span class="when">US$8.7M</span><span class="what"><b>Fund managers</b></span></li></ul><p class="src-note">Source: African Development Bank appraisal report, 2021. Total US$617.7 million.</p>
+    <div class="pay reveal">
+      <p class="pay-total"><b class="num">US$617.7 million</b> in total</p>
+      <div class="pay-bar" aria-hidden="true"><span style="flex-grow: 170.0; --c: var(--mc-1)"></span><span style="flex-grow: 116.0; --c: var(--mc-2)"></span><span style="flex-grow: 70.0; --c: var(--mc-4)"></span><span style="flex-grow: 45.0; --c: var(--mc-5)"></span><span style="flex-grow: 208.0; --c: var(--mc-6)"></span><span style="flex-grow: 8.7; --c: var(--mc-7)"></span></div>
+      <div class="pay-groups">
+      <div class="pay-group">
+        <div class="pay-head"><h3 class="h3">Government and development banks</h3><b class="num">US$401.0M</b></div>
+        <ul><li style="--c: var(--mc-1)"><span class="pay-logo"><img src="assets/partners/afdb.png" alt="" loading="lazy"></span><span class="pay-who"><b>African Development Bank</b></span><span class="pay-sum num">US$170.0M</span></li><li style="--c: var(--mc-2)"><span class="pay-logo"><img src="assets/partners/afd.png" alt="" loading="lazy"></span><span class="pay-who"><b>Agence Française de Développement</b><small>A loan of €100 million</small></span><span class="pay-sum num">US$116.0M</span></li><li style="--c: var(--mc-4)"><span class="pay-logo"><img src="assets/partners/isdb.png" alt="" loading="lazy"></span><span class="pay-who"><b>Islamic Development Bank</b></span><span class="pay-sum num">US$70.0M</span></li><li style="--c: var(--mc-5)"><span class="pay-logo"><img src="assets/partners/fgn-arms.png" alt="" loading="lazy"></span><span class="pay-who"><b>Federal Government of Nigeria</b><small>Through the Bank of Industry</small></span><span class="pay-sum num">US$45.0M</span></li></ul>
+      </div>
+      <div class="pay-group">
+        <div class="pay-head"><h3 class="h3">Private money</h3><b class="num">US$216.7M</b></div>
+        <ul><li style="--c: var(--mc-6)"><span class="pay-who"><b>Private investors</b><small>Expected to invest alongside the Government in the DICE Funds</small></span><span class="pay-sum num">US$208.0M</span></li><li style="--c: var(--mc-7)"><span class="pay-who"><b>Fund managers</b></span><span class="pay-sum num">US$8.7M</span></li></ul>
+      </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h1">Who runs it</h2>
+      <p class="lede measure">We are the Programme Coordination Unit that runs iDICE inside the Bank of Industry. We will add our team's names and roles here soon.</p>
+    </div>
+    <ol class="flowline reveal">
+      <li>
+        <div class="flow-head"><span class="flow-ic"><span class="ic ic-money" style="--s: 22px" aria-hidden="true"></span></span><h3>Our funders</h3></div>
+        <p>The Federal Government, three development banks and private investors put in the money.</p>
+      </li>
+      <li class="is-us">
+        <div class="flow-head"><span class="flow-ic"><span class="ic ic-bank" style="--s: 22px" aria-hidden="true"></span></span><h3>Our team</h3></div>
+        <p>At the Bank of Industry, we manage the money, appoint the partners who deliver each programme, and report on results.</p>
+        <a class="textlink" href="results.html#skills"><span><span class="tl">See our results</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      </li>
+      <li>
+        <div class="flow-head"><span class="flow-ic"><span class="ic ic-people" style="--s: 22px" aria-hidden="true"></span></span><h3>Our partners</h3></div>
+        <p>Organisations across Nigeria deliver each programme with us.</p>
+        <table>
+          <thead><tr><th scope="col">Partner</th><th scope="col">What they deliver</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Training providers</th><td>Skills to Jobs</td></tr>
+            <tr><th scope="row">Universities and polytechnics</th><td>ICE Centres</td></tr>
+            <tr><th scope="row">Fund managers</th><td>DICE Funds</td></tr>
+          </tbody>
+        </table>
+      </li>
+    </ol>
+    <div class="oversight reveal">
+      <h3>How it is overseen</h3>
+      <dl>
+        <div><dt>Public reporting</dt><dd>Regular reports, accountable to the public.</dd></div>
+        <div><dt>Shared oversight</dt><dd>Government, development partners and the private sector all take part.</dd></div>
+        <div><dt>Tracked results</dt><dd>Clear milestones, measured throughout.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
   <div class="wrap two">
     <div>
-      <div class="head"><h2 class="h1">Who runs it</h2></div>
-      <div class="prose">
-        <p>We are the Programme Coordination Unit that runs iDICE inside the Bank of Industry. The unit manages the money, appoints the partners who deliver each programme, and reports on results.</p>
-        <p>We will add our team's names and roles here soon.</p>
-      </div>
-      <div class="head" style="margin-top: clamp(40px, 5vw, 64px)"><h2 class="h1">Frequently asked questions</h2></div>
-      <div class="faq"><details><summary>Does it cost anything to apply?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>No. Applying to any of our funds or programmes is free. We will never ask you to pay a fee to apply or to speed up your application, and neither will anyone at the Bank of Industry.</p></div></details><details><summary>Who can take part?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>It depends on the programme. Between them they cover startups, creative businesses, young people looking for skills and work, innovation hubs, universities and polytechnics.</p><p>The <a href="programmes.html">Programmes page</a> shows who each one is for.</p></div></details><details><summary>Which websites are official?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>idice.ng is our website. Applications for the debt funds are made on idice.boi.ng, the Bank of Industry's portal. Complaints are made on grm.idice.ng.</p></div></details><details><summary>How do I raise a concern?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Use our complaints desk at <a href="https://grm.idice.ng">grm.idice.ng</a>. You can complain without giving your name, and you get a number to track your complaint.</p><p>To report fraud or corruption, you can also write directly to the African Development Bank at <a href="mailto:whistleblowing@afdb.org">whistleblowing@afdb.org</a>.</p></div></details></div>
+      <div class="head"><h2 class="h1">Frequently asked questions</h2></div>
+      <div class="faq"><details><summary>Does it cost anything to apply?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>No. Applying to any of our funds or programmes is free. We will never ask you to pay a fee to apply or to speed up your application, and neither will anyone at the Bank of Industry.</p></div></details><details><summary>Who can take part?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>It depends on the programme. Between them they cover startups, creative businesses, young people looking for skills and work, innovation hubs, universities and polytechnics.</p><p>The <a href="programmes.html">Programmes page</a> shows who each one is for.</p></div></details><details><summary>Which websites are official?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>There are four: idice.ng is our website, idice.boi.ng is the Bank of Industry's portal for debt fund applications, idicestartupbridge.ng is for Founders Lab and Growth Lab, and grm.idice.ng is for complaints.</p></div></details><details><summary>How do I raise a concern?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Use our complaints desk at <a href="https://grm.idice.ng">grm.idice.ng</a>. You can complain without giving your name, and you get a number to track your complaint.</p><p>To report fraud or corruption, you can also write directly to the African Development Bank at <a href="mailto:whistleblowing@afdb.org">whistleblowing@afdb.org</a>.</p></div></details></div>
     </div>
     <aside class="contact">
           <h2 class="h3">Still unsure? Ask a person.</h2>
           <p>We reply within 2&nbsp;working days.</p>
           <ul>
-            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
-            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme<wbr>@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264<small>Bank of Industry, for debt fund applications</small></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
           </ul>
       <div class="contact-sub">
         <h3>Something gone wrong? Make a complaint.</h3>
@@ -151,7 +226,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -175,7 +250,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -223,9 +298,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

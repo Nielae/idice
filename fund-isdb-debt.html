@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>IsDB–iDICE Debt Fund | iDICE</title>
 <meta name="description" content="Non-interest, Sharia-compliant finance for equipment and other assets, for Nigerian tech and creative businesses.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -72,11 +72,11 @@
 <main id="main">
 
 <div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="funding.html">Funding</a><span aria-hidden="true">/</span><span>IsDB–iDICE Debt Fund</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="opportunities.html">Opportunities</a><span aria-hidden="true">/</span><span>IsDB–iDICE Debt Fund</span></nav>
   <div class="page-head seq">
-    <span class="status open" data-sk>Applications open</span>
-    <h1 class="display" data-sk>IsDB–iDICE Debt Fund</h1>
-    <p class="lede" data-sk>Finance with no interest, for the equipment and other assets your business needs to grow. Open to every eligible Nigerian, whatever their faith.</p>
+    <span class="status open">Applications open</span>
+    <h1 class="display">IsDB–iDICE Debt Fund</h1>
+    <p class="lede">Finance with no interest, for the equipment and other assets your business needs to grow. Open to every eligible Nigerian, whatever their faith.</p>
   </div>
 
   <div class="fund-layout">
@@ -122,8 +122,8 @@
           <h2 class="h3">Still unsure? Ask a person.</h2>
           <p>The Bank of Industry's team can answer questions about this fund. They reply within 2&nbsp;working days.</p>
           <ul>
-            <li><a class="contact-row" href="mailto:customercare@boi.ng"><span class="contact-k">Email</span><span class="contact-v">customercare@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
-            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="mailto:customercare@boi.ng"><span class="contact-k">Email</span><span class="contact-v">customercare<wbr>@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264<small>Bank of Industry, for debt fund applications</small></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
           </ul>
       <div class="contact-sub">
         <h3>Something gone wrong? Make a complaint.</h3>
@@ -139,15 +139,15 @@
     <aside class="apply-panel seq-late" aria-label="Apply">
       <h2 class="h3">Ready to apply?</h2>
       <p>It takes about 25 minutes. You can save your application and come back to it.</p>
-      <a class="btn btn-main" href="how-to-apply.html#check">Check if you qualify <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="btn btn-main" href="how-to-apply.html?need=isdb#check">Check if you qualify <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
       <p class="ext">Applying is free. You apply on idice.boi.ng, the Bank of Industry's official portal.</p>
-      <a class="textlink small" href="handoff.html"><span>Skip the check and apply</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink small" href="https://idice.boi.ng/"><span><span class="tl">Skip the check and apply</span></span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a>
     </aside>
   </div>
 </div>
 <div class="apply-bar">
   <span class="small"><b>Free to apply</b><br><span class="quiet">About 25 minutes</span></span>
-  <a class="btn btn-main" href="how-to-apply.html#check">Check if you qualify</a>
+  <a class="btn btn-main" href="how-to-apply.html?need=isdb#check">Check if you qualify</a>
 </div>
 <script>document.body.classList.add('has-apply-bar');</script>
 </main>
@@ -157,7 +157,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -181,7 +181,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -229,9 +229,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

@@ -6,12 +6,13 @@
 <meta name="color-scheme" content="light">
 <title>Backing Nigeria's tech and creative talent | iDICE</title>
 <meta name="description" content="iDICE funds businesses, trains young people and builds innovation centres across Nigeria. See what is open and who it is for. Free to apply.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="preload" as="image" href="assets/motif/swirl-tint.svg" media="(min-width: 861px)">
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +60,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -76,13 +77,13 @@
   <div class="wrap hero-grid">
     <div>
       <div class="seq">
-        <h1 class="display" data-sk data-light="2" data-accent="1"><span class="lt">Backing <span class="ac">Nigeria's</span></span> Tech and Creative Talent</h1>
-        <p class="lede" data-sk>Finance for businesses, free training for young people, and innovation centres on campuses. Backed by the Federal Government. Free to apply.</p>
+        <h1 class="display" data-light="2" data-accent="1"><span class="lt">Backing <span class="ac">Nigeria's</span></span> Tech and Creative Talent</h1>
+        <p class="lede">Finance for businesses, free training for young people, and innovation centres on campuses. Backed by the Federal Government. Free to apply.</p>
         <div class="hero-actions">
-          <a class="btn btn-main" href="#open-now" data-sk>See what is open <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-          <a class="btn btn-ghost" href="programmes.html" data-sk>The whole programme</a>
+          <a class="btn btn-main" href="#open-now">See what is open <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+          <a class="btn btn-ghost" href="programmes.html">The whole programme</a>
         </div>
-        <a class="open-line" href="programme-skills-to-jobs.html" data-sk data-cycle="[{&quot;href&quot;: &quot;programme-skills-to-jobs.html&quot;, &quot;name&quot;: &quot;Skills to Jobs&quot;, &quot;terms&quot;: &quot;Free training · ages 15 to 35&quot;}, {&quot;href&quot;: &quot;fund-boi-debt.html&quot;, &quot;name&quot;: &quot;BOI–iDICE Debt Fund&quot;, &quot;terms&quot;: &quot;Loans of &lt;span class='money'&gt;₦10M – ₦1B&lt;/span&gt;&quot;}, {&quot;href&quot;: &quot;fund-isdb-debt.html&quot;, &quot;name&quot;: &quot;IsDB–iDICE Debt Fund&quot;, &quot;terms&quot;: &quot;No-interest equipment finance&quot;}]">
+        <a class="open-line" href="programme-skills-to-jobs.html" data-cycle="[{&quot;href&quot;: &quot;programme-skills-to-jobs.html&quot;, &quot;name&quot;: &quot;Skills to Jobs&quot;, &quot;terms&quot;: &quot;Free training · ages 15 to 35&quot;}, {&quot;href&quot;: &quot;fund-boi-debt.html&quot;, &quot;name&quot;: &quot;BOI–iDICE Debt Fund&quot;, &quot;terms&quot;: &quot;Loans of &lt;span class='money'&gt;₦10M – ₦1B&lt;/span&gt;&quot;}, {&quot;href&quot;: &quot;fund-isdb-debt.html&quot;, &quot;name&quot;: &quot;IsDB–iDICE Debt Fund&quot;, &quot;terms&quot;: &quot;No-interest equipment finance&quot;}]">
           <span class="status open">Open now</span>
           <span class="cycle-text"><b class="roll"><span class="roll-line">Skills to Jobs</span></b>
           <span class="terms num roll"><span class="roll-line">Free training · ages 15 to 35</span></span></span>
@@ -118,8 +119,8 @@
   <div class="wrap">
     <div class="head mc-earmark">
       <span class="earmark-chip">Available Opportunities</span>
-      <h2 class="h1" data-sk="line">Open for applications now</h2>
-      <p class="lede measure" data-sk>You can apply to these three today. What you get and what it costs are below, before you click anything.</p>
+      <h2 class="h1">Open for applications now</h2>
+      <p class="lede measure">You can apply to these three today. What you get and what it costs are below, before you click anything.</p>
     </div>
     <ul class="funds funds-lead reveal"><li><a class="fund" href="fund-boi-debt.html">
   <span class="state"><span class="status open">Open</span></span>
@@ -138,8 +139,8 @@
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
 </a></li></ul>
     <div class="funds-after">
-      <p>Applying is free, and each page shows where to apply. The only official sites are idice.ng and idice.boi.ng.</p>
-      <a class="textlink" href="opportunities.html"><span>Every opportunity, including what opens next</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <p>Applying is free, and each page shows where to apply. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
+      <a class="textlink" href="opportunities.html"><span><span class="tl">Every opportunity, including what opens next</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
@@ -152,15 +153,15 @@
       <p class="lede measure">Everything we do sits in one of these areas, and each holds the programmes you can apply to. If you need money for your business, start with Access to Finance.</p>
     </div>
     <div class="choices comps reveal">
-      <div class="choice-cell"><a class="choice comp-card" href="programmes.html#skills" style="--step: var(--mc-4)" data-sk>
+      <div class="choice-cell"><a class="choice comp-card" href="programmes.html#skills" style="--step: var(--mc-4)">
         <span class="choice-ic"><span class="ic ic-monitor" style="--s: 22px" aria-hidden="true"></span></span>
         <span class="choice-text"><b>Enterprise and Skills</b><span>Training, innovation centres and early support that build talent and new businesses.</span></span>
         <span class="comp-meta"><span>6 programmes</span><span><span class="num money">US$155.0M</span> budget <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span></span>
-      </a></div><div class="choice-cell"><a class="choice comp-card" href="programmes.html#finance" style="--step: var(--mc-6)" data-sk>
+      </a></div><div class="choice-cell"><a class="choice comp-card" href="programmes.html#finance" style="--step: var(--mc-6)">
         <span class="choice-ic"><span class="ic ic-coins" style="--s: 22px" aria-hidden="true"></span></span>
         <span class="choice-text"><b>Access to Finance</b><span>Loans, grants and equity for tech and creative businesses at every stage.</span></span>
         <span class="comp-meta"><span>3 programmes</span><span><span class="num money">US$442.7M</span> budget <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span></span>
-      </a></div><div class="choice-cell"><a class="choice comp-card" href="programmes.html#environment" style="--step: var(--mc-5)" data-sk>
+      </a></div><div class="choice-cell"><a class="choice comp-card" href="programmes.html#environment" style="--step: var(--mc-5)">
         <span class="choice-ic"><span class="ic ic-shield-tick" style="--s: 22px" aria-hidden="true"></span></span>
         <span class="choice-text"><b>Enabling Environment</b><span>The laws, policies and standards that let those businesses start and grow.</span></span>
         <span class="comp-meta"><span>2 programmes</span><span><span class="num money">US$13.7M</span> budget <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span></span>
@@ -175,7 +176,7 @@
     <div class="head">
       <h2 class="h1">What we have done, and what we have promised</h2>
       <p class="lede measure">What we have delivered so far, and how far we still have to go. Every figure links to its source.</p>
-      <a class="textlink head-act" href="results.html"><span>All results and targets</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink head-act" href="results.html#skills"><span><span class="tl">All results and targets</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
     </div>
     <ul class="ledger reveal">
       <li><span class="kind result">Result</span><span class="fig num">185</span><span class="what">founders joined the first Founders Lab cohort, chosen from more than 7,000 applications. 38% are women.<small>Source: idice.ng news, June 2026</small></span></li>
@@ -192,30 +193,22 @@
     <div class="head">
       <h2 class="h1">Our latest news</h2>
     </div>
-    <ul class="news-cols has-thumbs reveal">
-      <li style="--thumb: var(--mc-1)">
-        <a class="news-thumb is-photo" href="https://nairametrics.com/2026/12/04/federal-government-mobilises-50000-young-nigerians-across-north-central-for-job-ready-digital-and-creative-skills/" tabindex="-1" aria-hidden="true">
-          <img class="news-photo" src="assets/news/skills-lab-960.webp" srcset="assets/news/skills-lab-480.webp 480w, assets/news/skills-lab-960.webp 960w" sizes="(max-width: 860px) 112px, (max-width: 1200px) 30vw, 380px" width="960" height="640" alt="" loading="lazy">
-          <span class="news-tag">Milestone</span>
-        </a>
-        <time class="when" datetime="2026-12-04">4 Dec 2026</time><span class="what"><a href="https://nairametrics.com/2026/12/04/federal-government-mobilises-50000-young-nigerians-across-north-central-for-job-ready-digital-and-creative-skills/">50,000 young people mobilised for Skills to Jobs in the North-Central zone</a><small>Source: Nairametrics</small></span>
-      </li>
-      <li style="--thumb: var(--mc-6)">
-        <a class="news-thumb is-photo" href="https://nairametrics.com/2026/09/29/fg-launches-idice-skills-to-jobs-programme-for-300000-young-nigerians/" tabindex="-1" aria-hidden="true">
-          <img class="news-photo" src="assets/news/skills-class-960.webp" srcset="assets/news/skills-class-480.webp 480w, assets/news/skills-class-960.webp 960w" sizes="(max-width: 860px) 112px, (max-width: 1200px) 30vw, 380px" width="960" height="640" alt="" loading="lazy">
-          <span class="news-tag">Launch</span>
-        </a>
-        <time class="when" datetime="2026-09-29">29 Sep 2026</time><span class="what"><a href="https://nairametrics.com/2026/09/29/fg-launches-idice-skills-to-jobs-programme-for-300000-young-nigerians/">Skills to Jobs opens in all six zones</a><small>Source: Nairametrics</small></span>
-      </li>
-      <li style="--thumb: var(--mc-5)">
-        <a class="news-thumb is-photo" href="https://dailytrust.com/boi-appoints-kuramo-capital-to-manage-170-6m-idice-fund-of-funds/" tabindex="-1" aria-hidden="true">
-          <img class="news-photo" src="assets/news/fund-meeting-960.webp" srcset="assets/news/fund-meeting-480.webp 480w, assets/news/fund-meeting-960.webp 960w" sizes="(max-width: 860px) 112px, (max-width: 1200px) 30vw, 380px" width="960" height="640" alt="" loading="lazy">
-          <span class="news-tag">Appointment</span>
-        </a>
-        <time class="when" datetime="2026-07-01">1 Jul 2026</time><span class="what"><a href="https://dailytrust.com/boi-appoints-kuramo-capital-to-manage-170-6m-idice-fund-of-funds/">Kuramo Capital appointed to manage the US$170.6 million Fund of Funds</a><small>Source: Daily Trust</small></span>
-      </li>
-    </ul>
-    <p class="list-after"><a class="textlink" href="news.html"><span>All news</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
+    <div class="news-home reveal">
+      <article class="ncard is-feature">
+        <div class="news-thumb is-photo " style="--thumb: var(--mc-1)"><img class="news-photo" src="assets/news/skills-lab-960.webp" srcset="assets/news/skills-lab-480.webp 480w, assets/news/skills-lab-960.webp 960w" sizes="(max-width: 860px) 92vw, 660px" width="960" height="640" alt="" style="object-position: 50% 60%" loading="lazy"></div>
+        <div class="ncard-text">
+          <h3 class="ncard-title"><a href="news-skills-to-jobs-north-central.html">50,000 young people mobilised for Skills to Jobs in the North-Central zone</a></h3>
+          <p class="ncard-meta"><span>Progress</span><time datetime="2026-12-04">4 Dec 2026</time></p>
+          <p class="ncard-sum">Young people from six states and the FCT are joining 11 months of digital training, with help finding work at the end of it.</p>
+        </div>
+      </article>
+      <ul class="news-rows">
+        <li class="ncard"><div><h3 class="ncard-title"><a href="news-skills-to-jobs-launch.html">Skills to Jobs opens in all six zones</a></h3><p class="ncard-meta"><span>Launch</span><time datetime="2026-09-29">29 Sep 2026</time></p></div><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></li>
+        <li class="ncard"><div><h3 class="ncard-title"><a href="news-debt-funds-open.html">Two debt funds open with US$110 million for tech and creative businesses</a></h3><p class="ncard-meta"><span>Launch</span><time datetime="2026-07-28">28 Jul 2026</time></p></div><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></li>
+        <li class="ncard"><div><h3 class="ncard-title"><a href="news-hubs-training-terms.html">Terms published for a partner to train hubs and accelerators</a></h3><p class="ncard-meta"><span>Notice</span><time datetime="2026-07-15">15 Jul 2026</time></p></div><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></li>
+      </ul>
+    </div>
+    <p class="list-after"><a class="btn btn-ghost" href="news.html">All news <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
   </div>
 </section>
 
@@ -236,16 +229,16 @@
         <div class="fs-slides" id="fs-slides" aria-live="off">
         <article class="fs-slide is-on" id="fs-0" role="group" aria-roledescription="slide" aria-label="1 of 6: FreshChain">
           <figure class="fs-photo">
-            <div class="fs-frame" data-sk><img src="assets/portraits/founder-3-crop-960.webp" srcset="assets/portraits/founder-3-crop-480.webp 480w, assets/portraits/founder-3-crop-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Chidinma Okafor" width="720" height="900" decoding="async" style="object-position: 50% 16%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
+            <div class="fs-frame"><img src="assets/portraits/founder-3-crop-960.webp" srcset="assets/portraits/founder-3-crop-480.webp 480w, assets/portraits/founder-3-crop-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Chidinma Okafor" width="720" height="900" decoding="async" style="object-position: 50% 16%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
             <figcaption><b>Chidinma Okafor</b><span>FreshChain, Enugu</span></figcaption>
           </figure>
           <div class="fs-story">
             <p class="fs-sector">AgriTech</p>
-            <blockquote class="fs-quote" data-sk>“I knew the full cost before I applied. That is why I trusted it enough to try.”</blockquote>
+            <blockquote class="fs-quote">“I knew the full cost before I applied. That is why I trusted it enough to try.”</blockquote>
             <figure class="fs-chart" data-points='[["Q1 2025","₦380M",0.00,78.47],["Q2 2025","₦420M",14.29,76.20],["Q3 2025","₦470M",28.57,73.37],["Q4 2025","₦520M",42.86,70.53],["Q1 2026","₦640M",57.14,63.73],["Q2 2026","₦860M",71.43,51.27],["Q3 2026","₦1.1B",85.71,34.83],["Q4 2026","₦1.5B",100.00,15.00]]'>
               <figcaption class="fs-chart-head">Valuation<span class="vh">, Q1 2025 to Q4 2026. Valuation grew from ₦380M in Q1 2025 to ₦1.5B in Q4 2026. The iDICE loan came in Q1 2026.</span></figcaption>
               <div class="fs-plot" aria-hidden="true">
-                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path class="fs-area" d="M0.00,31.39 L14.29,30.48 L28.57,29.35 L42.86,28.21 L57.14,25.49 L71.43,20.51 L85.71,13.93 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,31.39 L14.29,30.48 L28.57,29.35 L42.86,28.21 L57.14,25.49 L71.43,20.51 L85.71,13.93 L100.00,6.00"></path></svg>
+                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="fs-fade-1" x1="0" y1="0" x2="0" y2="1"><stop class="fs-fade-top" offset="0"></stop><stop class="fs-fade-end" offset="1"></stop></linearGradient></defs><path class="fs-area" fill="url(#fs-fade-1)" d="M0.00,31.39 L14.29,30.48 L28.57,29.35 L42.86,28.21 L57.14,25.49 L71.43,20.51 L85.71,13.93 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,31.39 L14.29,30.48 L28.57,29.35 L42.86,28.21 L57.14,25.49 L71.43,20.51 L85.71,13.93 L100.00,6.00"></path></svg>
                 <span class="fs-loan-label" style="left: 57.14%">iDICE loan</span>
                 <span class="fs-start" style="top: 78.47%">₦380M</span>
                 <span class="fs-dot" style="left: 100%; top: 15.00%"></span>
@@ -255,7 +248,7 @@
               <div class="vh"><table><caption>Valuation by quarter</caption><tbody><tr><th scope="row">Q1 2025</th><td>₦380M</td></tr><tr><th scope="row">Q2 2025</th><td>₦420M</td></tr><tr><th scope="row">Q3 2025</th><td>₦470M</td></tr><tr><th scope="row">Q4 2025</th><td>₦520M</td></tr><tr><th scope="row">Q1 2026</th><td>₦640M</td></tr><tr><th scope="row">Q2 2026</th><td>₦860M</td></tr><tr><th scope="row">Q3 2026</th><td>₦1.1B</td></tr><tr><th scope="row">Q4 2026</th><td>₦1.5B</td></tr></tbody></table></div>
             </figure>
             <div class="fs-fund">
-              <p class="fs-amt num" data-sk>₦1.5 billion</p>
+              <p class="fs-amt num">₦1.5 billion</p>
               <p class="fs-unit">in valuation</p>
               <p class="fs-desc">Backed with a ₦120 million growth loan</p>
               <p class="fs-meta">BOI–iDICE Debt Fund · 2026</p>
@@ -264,16 +257,16 @@
         </article>
         <article class="fs-slide" id="fs-1" role="group" aria-roledescription="slide" aria-label="2 of 6: Medisight Diagnostics">
           <figure class="fs-photo">
-            <div class="fs-frame" data-sk><img src="assets/portraits/amina-bello-960.webp" srcset="assets/portraits/amina-bello-480.webp 480w, assets/portraits/amina-bello-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Amina Bello" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 0%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
+            <div class="fs-frame"><img src="assets/portraits/amina-bello-960.webp" srcset="assets/portraits/amina-bello-480.webp 480w, assets/portraits/amina-bello-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Amina Bello" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 0%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
             <figcaption><b>Amina Bello</b><span>Medisight Diagnostics, Kano</span></figcaption>
           </figure>
           <div class="fs-story">
             <p class="fs-sector">HealthTech</p>
-            <blockquote class="fs-quote" data-sk>“The pause before repayments gave us six months to install the machines and start earning from them.”</blockquote>
+            <blockquote class="fs-quote">“The pause before repayments gave us six months to install the machines and start earning from them.”</blockquote>
             <figure class="fs-chart" data-points='[["Q1 2025","₦260M",0.00,75.44],["Q2 2025","₦290M",14.29,72.61],["Q3 2025","₦310M",28.57,70.72],["Q4 2025","₦350M",42.86,66.94],["Q1 2026","₦420M",57.14,60.33],["Q2 2026","₦560M",71.43,47.11],["Q3 2026","₦720M",85.71,32.00],["Q4 2026","₦900M",100.00,15.00]]'>
               <figcaption class="fs-chart-head">Valuation<span class="vh">, Q1 2025 to Q4 2026. Valuation grew from ₦260M in Q1 2025 to ₦900M in Q4 2026. The iDICE finance came in Q1 2026.</span></figcaption>
               <div class="fs-plot" aria-hidden="true">
-                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path class="fs-area" d="M0.00,30.18 L14.29,29.04 L28.57,28.29 L42.86,26.78 L57.14,24.13 L71.43,18.84 L85.71,12.80 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,30.18 L14.29,29.04 L28.57,28.29 L42.86,26.78 L57.14,24.13 L71.43,18.84 L85.71,12.80 L100.00,6.00"></path></svg>
+                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="fs-fade-2" x1="0" y1="0" x2="0" y2="1"><stop class="fs-fade-top" offset="0"></stop><stop class="fs-fade-end" offset="1"></stop></linearGradient></defs><path class="fs-area" fill="url(#fs-fade-2)" d="M0.00,30.18 L14.29,29.04 L28.57,28.29 L42.86,26.78 L57.14,24.13 L71.43,18.84 L85.71,12.80 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,30.18 L14.29,29.04 L28.57,28.29 L42.86,26.78 L57.14,24.13 L71.43,18.84 L85.71,12.80 L100.00,6.00"></path></svg>
                 <span class="fs-loan-label" style="left: 57.14%">iDICE finance</span>
                 <span class="fs-start" style="top: 75.44%">₦260M</span>
                 <span class="fs-dot" style="left: 100%; top: 15.00%"></span>
@@ -283,7 +276,7 @@
               <div class="vh"><table><caption>Valuation by quarter</caption><tbody><tr><th scope="row">Q1 2025</th><td>₦260M</td></tr><tr><th scope="row">Q2 2025</th><td>₦290M</td></tr><tr><th scope="row">Q3 2025</th><td>₦310M</td></tr><tr><th scope="row">Q4 2025</th><td>₦350M</td></tr><tr><th scope="row">Q1 2026</th><td>₦420M</td></tr><tr><th scope="row">Q2 2026</th><td>₦560M</td></tr><tr><th scope="row">Q3 2026</th><td>₦720M</td></tr><tr><th scope="row">Q4 2026</th><td>₦900M</td></tr></tbody></table></div>
             </figure>
             <div class="fs-fund">
-              <p class="fs-amt num" data-sk>₦900 million</p>
+              <p class="fs-amt num">₦900 million</p>
               <p class="fs-unit">in valuation</p>
               <p class="fs-desc">Backed with ₦85 million in non-interest equipment finance</p>
               <p class="fs-meta">IsDB–iDICE Debt Fund · 2026</p>
@@ -292,16 +285,16 @@
         </article>
         <article class="fs-slide" id="fs-2" role="group" aria-roledescription="slide" aria-label="3 of 6: Kola Animation Studio">
           <figure class="fs-photo">
-            <div class="fs-frame" data-sk><img src="assets/portraits/founder-2-crop-960.webp" srcset="assets/portraits/founder-2-crop-480.webp 480w, assets/portraits/founder-2-crop-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Tunde Adeyemi" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 18%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
+            <div class="fs-frame"><img src="assets/portraits/founder-2-crop-960.webp" srcset="assets/portraits/founder-2-crop-480.webp 480w, assets/portraits/founder-2-crop-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Tunde Adeyemi" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 18%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
             <figcaption><b>Tunde Adeyemi</b><span>Kola Animation Studio, Lagos</span></figcaption>
           </figure>
           <div class="fs-story">
             <p class="fs-sector">Animation</p>
-            <blockquote class="fs-quote" data-sk>“We hired twelve artists and delivered our first series for a streaming service. A bank loan at 28% would have sunk us.”</blockquote>
+            <blockquote class="fs-quote">“We hired twelve artists and delivered our first series for a streaming service. A bank loan at 28% would have sunk us.”</blockquote>
             <figure class="fs-chart" data-points='[["Q1 2025","₦120M",0.00,77.33],["Q2 2025","₦140M",14.29,73.56],["Q3 2025","₦150M",28.57,71.67],["Q4 2025","₦175M",42.86,66.94],["Q1 2026","₦230M",57.14,56.56],["Q2 2026","₦300M",71.43,43.33],["Q3 2026","₦380M",85.71,28.22],["Q4 2026","₦450M",100.00,15.00]]'>
               <figcaption class="fs-chart-head">Valuation<span class="vh">, Q1 2025 to Q4 2026. Valuation grew from ₦120M in Q1 2025 to ₦450M in Q4 2026. The iDICE loan came in Q1 2026.</span></figcaption>
               <div class="fs-plot" aria-hidden="true">
-                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path class="fs-area" d="M0.00,30.93 L14.29,29.42 L28.57,28.67 L42.86,26.78 L57.14,22.62 L71.43,17.33 L85.71,11.29 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,30.93 L14.29,29.42 L28.57,28.67 L42.86,26.78 L57.14,22.62 L71.43,17.33 L85.71,11.29 L100.00,6.00"></path></svg>
+                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="fs-fade-3" x1="0" y1="0" x2="0" y2="1"><stop class="fs-fade-top" offset="0"></stop><stop class="fs-fade-end" offset="1"></stop></linearGradient></defs><path class="fs-area" fill="url(#fs-fade-3)" d="M0.00,30.93 L14.29,29.42 L28.57,28.67 L42.86,26.78 L57.14,22.62 L71.43,17.33 L85.71,11.29 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,30.93 L14.29,29.42 L28.57,28.67 L42.86,26.78 L57.14,22.62 L71.43,17.33 L85.71,11.29 L100.00,6.00"></path></svg>
                 <span class="fs-loan-label" style="left: 57.14%">iDICE loan</span>
                 <span class="fs-start" style="top: 77.33%">₦120M</span>
                 <span class="fs-dot" style="left: 100%; top: 15.00%"></span>
@@ -311,7 +304,7 @@
               <div class="vh"><table><caption>Valuation by quarter</caption><tbody><tr><th scope="row">Q1 2025</th><td>₦120M</td></tr><tr><th scope="row">Q2 2025</th><td>₦140M</td></tr><tr><th scope="row">Q3 2025</th><td>₦150M</td></tr><tr><th scope="row">Q4 2025</th><td>₦175M</td></tr><tr><th scope="row">Q1 2026</th><td>₦230M</td></tr><tr><th scope="row">Q2 2026</th><td>₦300M</td></tr><tr><th scope="row">Q3 2026</th><td>₦380M</td></tr><tr><th scope="row">Q4 2026</th><td>₦450M</td></tr></tbody></table></div>
             </figure>
             <div class="fs-fund">
-              <p class="fs-amt num" data-sk>₦450 million</p>
+              <p class="fs-amt num">₦450 million</p>
               <p class="fs-unit">in valuation</p>
               <p class="fs-desc">Backed with a ₦40 million growth loan</p>
               <p class="fs-meta">BOI–iDICE Debt Fund · 2026</p>
@@ -320,16 +313,16 @@
         </article>
         <article class="fs-slide" id="fs-3" role="group" aria-roledescription="slide" aria-label="4 of 6: Adire House">
           <figure class="fs-photo">
-            <div class="fs-frame" data-sk><img src="assets/portraits/founder-4-960.webp" srcset="assets/portraits/founder-4-480.webp 480w, assets/portraits/founder-4-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Zainab Yusuf" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 18%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
+            <div class="fs-frame"><img src="assets/portraits/founder-4-960.webp" srcset="assets/portraits/founder-4-480.webp 480w, assets/portraits/founder-4-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Zainab Yusuf" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 18%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
             <figcaption><b>Zainab Yusuf</b><span>Adire House, Abeokuta</span></figcaption>
           </figure>
           <div class="fs-story">
             <p class="fs-sector">Fashion</p>
-            <blockquote class="fs-quote" data-sk>“We went from dyeing cloth in my mother’s yard to a workshop with eighteen staff, and we export to three countries now.”</blockquote>
+            <blockquote class="fs-quote">“We went from dyeing cloth in my mother’s yard to a workshop with eighteen staff, and we export to three countries now.”</blockquote>
             <figure class="fs-chart" data-points='[["Q1 2025","₦210M",0.00,74.50],["Q2 2025","₦230M",14.29,72.07],["Q3 2025","₦260M",28.57,68.43],["Q4 2025","₦290M",42.86,64.79],["Q1 2026","₦350M",57.14,57.50],["Q2 2026","₦460M",71.43,44.14],["Q3 2026","₦580M",85.71,29.57],["Q4 2026","₦700M",100.00,15.00]]'>
               <figcaption class="fs-chart-head">Valuation<span class="vh">, Q1 2025 to Q4 2026. Valuation grew from ₦210M in Q1 2025 to ₦700M in Q4 2026. The iDICE loan came in Q1 2026.</span></figcaption>
               <div class="fs-plot" aria-hidden="true">
-                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path class="fs-area" d="M0.00,29.80 L14.29,28.83 L28.57,27.37 L42.86,25.91 L57.14,23.00 L71.43,17.66 L85.71,11.83 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,29.80 L14.29,28.83 L28.57,27.37 L42.86,25.91 L57.14,23.00 L71.43,17.66 L85.71,11.83 L100.00,6.00"></path></svg>
+                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="fs-fade-4" x1="0" y1="0" x2="0" y2="1"><stop class="fs-fade-top" offset="0"></stop><stop class="fs-fade-end" offset="1"></stop></linearGradient></defs><path class="fs-area" fill="url(#fs-fade-4)" d="M0.00,29.80 L14.29,28.83 L28.57,27.37 L42.86,25.91 L57.14,23.00 L71.43,17.66 L85.71,11.83 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,29.80 L14.29,28.83 L28.57,27.37 L42.86,25.91 L57.14,23.00 L71.43,17.66 L85.71,11.83 L100.00,6.00"></path></svg>
                 <span class="fs-loan-label" style="left: 57.14%">iDICE loan</span>
                 <span class="fs-start" style="top: 74.50%">₦210M</span>
                 <span class="fs-dot" style="left: 100%; top: 15.00%"></span>
@@ -339,7 +332,7 @@
               <div class="vh"><table><caption>Valuation by quarter</caption><tbody><tr><th scope="row">Q1 2025</th><td>₦210M</td></tr><tr><th scope="row">Q2 2025</th><td>₦230M</td></tr><tr><th scope="row">Q3 2025</th><td>₦260M</td></tr><tr><th scope="row">Q4 2025</th><td>₦290M</td></tr><tr><th scope="row">Q1 2026</th><td>₦350M</td></tr><tr><th scope="row">Q2 2026</th><td>₦460M</td></tr><tr><th scope="row">Q3 2026</th><td>₦580M</td></tr><tr><th scope="row">Q4 2026</th><td>₦700M</td></tr></tbody></table></div>
             </figure>
             <div class="fs-fund">
-              <p class="fs-amt num" data-sk>₦700 million</p>
+              <p class="fs-amt num">₦700 million</p>
               <p class="fs-unit">in valuation</p>
               <p class="fs-desc">Backed with a ₦60 million growth loan</p>
               <p class="fs-meta">BOI–iDICE Debt Fund · 2026</p>
@@ -348,16 +341,16 @@
         </article>
         <article class="fs-slide" id="fs-4" role="group" aria-roledescription="slide" aria-label="5 of 6: Ledgerly">
           <figure class="fs-photo">
-            <div class="fs-frame" data-sk><img src="assets/portraits/founder-5-960.webp" srcset="assets/portraits/founder-5-480.webp 480w, assets/portraits/founder-5-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Emeka Nwosu" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 0%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
+            <div class="fs-frame"><img src="assets/portraits/founder-5-960.webp" srcset="assets/portraits/founder-5-480.webp 480w, assets/portraits/founder-5-960.webp 960w" sizes="(max-width: 860px) calc(100vw - 80px), 400px" alt="Portrait of Emeka Nwosu" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 0%"><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
             <figcaption><b>Emeka Nwosu</b><span>Ledgerly, Abuja</span></figcaption>
           </figure>
           <div class="fs-story">
             <p class="fs-sector">Fintech</p>
-            <blockquote class="fs-quote" data-sk>“The loan paid for our servers and a support team. Three thousand market traders now keep their books on our app.”</blockquote>
+            <blockquote class="fs-quote">“The loan paid for our servers and a support team. Three thousand market traders now keep their books on our app.”</blockquote>
             <figure class="fs-chart" data-points='[["Q1 2025","₦520M",0.00,78.95],["Q2 2025","₦600M",14.29,75.71],["Q3 2025","₦680M",28.57,72.48],["Q4 2025","₦790M",42.86,68.02],["Q1 2026","₦980M",57.14,60.33],["Q2 2026","₦1.3B",71.43,47.38],["Q3 2026","₦1.7B",85.71,31.19],["Q4 2026","₦2.1B",100.00,15.00]]'>
               <figcaption class="fs-chart-head">Valuation<span class="vh">, Q1 2025 to Q4 2026. Valuation grew from ₦520M in Q1 2025 to ₦2.1B in Q4 2026. The iDICE loan came in Q1 2026.</span></figcaption>
               <div class="fs-plot" aria-hidden="true">
-                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path class="fs-area" d="M0.00,31.58 L14.29,30.29 L28.57,28.99 L42.86,27.21 L57.14,24.13 L71.43,18.95 L85.71,12.48 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,31.58 L14.29,30.29 L28.57,28.99 L42.86,27.21 L57.14,24.13 L71.43,18.95 L85.71,12.48 L100.00,6.00"></path></svg>
+                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="fs-fade-5" x1="0" y1="0" x2="0" y2="1"><stop class="fs-fade-top" offset="0"></stop><stop class="fs-fade-end" offset="1"></stop></linearGradient></defs><path class="fs-area" fill="url(#fs-fade-5)" d="M0.00,31.58 L14.29,30.29 L28.57,28.99 L42.86,27.21 L57.14,24.13 L71.43,18.95 L85.71,12.48 L100.00,6.00 L100,40 L0,40 Z"></path><line class="fs-loan" x1="57.14" y1="0" x2="57.14" y2="40"></line><path class="fs-line" d="M0.00,31.58 L14.29,30.29 L28.57,28.99 L42.86,27.21 L57.14,24.13 L71.43,18.95 L85.71,12.48 L100.00,6.00"></path></svg>
                 <span class="fs-loan-label" style="left: 57.14%">iDICE loan</span>
                 <span class="fs-start" style="top: 78.95%">₦520M</span>
                 <span class="fs-dot" style="left: 100%; top: 15.00%"></span>
@@ -367,7 +360,7 @@
               <div class="vh"><table><caption>Valuation by quarter</caption><tbody><tr><th scope="row">Q1 2025</th><td>₦520M</td></tr><tr><th scope="row">Q2 2025</th><td>₦600M</td></tr><tr><th scope="row">Q3 2025</th><td>₦680M</td></tr><tr><th scope="row">Q4 2025</th><td>₦790M</td></tr><tr><th scope="row">Q1 2026</th><td>₦980M</td></tr><tr><th scope="row">Q2 2026</th><td>₦1.3B</td></tr><tr><th scope="row">Q3 2026</th><td>₦1.7B</td></tr><tr><th scope="row">Q4 2026</th><td>₦2.1B</td></tr></tbody></table></div>
             </figure>
             <div class="fs-fund">
-              <p class="fs-amt num" data-sk>₦2.1 billion</p>
+              <p class="fs-amt num">₦2.1 billion</p>
               <p class="fs-unit">in valuation</p>
               <p class="fs-desc">Backed with a ₦150 million growth loan</p>
               <p class="fs-meta">BOI–iDICE Debt Fund · 2026</p>
@@ -376,12 +369,12 @@
         </article>
         <article class="fs-slide fs-end" id="fs-5" role="group" aria-roledescription="slide" aria-label="6 of 6: All founder stories">
           <figure class="fs-photo">
-            <div class="fs-frame fs-sheet" data-sk><img class="fs-tile" src="assets/portraits/founder-3-crop-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 16%"><img class="fs-tile" src="assets/portraits/amina-bello-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 0%"><img class="fs-tile" src="assets/portraits/founder-2-crop-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 18%"><img class="fs-tile" src="assets/portraits/founder-4-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 18%"><img class="fs-tile" src="assets/portraits/founder-5-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 0%"><span class="fs-tile fs-more" aria-hidden="true"><b>+407</b><span>more founders</span></span><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
+            <div class="fs-frame fs-sheet"><img class="fs-tile" src="assets/portraits/founder-3-crop-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 16%"><img class="fs-tile" src="assets/portraits/amina-bello-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 0%"><img class="fs-tile" src="assets/portraits/founder-2-crop-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 18%"><img class="fs-tile" src="assets/portraits/founder-4-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 18%"><img class="fs-tile" src="assets/portraits/founder-5-480.webp" alt="" loading="lazy" decoding="async" width="480" height="600" style="object-position: 50% 0%"><span class="fs-tile fs-more" aria-hidden="true"><b>+407</b><span>more founders</span></span><span class="fs-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="fs-ring-track" cx="16" cy="16" r="12"></circle><circle class="fs-ring-fill" cx="16" cy="16" r="12" pathLength="1"></circle></svg></span></div>
             <figcaption><b>412 businesses funded</b><span>In 31 of Nigeria’s 36 states and the FCT</span></figcaption>
           </figure>
           <div class="fs-story">
             <p class="fs-sector">All founders</p>
-            <h3 class="fs-quote fs-end-line" data-sk>407 more founders have a story like these.</h3>
+            <h3 class="fs-quote fs-end-line">407 more founders have a story like these.</h3>
             <p class="fs-end-sub">Read how founders in every sector used their funding: what they borrowed, what it cost and what changed.</p>
             <ul class="fs-index"><li><button type="button" data-fs-jump="0"><b>Chidinma Okafor</b><span>FreshChain · AgriTech</span><span class="ic ic-arrow-right" aria-hidden="true"></span><span class="vh">: back to this story</span></button></li><li><button type="button" data-fs-jump="1"><b>Amina Bello</b><span>Medisight Diagnostics · HealthTech</span><span class="ic ic-arrow-right" aria-hidden="true"></span><span class="vh">: back to this story</span></button></li><li><button type="button" data-fs-jump="2"><b>Tunde Adeyemi</b><span>Kola Animation Studio · Animation</span><span class="ic ic-arrow-right" aria-hidden="true"></span><span class="vh">: back to this story</span></button></li><li><button type="button" data-fs-jump="3"><b>Zainab Yusuf</b><span>Adire House · Fashion</span><span class="ic ic-arrow-right" aria-hidden="true"></span><span class="vh">: back to this story</span></button></li><li><button type="button" data-fs-jump="4"><b>Emeka Nwosu</b><span>Ledgerly · Fintech</span><span class="ic ic-arrow-right" aria-hidden="true"></span><span class="vh">: back to this story</span></button></li></ul>
             <div class="fs-fund fs-end-foot">
@@ -402,10 +395,10 @@
       <p class="lede measure">Not applying for anything? Start here.</p>
     </div>
     <div class="quick reveal">
-      <a class="textlink" href="partners.html#invest"><span>Fund managers and investors</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="partners.html#deliver"><span>Universities, polytechnics and hubs</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="partners.html#funders"><span>Development partners: reports and procurement</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="news.html"><span>Press: news and contacts</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="partners.html#invest"><span class="ic ic-money lead-ic" style="--s: 24px" aria-hidden="true"></span><span><span class="tl">Fund managers and investors</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="partners.html#deliver"><span class="ic ic-cap lead-ic" style="--s: 24px" aria-hidden="true"></span><span><span class="tl">Universities, polytechnics and hubs</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="partners.html#funders"><span class="ic ic-document-text lead-ic" style="--s: 24px" aria-hidden="true"></span><span><span class="tl">Development partners: reports and procurement</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="news.html"><span class="ic ic-newspaper lead-ic" style="--s: 24px" aria-hidden="true"></span><span><span class="tl">Press: news and contacts</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
@@ -414,14 +407,14 @@
   <div class="wrap two">
     <div>
       <div class="head"><h2 class="h2">Frequently asked questions</h2></div>
-      <div class="faq"><details><summary>What is iDICE?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>iDICE stands for Investment in Digital and Creative Enterprises. It is a Federal Government of Nigeria programme, worth about US$618 million, that funds and supports tech and creative businesses. The Bank of Industry runs it.</p></div></details><details><summary>Who can apply?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>It depends on the fund or programme. Between them they cover startups, creative businesses, young people looking for skills and work, innovation hubs, universities and polytechnics.</p><p>The <a href="programmes.html">Programmes page</a> shows who each one is for.</p></div></details><details><summary>Does it cost anything to apply?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>No. Applying is free. We will never ask you to pay a fee to apply or to speed up your application, and neither will anyone at the Bank of Industry.</p></div></details><details><summary>What is the difference between the two debt funds?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>The BOI–iDICE Debt Fund is a conventional loan with interest of no more than 10% a year.</p><p>The IsDB–iDICE Debt Fund charges no interest. The fund buys the asset you need and sells it to you at an agreed price, which you pay in instalments. It is open to all eligible Nigerians, whatever their faith.</p></div></details><details><summary>How are applications chosen, and how long does it take?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Each fund and programme has its own criteria, set out on its page with the steps and how long each one takes. <a href="how-to-apply.html">How to apply</a> walks through it.</p></div></details><details><summary>How do I know this is the real iDICE?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>The only official sites are idice.ng and idice.boi.ng, and applying is always free. If anyone asks you to pay, or contacts you from another site, it is not us. Tell the <a href="https://grm.idice.ng">complaints desk</a>.</p></div></details></div>
+      <div class="faq"><details><summary>What is iDICE?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>iDICE stands for Investment in Digital and Creative Enterprises. It is a Federal Government of Nigeria programme, worth about US$618 million, that funds and supports tech and creative businesses. The Bank of Industry runs it.</p></div></details><details><summary>Who can apply?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>It depends on the fund or programme. Between them they cover startups, creative businesses, young people looking for skills and work, innovation hubs, universities and polytechnics.</p><p>The <a href="programmes.html">Programmes page</a> shows who each one is for.</p></div></details><details><summary>Does it cost anything to apply?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>No. Applying is free. We will never ask you to pay a fee to apply or to speed up your application, and neither will anyone at the Bank of Industry.</p></div></details><details><summary>What is the difference between the two debt funds?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>The BOI–iDICE Debt Fund is a conventional loan with interest of no more than 10% a year.</p><p>The IsDB–iDICE Debt Fund charges no interest. The fund buys the asset you need and sells it to you at an agreed price, which you pay in instalments. It is open to all eligible Nigerians, whatever their faith.</p></div></details><details><summary>How are applications chosen, and how long does it take?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Each fund and programme has its own criteria, set out on its page with the steps and how long each one takes. <a href="how-to-apply.html">How to apply</a> walks through it.</p></div></details><details><summary>How do I know this is the real iDICE?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng, and applying is always free. Some application forms are on ActivityInfo or Google. Open those from a link on our sites, not from a message.</p><p>If anyone asks you to pay, or contacts you from another site, it is not us. Tell the <a href="https://grm.idice.ng">complaints desk</a>.</p></div></details></div>
     </div>
     <aside class="contact">
       <h2 class="h3">Still unsure? Ask a person.</h2>
       <p>We reply within 2&nbsp;working days.</p>
       <ul>
-        <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
-        <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+        <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme<wbr>@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+        <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264<small>Bank of Industry, for debt fund applications</small></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
       </ul>
       <div class="contact-sub">
         <h3>Something gone wrong? Make a complaint.</h3>
@@ -448,7 +441,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -472,7 +465,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -520,9 +513,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

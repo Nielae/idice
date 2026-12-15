@@ -3,29 +3,28 @@
   var root = document.documentElement;
   var params = new URLSearchParams(location.search);
 
-  /* ---- Pre-load skeleton -------------------------------------------------
-     The small script in the page head adds "is-loading" before anything paints.
-     The blocks stay invisible for 150 ms, then show as a skeleton if the page is
-     still not ready. This file ends that state once the fonts have arrived.
-     Add ?loading=slow to any address to hold the skeleton and see it. */
+  /* ---- Page opening -------------------------------------------------------
+     The small script in the page head adds "is-held" before anything paints, which keeps the page's opening out of
+     sight. This file lets it go once the headline is split and the fonts are in (400ms at most), and the parts then
+     arrive one after another (see "On-load sequence" in site.css). Add ?loading=slow to see the wait. */
   var slow = params.get("loading") === "slow";
-  var began = window.performance ? performance.now() : 0;
+  var opened = [];   /* things that wait for the opening to start */
+  function whenOpen(fn) { if (opened) opened.push(fn); else fn(); }
   function done() {
-    var waited = (window.performance ? performance.now() : 0) - began;
-    if (slow || waited > 150) root.classList.add("was-skeleton");   /* it was seen: fade in, skip the entrance */
-    root.classList.remove("is-loading");
-    setTimeout(function () { root.classList.add("settled"); root.classList.remove("was-skeleton"); }, 3400);   /* after the longest entrance */
+    root.classList.remove("is-held");
+    var list = opened; opened = null; list.forEach(function (fn) { fn(); });
+    setTimeout(function () { root.classList.add("settled"); }, 3400);   /* after the longest entrance */
   }
   function whenReady() {
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    var cap = new Promise(function (r) { setTimeout(r, 1200); });
+    var cap = new Promise(function (r) { setTimeout(r, 400); });
     Promise.race([fonts, cap]).then(function () { setTimeout(done, slow ? 1600 : 0); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", whenReady);
   else whenReady();
 
   document.addEventListener("DOMContentLoaded", function () {
-    /* ---- Test settings: text size, motion and headline font, saved in this browser (set on the notes page) ---- */
+    /* ---- Test settings: text size, motion and headline font, saved in this browser ---- */
     var TEST_KEY = "idice-test";
     var deviceMore = window.matchMedia ? matchMedia("(prefers-contrast: more)") : null;
     var readPrefs = function () {
@@ -64,13 +63,14 @@
         bar = document.createElement("div");
         bar.className = "test-bar";
         bar.setAttribute("role", "region");
-        bar.setAttribute("aria-label", "Test settings");
+        bar.setAttribute("aria-label", "Settings");
         var skip = document.querySelector(".skip");
         document.body.insertBefore(bar, skip ? skip.nextSibling : document.body.firstChild);
       }
       bar.innerHTML = "";
-      var msg = document.createElement("span"); msg.textContent = "Test settings on: " + on.join(", ") + ".";
-      var change = document.createElement("a"); change.href = "notes.html#settings"; change.textContent = "Change";
+      var msg = document.createElement("span"); msg.textContent = "Settings on: " + on.join(", ") + ".";
+      var change = document.createElement("button"); change.type = "button"; change.textContent = "Change";
+      change.addEventListener("click", function (e) { var b = document.querySelector("[data-set-btn]"); if (b && b.offsetWidth) { e.stopPropagation(); b.click(); } else { var m = document.querySelector("[data-set-open]"); if (m) { e.stopPropagation(); m.click(); } } });
       var reset = document.createElement("button"); reset.type = "button"; reset.textContent = "Reset";
       reset.addEventListener("click", function () { localStorage.removeItem(TEST_KEY); applyPrefs({}); syncForm({}); });
       var close = document.createElement("button"); close.type = "button"; close.className = "tb-x"; close.setAttribute("aria-label", "Close this notice");
@@ -82,7 +82,7 @@
       });
       bar.appendChild(msg); bar.appendChild(change); bar.appendChild(reset); bar.appendChild(close);
     };
-    /* Two forms can hold the settings: the settings menu in the header (every page) and Test settings on the notes page.
+    /* Two forms can hold the settings: the settings menu in the header (every page) and, where a page has one, a settings form.
        Both stay in step. */
     var forms = Array.prototype.slice.call(document.querySelectorAll("[data-settings]"));
     var syncForm = function (p) {
@@ -212,6 +212,101 @@
       setPanel.addEventListener("focusout", function (e) {
         if (e.relatedTarget && !setPanel.contains(e.relatedTarget) && e.relatedTarget !== setBtn) setOpen(false);
       });
+      /* Fullscreen. A browser ends a page's fullscreen as soon as that page is replaced, so while it is on, the next
+         pages open in a frame that covers this one and this one stays loaded underneath (it is also what Back returns to).
+         The address bar, title and history follow the frame. After fullscreen ends, the next link loads normally.
+         F11 is the browser's own fullscreen: pages can see it but not end it, so the button names the key instead.
+         The button stays hidden where the browser has no fullscreen for pages (Safari on iPhone). */
+      var fsHost = window;   /* the window that is fullscreen: this one, or the one whose frame we are in */
+      try { if (window.parent !== window && window.parent.idiceShell && window.frameElement) fsHost = window.parent; } catch (err) {}
+      var fsDoc = fsHost.document, fsBtn = setPanel.querySelector("[data-fullscreen]"), framed = fsHost !== window;
+      if (fsBtn && fsDoc.fullscreenEnabled && fsDoc.documentElement.requestFullscreen) {
+        var fsMode = matchMedia("(display-mode: fullscreen)"), isMac = /Mac/.test(navigator.platform);
+        var fsLabel = function () {
+          var key = !fsDoc.fullscreenElement && fsMode.matches && !isMac;
+          fsBtn.disabled = key;
+          fsBtn.textContent = key ? "Press F11 to exit fullscreen" : fsDoc.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+        };
+        fsBtn.hidden = false;
+        fsLabel();
+        fsBtn.addEventListener("click", function () {
+          var p = fsDoc.fullscreenElement ? fsDoc.exitFullscreen() : fsDoc.documentElement.requestFullscreen();
+          if (p && p.catch) p.catch(fsLabel);
+        });
+        fsDoc.addEventListener("fullscreenchange", fsLabel);
+        if (fsMode.addEventListener) fsMode.addEventListener("change", fsLabel);
+        if (framed) window.addEventListener("pagehide", function () { fsDoc.removeEventListener("fullscreenchange", fsLabel); });
+
+        var shell = null, hushed = [];
+        var openShell = function (url, push) {
+          if (shell) { shell.contentWindow.location.href = url; return; }
+          if (push) history.pushState({ idiceShell: true }, "", url);
+          var f = shell = document.createElement("iframe"), homeTitle = document.title;
+          f.className = "fs-shell";
+          f.homeTitle = homeTitle;
+          var follow = function () {
+            try {
+              var w = f.contentWindow;
+              if (w.location.href === "about:blank") return false;
+              if (w.document.readyState === "loading") return false;
+              document.title = f.title = w.document.title;
+              history.replaceState({ idiceShell: true }, "", w.location.href);
+              return true;
+            } catch (err) { return true; }
+          };
+          /* show the frame once its page can paint, so there is no blank moment */
+          var wait = setInterval(function () {
+            if (shell !== f) { clearInterval(wait); return; }
+            if (!follow()) return;
+            clearInterval(wait);
+            hushed = Array.prototype.filter.call(document.body.children, function (el) { return el !== f && !el.inert; });
+            hushed.forEach(function (el) { el.inert = true; });
+            root.classList.add("has-shell");
+            f.focus();
+          }, 40);
+          f.addEventListener("load", function () { if (shell === f) follow(); });
+          f.src = url;
+          document.body.appendChild(f);
+        };
+        var closeShell = function () {
+          if (!shell) return;
+          document.title = shell.homeTitle;
+          root.classList.remove("has-shell");
+          hushed.forEach(function (el) { el.inert = false; });
+          hushed = [];
+          shell.remove();
+          shell = null;
+        };
+        if (!framed) {
+          window.idiceShell = true;
+          var homePath = location.pathname;
+          window.addEventListener("popstate", function (e) {
+            var inShell = !!(e.state && e.state.idiceShell);
+            if (!inShell) {
+              closeShell();
+              /* after a refresh this page is no longer the one the history started on */
+              if (location.pathname !== homePath) location.reload();
+            } else if (!shell && location.pathname !== homePath) openShell(location.href, false);
+          });
+          window.addEventListener("submit", function (e) {
+            var fm = e.target;
+            if (e.defaultPrevented || !fsDoc.fullscreenElement || fm.method !== "get") return;
+            e.preventDefault();
+            openShell(fm.action.split("?")[0] + "?" + new URLSearchParams(new FormData(fm)), true);
+          });
+        }
+        /* on window, so it runs after every other click handler and leaves alone the links they have dealt with */
+        window.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest("a[href]");
+          if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          if (a.hasAttribute("download") || (a.target && a.target !== "_self") || !/^http/.test(a.protocol)) return;
+          if (a.getAttribute("href").charAt(0) === "#") return;
+          if (a.pathname === location.pathname && a.search === location.search && a.origin === location.origin && a.hash) return;
+          var ours = a.origin === location.origin, full = !!fsDoc.fullscreenElement;
+          if (framed && !(ours && full)) { e.preventDefault(); fsHost.location.href = a.href; }
+          else if (!framed && ours && full) { e.preventDefault(); openShell(a.href, true); }
+        });
+      }
     }
 
     /* ---- Headlines: split into words so they can arrive one by one --------
@@ -233,6 +328,7 @@
         h.appendChild(document.createTextNode(" "));
       });
       h.classList.add("words");
+      if (h.parentNode.classList.contains("seq")) h.parentNode.style.setProperty("--words", Math.min(h.children.length, 10));
     });
 
     /* ---- Arrows: a second arrow follows the first through on hover ---------- */
@@ -527,30 +623,53 @@
       if (!items || items.length < 2 || !b || !terms) return;
       var i = 0, timer = null, held = false, visible = true;
       function still() { return (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce"; }
-      /* Roll one slot to new content, like a counter: the old line goes up and out, the new one comes up from below,
-         and the slot eases from the old width to the new. Content comes from this page's own data-cycle. */
-      function roll(slot, html) {
-        var old = slot.querySelector(".roll-line:not(.is-leaving)");
-        if (!old) { slot.innerHTML = html; return; }
+      /* Wrap each word of a line so it can roll on its own; numbering starts at "from" and the next number is returned.
+         A lone dot or dash travels with the word before it. Markup inside the line (the money span) is kept. */
+      function words(el, from) {
+        var n = from, texts = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) texts.push(walk.currentNode);
+        if (el.querySelector(".roll-word")) {
+          el.querySelectorAll(".roll-word").forEach(function (w) { w.style.setProperty("--w", n++); });
+          return n;
+        }
+        texts.forEach(function (t) {
+          var out = document.createDocumentFragment(), at = 0;
+          t.nodeValue.replace(/\S+(?:\s+[–·](?=\s))?/g, function (m, pos) {
+            out.appendChild(document.createTextNode(t.nodeValue.slice(at, pos)));
+            var w = document.createElement("span"); w.className = "roll-word"; w.style.setProperty("--w", n++); w.textContent = m;
+            out.appendChild(w); at = pos + m.length; return m;
+          });
+          out.appendChild(document.createTextNode(t.nodeValue.slice(at)));
+          t.parentNode.replaceChild(out, t);
+        });
+        return n;
+      }
+      /* Roll one slot to new content word by word: old words go up and out, new ones come up from below. Returns the
+         next word number, so the terms follow on from the name. Content comes from this page's own data-cycle. */
+      function roll(slot, html, from) {
         slot.querySelectorAll(".roll-line.is-leaving").forEach(function (n) { n.remove(); });
-        var w0 = slot.getBoundingClientRect().width;
-        var next = document.createElement("span");
+        var old = slot.querySelector(".roll-line"), next = document.createElement("span");
         next.className = "roll-line is-below"; next.innerHTML = html;
+        if (!old) { next.className = "roll-line"; slot.textContent = ""; slot.appendChild(next); return from; }
+        clearTimeout(slot._t);
+        var w0 = slot.getBoundingClientRect().width;
+        var end = Math.max(words(old, from), words(next, from));
         old.classList.add("is-leaving");
         slot.appendChild(next);
         slot.style.width = "";
         var w1 = slot.getBoundingClientRect().width;
         slot.style.width = w0 + "px";
+        slot.style.transitionDelay = (w1 < w0 ? end * 45 + 160 : from * 45) + "ms";
         void slot.offsetWidth;
         slot.style.width = w1 + "px";
         old.classList.add("is-above");
         next.classList.remove("is-below");
-        clearTimeout(slot._t);
-        slot._t = setTimeout(function () { old.remove(); slot.style.width = ""; }, 640);
+        slot._t = setTimeout(function () { old.remove(); slot.style.width = ""; slot.style.transitionDelay = ""; }, end * 45 + 800);
+        return end;
       }
       function show(k) {
         var it = items[k];
-        roll(b, it.name); roll(terms, it.terms); line.setAttribute("href", it.href);
+        roll(terms, it.terms, roll(b, it.name, 0)); line.setAttribute("href", it.href);
         dots.forEach(function (d, n) { d.classList.toggle("is-on", n === k); });
       }
       function tick() {
@@ -698,7 +817,10 @@
         var f = card.querySelector("form"), done = card.querySelector(".talk-done");
         var toLabel = card.querySelector("[data-to-label]");
         function chosen() { return f.querySelector('input[name="topic"]:checked'); }
-        function syncTo() { var c = chosen(); if (c && toLabel) toLabel.textContent = c.getAttribute("data-to"); }
+        function syncTo() {
+          var c = chosen(), fraud = !!c && c.value === "fraud"; if (c && toLabel) toLabel.textContent = c.getAttribute("data-to");
+          card.querySelector("[data-reply]").hidden = fraud; card.querySelector("[data-fraud]").hidden = !fraud;
+        }
         f.addEventListener("change", function (e) { if (e.target.name === "topic") syncTo(); });
         function check(field) {
           var input = field.querySelector("input, textarea"), v = input.value.trim(), ok = !!v;
@@ -735,10 +857,12 @@
         var f = card.querySelector("form");
         f.reset(); f.querySelectorAll(".field").forEach(function (x) { x.classList.remove("invalid"); x.querySelector("input, textarea").removeAttribute("aria-invalid"); });
         f.hidden = false; card.querySelector(".talk-done").hidden = true; card.classList.remove("is-sent");
-        var c = f.querySelector('input[name="topic"]:checked'); card.querySelector("[data-to-label]").textContent = c.getAttribute("data-to");
+        f.querySelector('input[name="topic"]:checked').dispatchEvent(new Event("change", { bubbles: true }));
       }
       function pick(card, topic) {
-        if (!topic || card.classList.contains("is-sent")) return;
+        if (card.classList.contains("is-sent")) return;
+        /* a general link must not inherit a fraud report's address from an earlier visit to this window */
+        if (!topic) { if (card.querySelector('input[name="topic"]:checked').value !== "fraud") return; topic = "question"; }
         var r = card.querySelector('input[name="topic"][value="' + topic + '"]');
         if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
       }
@@ -816,11 +940,158 @@
       figs.forEach(function (f) { io.observe(f); });
     })();
 
+    /* When the tabs do not fit the width, they become pills on one row that scrolls sideways. The row fades at whichever
+       end has more, and the open tab is kept in view. */
+    function tabEnds(bar) {
+      bar.classList.toggle("more-left", bar.scrollLeft > 4);
+      bar.classList.toggle("more-right", bar.scrollLeft < bar.scrollWidth - bar.clientWidth - 4);
+    }
+    function fitTabs(bar) {
+      if (!bar.dataset.fit) { bar.dataset.fit = "1"; bar.addEventListener("scroll", function () { tabEnds(bar); }, { passive: true }); }
+      var was = bar.classList.contains("is-pills"), at = bar.scrollLeft, mine = bar.getAttribute("data-open");
+      bar.classList.remove("is-pills");
+      var pills = bar.scrollWidth > bar.clientWidth + 1;
+      bar.classList.toggle("is-pills", pills);
+      if (pills) {
+        var t = bar.querySelector('[aria-selected="true"]');
+        bar.scrollLeft = at;
+        if (t && (!was || mine !== t.id)) {
+          var to = Math.max(0, t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2), calm = root.getAttribute("data-motion") === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+          bar.setAttribute("data-open", t.id); bar.scrollTo({ left: to, behavior: was && !calm ? "smooth" : "auto" });
+        }
+      }
+      tabEnds(bar);
+    }
+
+    /* ---- Tabs (Media page) ------------------------------------------------
+       Builds the tab bar from the headed panels already on the page. Left, Right, Home and End move between tabs; the
+       address keeps the open tab (media.html#photos), so it can be linked to and survives a reload. */
+    document.querySelectorAll("[data-tabs]").forEach(function (box) {
+      var panels = Array.prototype.slice.call(box.querySelectorAll(".tab-panel"));
+      var bar = document.createElement("div"); bar.className = "tab-bar"; bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", box.getAttribute("data-tabs"));
+      var tabs = panels.map(function (p, i) {
+        var t = document.createElement("button"); t.type = "button"; t.className = "tab"; t.id = "tab-" + p.id; t.textContent = p.getAttribute("data-tab");
+        var icon = p.getAttribute("data-tab-icon");
+        if (icon) { var ic = document.createElement("span"); ic.className = "ic ic-" + icon; ic.setAttribute("aria-hidden", "true"); t.classList.add("has-ic"); t.insertBefore(ic, t.firstChild); }
+        t.setAttribute("role", "tab"); t.setAttribute("aria-controls", p.id);
+        p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id);
+        if (!p.querySelector("a[href], button:not([hidden])")) p.tabIndex = 0;
+        var h = p.querySelector(".head h2, .comp-head h2"); if (h) h.className = "vh";   /* the tab names the panel; the heading stays for screen readers */
+        t.addEventListener("click", function () { open(i, true); });
+        bar.appendChild(t); return t;
+      });
+      var now = -1;
+      function line() { fitTabs(bar); var t = tabs[now]; bar.style.setProperty("--x", t.offsetLeft); bar.style.setProperty("--w", t.offsetWidth); }
+      function open(i, mine) {
+        if (i === now) return;
+        now = i;
+        tabs.forEach(function (t, n) { t.setAttribute("aria-selected", String(n === i)); t.tabIndex = n === i ? 0 : -1; panels[n].hidden = n !== i; panels[n].classList.toggle("is-new", !!mine && n === i); });
+        line();
+        if (mine) history.replaceState(null, "", "#" + panels[i].id);
+      }
+      bar.addEventListener("keydown", function (e) {
+        var to = { ArrowRight: (now + 1) % tabs.length, ArrowLeft: (now + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault(); open(to, true); tabs[to].focus();
+      });
+      function fromAddress() { var i = panels.findIndex(function (p) { return "#" + p.id === location.hash; }); return i; }
+      box.insertBefore(bar, box.firstChild); box.classList.add("is-on");
+      open(Math.max(0, fromAddress()), false);
+      window.addEventListener("hashchange", function () { var i = fromAddress(); if (i > -1) { open(i, false); box.scrollIntoView({ block: "start" }); } });
+      if ("ResizeObserver" in window) new ResizeObserver(line).observe(bar);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(line);
+    });
+
+    /* ---- News page --------------------------------------------------------
+       The list is already in the page. This adds the type tabs, the search and the page numbers. The address
+       keeps the choice (news.html?t=launch&q=fund&page=2), so it can be shared; Back and Forward step through it. */
+    document.querySelectorAll("[data-news]").forEach(function (box) {
+      var get = function (q) { return box.querySelector(q); };
+      var list = get(".news-list"), cards = Array.prototype.slice.call(list.children), bar = get(".tab-bar");
+      var tabs = Array.prototype.slice.call(bar.querySelectorAll(".tab")), input = get("#news-q"), count = get("[data-news-count]"), pager = get(".pager");
+      var panel = get("#news-panel"), none = get(".news-none"), size = +box.getAttribute("data-page") || 7, page = 1, type = "", query = "", base = document.title, typing;
+      panel.setAttribute("role", "tabpanel");
+      function line() { fitTabs(bar); var t = tabs.find(function (x) { return x.getAttribute("aria-selected") === "true"; }); if (t) { bar.style.setProperty("--x", t.offsetLeft); bar.style.setProperty("--w", t.offsetWidth); } }
+      function read() {
+        var p = new URLSearchParams(location.search), t = p.get("t") || "";
+        type = tabs.some(function (x) { return x.getAttribute("data-type") === t; }) ? t : "";   /* an unknown type shows everything */
+        query = (p.get("q") || "").trim(); input.value = query; page = Math.max(1, parseInt(p.get("page"), 10) || 1);
+      }
+      function link(n) {
+        var p = new URLSearchParams(location.search);
+        if (type) p.set("t", type); else p.delete("t");
+        if (query) p.set("q", query); else p.delete("q");
+        if (n > 1) p.set("page", n); else p.delete("page");
+        return location.pathname + (p.toString() ? "?" + p : "");
+      }
+      function address(push) { history[push ? "pushState" : "replaceState"](null, "", link(page)); }
+      function pages(total) {
+        pager.hidden = total < 2;
+        var ul = pager.querySelector("ul"), prev = pager.querySelector(".is-prev"), next = pager.querySelector(".is-next");
+        ul.textContent = "";
+        for (var n = 1; n <= total; n++) {
+          var li = document.createElement("li"), a = document.createElement("a");
+          a.href = link(n); a.textContent = n; a.setAttribute("aria-label", "Page " + n); if (n === page) a.setAttribute("aria-current", "page");
+          li.appendChild(a); ul.appendChild(li);
+        }
+        prev.hidden = page === 1; prev.href = link(page - 1); next.hidden = page === total; next.href = link(page + 1);
+      }
+      function draw(mine) {
+        var words = query.toLowerCase().split(/\s+/).filter(Boolean), hits = cards.filter(function (c) {
+          var w = c.getAttribute("data-words");
+          return (!type || c.getAttribute("data-type") === type) && words.every(function (q) { return w.indexOf(q) > -1; });
+        });
+        /* only the first page of All has a large story; it sits above the full rows, so that page holds one more */
+        var big = type ? 0 : 1, total = Math.max(1, Math.ceil((hits.length - big) / (size - 1))); page = Math.min(page, total);
+        var from = page === 1 ? 0 : big + (page - 1) * (size - 1), to = big + page * (size - 1);
+        cards.forEach(function (c) { var i = hits.indexOf(c); c.hidden = i < from || i >= to; c.classList.toggle("is-lead", i === 0 && page === 1 && !type); });
+        tabs.forEach(function (t) {
+          var on = t.getAttribute("data-type") === type;
+          t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+          if (on) {
+            panel.setAttribute("aria-labelledby", t.id); get("[data-news-intro]").textContent = t.getAttribute("data-intro");
+            document.title = type ? t.textContent + " | " + base : base;
+          }
+        });
+        count.textContent = hits.length + (hits.length === 1 ? " story" : " stories") + (query ? " for \u201c" + query + "\u201d" : "");
+        none.hidden = hits.length > 0; list.hidden = !hits.length; pages(total);
+        /* a card that was hidden restarts its colour drift: put every category back on the page's clock, so they change together */
+        if (list.getAnimations) list.querySelectorAll(".ncard-meta > span").forEach(function (k) { k.getAnimations().forEach(function (x) { x.startTime = 0; }); });
+        if (mine) { list.classList.remove("is-new"); void list.offsetWidth; list.classList.add("is-new"); }
+        line();
+      }
+      function pick(t) { if (t.getAttribute("data-type") === type && page === 1) return; type = t.getAttribute("data-type"); page = 1; address(true); draw(true); }
+      tabs.forEach(function (t) { t.addEventListener("click", function () { pick(t); }); });
+      bar.addEventListener("keydown", function (e) {
+        var now = tabs.indexOf(document.activeElement), n = tabs.length;
+        var to = { ArrowRight: (now + 1) % n, ArrowLeft: (now + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+        if (now < 0 || to === undefined) return;
+        e.preventDefault(); pick(tabs[to]); tabs[to].focus();
+      });
+      function search() { clearTimeout(typing); query = input.value.trim(); page = 1; address(false); draw(false); }
+      input.addEventListener("input", function () { clearTimeout(typing); typing = setTimeout(search, 180); });
+      input.form.addEventListener("submit", function (e) { e.preventDefault(); search(); });
+      get("[data-news-clear]").addEventListener("click", function () { type = ""; query = ""; input.value = ""; page = 1; address(true); draw(true); input.focus(); });
+      pager.addEventListener("click", function (e) {
+        var a = e.target.closest("a");
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   /* opening a page in a new tab still works */
+        e.preventDefault();
+        page = Math.max(1, parseInt(new URL(a.href).searchParams.get("page"), 10) || 1); address(true); draw(true);
+        box.scrollIntoView({ block: "start" });
+        var c = cards.filter(function (x) { return !x.hidden; })[0]; if (c) c.querySelector("a").focus({ preventScroll: true });
+      });
+      window.addEventListener("popstate", function () { read(); draw(true); });
+      get(".news-tools").hidden = false; get(".news-say").hidden = false;
+      read(); draw(false);
+      if ("ResizeObserver" in window) new ResizeObserver(line).observe(bar);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(line);
+    });
+
     /* ---- Scroll reveal (lists only) -------------------------------------- */
     /* Blocks that reveal on scroll. Anything in a first-screen sequence, or that the visitor
        operates (the finder, the eligibility check), is left alone. */
     document.querySelectorAll(".head, .faq, .facts, .checks, .docs, .contact, .prose, .backers .wrap, section > .wrap > .chips, .two > .notice, .block > .notice").forEach(function (el) {
-      if (el.closest(".seq, .seq-late, .check, .verdict, .close, [data-finder], .apply-panel, .handoff, form")) return;
+      if (el.closest(".seq, .seq-late, [data-tabs], .check, .verdict, .close, [data-finder], .apply-panel, form")) return;
       el.classList.add("reveal");
     });
     var groups = document.querySelectorAll(".reveal, .close");
@@ -832,7 +1103,13 @@
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
       }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
-      groups.forEach(function (g) { io.observe(g); });
+      /* blocks already on the first screen wait for the page's opening, then follow it; the rest reveal on scroll */
+      whenOpen(function () {
+        groups.forEach(function (g) {
+          if (g.getBoundingClientRect().top < window.innerHeight * 0.88) setTimeout(function () { io.observe(g); }, 650);
+          else io.observe(g);
+        });
+      });
     } else {
       groups.forEach(function (g) { g.classList.add("in"); });
     }
@@ -881,61 +1158,6 @@
         requestAnimationFrame(tick);
       }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
       tallyIo.observe(tally);
-    }
-
-    /* ---- Funding finder --------------------------------------------------- */
-    var finder = document.querySelector("[data-finder]");
-    if (finder) {
-      var rows = Array.prototype.slice.call(document.querySelectorAll("[data-fund]"));
-      var count = document.querySelector("[data-count]");
-      var empty = document.querySelector("[data-empty]");
-      var list = document.querySelector("[data-list]");
-      var reset = document.querySelector("[data-reset]");
-      var keys = ["sector", "stage", "need"];
-
-      keys.forEach(function (k) {
-        var v = params.get(k);
-        var input = v && finder.querySelector('input[name="' + k + '"][value="' + v + '"]');
-        if (input) input.checked = true;
-      });
-
-      var update = function (animate) {
-        var picks = {};
-        var answered = 0;
-        keys.forEach(function (k) {
-          var c = finder.querySelector('input[name="' + k + '"]:checked');
-          picks[k] = c ? c.value : null;
-          finder.querySelector('[data-q="' + k + '"]').classList.toggle("done", !!c);
-          if (c) answered++;
-        });
-        var shown = 0;
-        rows.forEach(function (r) {
-          var match = keys.every(function (k) {
-            return !picks[k] || r.getAttribute("data-" + k).split(" ").indexOf(picks[k]) > -1;
-          });
-          var was = r.hidden;
-          r.hidden = !match;
-          if (match) {
-            shown++;
-            if (animate && was) { r.classList.remove("swap"); void r.offsetWidth; r.classList.add("swap"); }
-          }
-        });
-        list.hidden = shown === 0;
-        empty.hidden = shown !== 0;
-        reset.hidden = answered === 0;
-        var jump = finder.querySelector("[data-jump]");
-        if (jump) jump.firstChild.nodeValue = shown === 0 ? "See what to do next " : answered === 0 ? "See all " + rows.length + " options " : "Show " + shown + (shown === 1 ? " option " : " options ");
-        if (answered === 0) count.textContent = "All " + rows.length + " funds and programmes";
-        else if (shown === 0) count.textContent = "No match for those answers";
-        else count.textContent = shown + (shown === 1 ? " option fits" : " options fit") + " your answers";
-      };
-      finder.addEventListener("change", function () { update(true); });
-      reset.addEventListener("click", function () {
-        finder.querySelectorAll("input:checked").forEach(function (i) { i.checked = false; });
-        update(true);
-        finder.querySelector("input").focus();
-      });
-      update(false);
     }
 
     /* ---- Stories: filter the founders, then show them a dozen at a time ----
@@ -1015,105 +1237,128 @@
     }
 
     /* ---- Eligibility check ------------------------------------------------ */
-    var check = document.querySelector("[data-check]");
-    if (check) {
-      var names = ["registered", "sector", "trading"];
-      var pass = check.querySelector("[data-pass]");
-      var fail = check.querySelector("[data-fail]");
-      var why = check.querySelector("[data-why]");
-      var next = check.querySelector("[data-next]");
-      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var reasons = {
-        registered: "Your business needs to be registered with the Corporate Affairs Commission (CAC). You can register at cac.gov.ng and come back.",
-        sector: "The debt funds are for tech and creative businesses only.",
-        trading: "The debt funds are for businesses that are already trading."
-      };
-      var routes = {
-        trading: '<a class="btn btn-ink" href="fund-founders-lab.html">See Startup Bridge, for idea-stage founders</a>',
-        sector: '<a class="btn btn-ink" href="mailto:idiceprogramme@boi.ng">Ask the team if your business counts</a>',
-        registered: '<a class="btn btn-ink" href="funding.html#finder">See what else may fit</a>'
-      };
-      var judge = function (scroll) {
-        var vals = names.map(function (n) { var c = check.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : null; });
-        var say = check.querySelector("[data-verdict-say]");
-        if (vals.indexOf(null) > -1) { pass.hidden = true; fail.hidden = true; if (say) say.textContent = ""; return; }
-        var no = names.filter(function (n, i) { return vals[i] === "no"; });
-        /* the result appears below the questions; screen readers hear a short version of it at once */
-        if (say) say.textContent = no.length
-          ? "Result: the debt funds are not the right fit yet. " + no.map(function (n) { return reasons[n]; }).join(" ") + " Other options are below."
-          : "Result: you look eligible. You meet the three basic requirements. Start application is below.";
-        pass.hidden = no.length > 0;
-        fail.hidden = no.length === 0;
-        if (no.length) {
-          why.innerHTML = no.map(function (n) { return "<li>" + reasons[n] + "</li>"; }).join("");
-          var pick = no.indexOf("trading") > -1 ? "trading" : no.indexOf("sector") > -1 ? "sector" : "registered";
-          next.innerHTML = routes[pick] + '<a class="btn btn-ghost" href="funding.html#finder">Use the funding finder</a>';
+    document.querySelectorAll("[data-check]").forEach(function (check) {
+      var all = function (q, from) { return Array.prototype.slice.call((from || check).querySelectorAll(q)); };
+      var qs = all("[data-q]"), passes = all("[data-pass]"), nexts = all("[data-next]");
+      var fail = check.querySelector("[data-fail]"), reasons = check.querySelector("[data-reasons]"), say = check.querySelector("[data-verdict-say]");
+      var answer = function (key) { var c = check.querySelector('input[name="' + key + '"]:checked'); return c ? c.value : null; };
+      var judge = function (mine) {
+        var was = all(".verdict").filter(function (v) { return !v.hidden; })[0];
+        qs.forEach(function (q) { var w = q.getAttribute("data-when"); if (w) q.hidden = answer(w.split("=")[0]) !== w.split("=")[1]; });
+        var asked = qs.filter(function (q) { return !q.hidden; }), shown = null, missed = [], picked = "";
+        var done = asked.every(function (q) { return answer(q.getAttribute("data-q")); });
+        asked.forEach(function (q) {
+          var v = answer(q.getAttribute("data-q"));
+          if (v === "no") missed.push(q);
+          if (q.hasAttribute("data-picks")) picked = v;
+        });
+        if (done) shown = missed.length ? fail : passes.filter(function (p) { return p.getAttribute("data-pass") === picked; })[0];
+        passes.concat(fail).forEach(function (v) { v.hidden = v !== shown; });
+        if (!shown) { say.textContent = ""; return; }
+        var why = missed.map(function (q) { return q.getAttribute("data-why"); });
+        if (missed.length) {
+          reasons.textContent = "";
+          why.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; reasons.appendChild(li); });
+          var keys = missed.map(function (q) { return q.getAttribute("data-q"); });
+          var first = nexts.filter(function (n) { return keys.indexOf(n.getAttribute("data-next")) > -1; })[0];
+          nexts.forEach(function (n) { n.hidden = n !== first; });
         }
-        if (scroll) (no.length ? fail : pass).scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+        /* the result appears below the questions; screen readers hear it once, here */
+        say.textContent = "Result: " + shown.querySelector("h3").textContent + ". " + (missed.length ? why.join(" ") : shown.querySelector(".notice p").textContent) + " Your next steps are below.";
+        if (mine && shown !== was) {
+          var calm = root.getAttribute("data-motion") === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+          shown.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+        }
       };
       check.addEventListener("change", function () { judge(true); });
-      /* Shareable states for review: ?check=yes or ?check=no */
+      /* A link can choose an answer (?need=boi). ?check=yes and ?check=no show each result for review. */
       var preset = params.get("check");
-      if (preset === "yes" || preset === "no") {
-        names.forEach(function (n, i) {
-          var v = preset === "no" && i !== 1 ? "no" : "yes";
-          check.querySelector('input[name="' + n + '"][value="' + v + '"]').checked = true;
-        });
-        judge(false);
-      }
-    }
-
-    /* ---- Documents checklist ---------------------------------------------- */
-    var docs = document.querySelector("[data-docs]");
-    if (docs) {
-      var boxes = docs.querySelectorAll("input");
-      var bar = document.querySelector("[data-bar]");
-      var tally = document.querySelector("[data-tally]");
-      var saved = [];
-      try { saved = JSON.parse(sessionStorage.getItem("idice-docs") || "[]"); } catch (e) {}
-      boxes.forEach(function (b, i) { b.checked = saved[i] === true; });
-      var paint = function () {
-        var n = docs.querySelectorAll("input:checked").length;
-        bar.style.transform = "scaleX(" + n / boxes.length + ")";
-        tally.textContent = n === boxes.length ? "All " + n + " ready. You can apply." : n + " of " + boxes.length + " ready";
-        try { sessionStorage.setItem("idice-docs", JSON.stringify(Array.prototype.map.call(boxes, function (b) { return b.checked; }))); } catch (e) {}
-      };
-      docs.addEventListener("change", paint);
-      paint();
-    }
-
-    /* ---- "Tell me when it opens" form ------------------------------------- */
-    document.querySelectorAll("[data-notify]").forEach(function (form) {
-      var field = form.querySelector(".field");
-      var input = form.querySelector("input");
-      input.addEventListener("input", function () { field.classList.remove("invalid"); input.removeAttribute("aria-invalid"); });
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim())) {
-          field.classList.add("invalid");
-          input.setAttribute("aria-invalid", "true");
-          input.focus();
-          return;
-        }
-        form.classList.add("is-sent");
-        form.querySelector("[data-email]").textContent = input.value.trim();
-        form.querySelector(".sent").focus();
+      qs.forEach(function (q, i) {
+        var key = q.getAttribute("data-q"), v = params.get(key), boxes = all("input", q);
+        if (!v && (preset === "yes" || preset === "no")) v = q.hasAttribute("data-picks") ? boxes[0].value : preset === "no" && i !== 1 ? "no" : "yes";
+        boxes.forEach(function (b) { if (b.value === v && !answer(key)) b.checked = true; });
       });
-      /* Shareable states for review: ?notify=error or ?notify=sent */
-      var state = params.get("notify");
-      if (state === "error") { field.classList.add("invalid"); input.setAttribute("aria-invalid", "true"); }
-      if (state === "sent") { input.value = "amina@medisight.ng"; form.classList.add("is-sent"); form.querySelector("[data-email]").textContent = input.value; }
+      judge(false);
+      /* going Back, the browser puts the answers back after this has run, so look again */
+      window.addEventListener("pageshow", function () { judge(false); });
     });
 
-    /* ---- End of the prototype --------------------------------------------- */
-    var go = document.querySelector("[data-end-btn]");
-    if (go) {
-      go.addEventListener("click", function () {
-        var end = document.querySelector("[data-end]");
-        end.hidden = false;
-        end.focus();
-      });
+    /* ---- Skills to Jobs: pick a state, get that zone's form ---------------- */
+    document.querySelectorAll("[data-zone-pick]").forEach(function (box) {
+      var sel = box.querySelector("select"), got = box.querySelector("[data-zone-got]");
+      function q(n) { return box.querySelector("[data-zone-" + n + "]"); }
+      function show() {
+        var link = sel.value && document.querySelector('.zones [data-zone="' + sel.value + '"]');
+        document.querySelectorAll(".zones [data-zone]").forEach(function (a) { a.classList.toggle("is-mine", a === link); });
+        got.hidden = !link;
+        q("say").textContent = "";
+        if (!link) return;
+        var state = sel.options[sel.selectedIndex].text, zone = link.querySelector("b").textContent;
+        q("state").textContent = state; q("name").textContent = zone;
+        q("btn").textContent = "Open the form"; q("go").href = link.href;
+        q("say").textContent = state + " is in the " + zone + " zone. The button to open its form is next.";
+      }
+      sel.addEventListener("change", show);
+      window.addEventListener("pageshow", show);
+    });
+  });
+})();
+
+/* ---- Stars in the "Three areas of work" icon boxes ----
+   While a card is hovered or has keyboard focus, a few of the hero's stars drift up behind its icon. Each box gets a
+   small canvas the first time it is needed; nothing runs otherwise. With reduced motion the stars appear and hold still. */
+(function () {
+  var root = document.documentElement;
+  document.querySelectorAll(".comps .comp-card").forEach(function (card) {
+    var box = card.querySelector(".choice-ic"), cv, ctx, stars, w, h, raf = 0, last = 0, on = false, off, colours;
+    if (!box || !box.animate) return;
+    function still() { return (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce"; }
+    function make() {
+      cv = document.createElement("canvas"); cv.className = "ic-stars"; cv.setAttribute("aria-hidden", "true"); box.insertBefore(cv, box.firstChild); ctx = cv.getContext("2d");
     }
+    function seed() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), cs = getComputedStyle(root);
+      w = box.clientWidth; h = box.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      colours = [1, 2, 4, 6, 7, 1].map(function (n) { return cs.getPropertyValue("--mc-" + n).trim() || "#fff"; });
+      stars = [];
+      for (var i = 0; i < 16; i++) {
+        var glint = i % 3 === 0;
+        /* spread over a loose grid, so no corner is empty */
+        stars.push({ x: ((i % 4) + Math.random()) * w / 4, y: (Math.floor(i / 4) + Math.random()) * h / 4, r: glint ? 2.4 + Math.random() * 1.4 : 0.55 + Math.random() * 0.5,
+          glint: glint, c: Math.floor(Math.random() * 6), base: 0.6 + Math.random() * 0.4, tw: 1400 + Math.random() * 1800, ph: Math.random() * 6.28, vy: 4 + Math.random() * 6 });
+      }
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      stars.forEach(function (s) {
+        ctx.globalAlpha = still() ? s.base : s.base * (0.55 + 0.45 * Math.sin(t / s.tw * 6.28 + s.ph));
+        ctx.fillStyle = s.glint ? colours[s.c] : "#fff"; ctx.beginPath();
+        if (s.glint) { var r = s.r, x = s.x, y = s.y; ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); }
+        else ctx.arc(s.x, s.y, s.r, 0, 6.283);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+    function frame(t) {
+      var dt = last ? Math.min(64, t - last) : 16; last = t;
+      stars.forEach(function (s) { s.y -= s.vy * dt / 1000; if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; } });
+      draw(t); raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (on) return;
+      on = true; clearTimeout(off); if (!cv) make(); if (!raf) { seed(); draw(0); }
+      requestAnimationFrame(function () { if (on) cv.classList.add("is-on"); });
+      if (!still() && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    }
+    function stop() {
+      if (card.matches(":focus-visible") || card.matches(":hover")) return;
+      on = false; cv && cv.classList.remove("is-on");
+      off = setTimeout(function () { cancelAnimationFrame(raf); raf = 0; }, 600);   /* keep drifting while they fade */
+    }
+    card.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") start(); });
+    card.addEventListener("pointerleave", function () { requestAnimationFrame(stop); });
+    card.addEventListener("focus", function () { if (card.matches(":focus-visible")) start(); });
+    card.addEventListener("blur", function () { requestAnimationFrame(stop); });
   });
 })();
 
@@ -1250,4 +1495,89 @@
   var all = function () { readPalette(); fields.forEach(function (f) { f.refresh(); }); };
   new MutationObserver(all).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-motion", "data-cvd"] });
   if (window.matchMedia) { var mq = matchMedia("(prefers-reduced-motion: reduce)"); if (mq.addEventListener) mq.addEventListener("change", all); }
+})();
+
+/* ---- Apply: stars fly out on hover ----
+   On hover (mouse only) a ring of small stars leaves the button's edge in every direction, then a light trickle keeps
+   going while the pointer stays. Same dots, four-point glints and iDICE colours as the hero's field. They start at
+   the edge, so they never cross the word. Off with reduced motion and Higher contrast. */
+(function () {
+  var btn = document.querySelector(".head-apply"), root = document.documentElement;
+  if (!btn || !btn.animate || !window.matchMedia) return;
+  var fine = matchMedia("(hover: hover) and (pointer: fine)"), less = matchMedia("(prefers-reduced-motion: reduce)");
+  var off = function () { return !fine.matches || less.matches || root.getAttribute("data-motion") === "reduce" || root.getAttribute("data-contrast") === "more"; };
+  var layer = null, timer = 0, live = 0, turn = 0, colours = [];
+  function star(angle, delay) {
+    if (live > 48) return;
+    var r = btn.getBoundingClientRect(), dx = Math.cos(angle), dy = Math.sin(angle);
+    /* where a line from the centre at this angle meets the button's edge */
+    var k = Math.min((r.width / 2) / Math.max(Math.abs(dx), 0.001), (r.height / 2) / Math.max(Math.abs(dy), 0.001)) - 3;
+    var x0 = r.left + r.width / 2 + dx * k, y0 = r.top + r.height / 2 + dy * k, go = 22 + Math.random() * 38;
+    var el = document.createElement("i"), glint = Math.random() < 0.35, size = glint ? 0.7 + Math.random() * 0.6 : 1;
+    if (glint) el.className = "is-glint"; else el.style.setProperty("--s", (2.5 + Math.random() * 2.5).toFixed(1) + "px");
+    el.style.background = colours[Math.floor(Math.random() * colours.length)];
+    layer.appendChild(el); live++;
+    var at = function (d, s, a) { return "translate(" + (x0 + dx * d).toFixed(1) + "px," + (y0 + dy * d).toFixed(1) + "px) rotate(" + a + "deg) scale(" + s.toFixed(2) + ")"; };
+    var spin = glint ? (Math.random() < 0.5 ? -45 : 45) : 0;
+    /* one long, even glide outwards (ease-out sine), with its own slow fade up and away */
+    var time = { duration: 1700 + Math.random() * 800, delay: delay, fill: "both" };
+    el.animate([
+      { opacity: 0, easing: "ease-in-out" }, { opacity: 0.9, offset: 0.28, easing: "ease-in-out" },
+      { opacity: 0.8, offset: 0.5, easing: "ease-in-out" }, { opacity: 0 }
+    ], time);
+    var run = el.animate([{ transform: at(0, size * 0.7, 0) }, { transform: at(go, size * 0.85, spin) }],
+      { duration: time.duration, delay: delay, fill: "both", easing: "cubic-bezier(0.39, 0.575, 0.565, 1)" });
+    run.onfinish = run.oncancel = function () { el.remove(); live--; };
+  }
+  function start() {
+    if (off() || timer) return;
+    if (!layer) { layer = document.createElement("div"); layer.className = "ap-burst"; layer.setAttribute("aria-hidden", "true"); document.body.appendChild(layer); }
+    var cs = getComputedStyle(root);
+    colours = [1, 2, 4, 5, 6, 7].map(function (n) { return cs.getPropertyValue("--mc-" + n).trim() || "#f97316"; });
+    var n = 16, from = Math.random() * Math.PI * 2;
+    for (var i = 0; i < n; i++) star(from + (i + (Math.random() - 0.5) * 0.6) / n * Math.PI * 2, Math.random() * 320);
+    /* the trickle steps round by the golden angle, so it keeps covering every side */
+    timer = setInterval(function () { turn += 2.39996; star(turn, 0); }, 190);
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  btn.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") start(); });
+  btn.addEventListener("pointerleave", stop);
+  btn.addEventListener("click", stop);
+  window.addEventListener("blur", stop);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
+})();
+
+/* ---- Home, open calls: the highlight takes turns ----
+   Every 8s the charcoal highlight moves to the next card, so no fund looks like the main one. It holds while the
+   pointer or keyboard focus is on the cards, while they are off screen and while the tab is hidden. With reduced motion
+   nothing moves, so no card is highlighted at all and the three read as equals. */
+(function () {
+  var list = document.querySelector(".funds-lead:not(.is-even)"), root = document.documentElement;
+  if (!list) return;
+  var cards = Array.prototype.slice.call(list.querySelectorAll(".fund"));
+  if (cards.length < 2) return;
+  var at = Math.max(0, cards.findIndex(function (c) { return c.classList.contains("is-lead"); }));
+  var timer = 0, fade = 0, over = false, seen = !("IntersectionObserver" in window);
+  var less = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var still = function () { return less.matches || root.getAttribute("data-motion") === "reduce"; };
+  function mark(n) { cards.forEach(function (c, i) { c.classList.toggle("is-lead", i === n); }); }
+  function turn() {
+    list.classList.add("is-turning");
+    at = (at + 1) % cards.length; mark(at);
+    clearTimeout(fade); fade = setTimeout(function () { list.classList.remove("is-turning"); }, 540);
+  }
+  function run() {
+    clearInterval(timer); timer = 0;
+    mark(still() ? -1 : at);
+    if (!still() && !over && seen && !document.hidden && !list.contains(document.activeElement)) timer = setInterval(turn, 8000);
+  }
+  list.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { over = true; run(); } });
+  list.addEventListener("pointerleave", function () { over = false; run(); });
+  list.addEventListener("focusin", run);
+  list.addEventListener("focusout", function () { setTimeout(run, 0); });
+  document.addEventListener("visibilitychange", run);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: 0.25 }).observe(list);
+  new MutationObserver(run).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+  if (less.addEventListener) less.addEventListener("change", run);
+  run();
 })();

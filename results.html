@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>Results | iDICE</title>
 <meta name="description" content="What iDICE has done so far and what it has promised, with the source and date of every figure.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -73,44 +73,68 @@
 
 <div class="wrap">
   <div class="page-head seq" style="padding-top: clamp(32px, 5vw, 64px)">
-    <h1 class="display" data-sk>Results</h1>
-    <p class="lede" data-sk>What iDICE has done so far, and what it has promised. A result is something that has happened. A target is a promise. Every figure has its source.</p>
+    <h1 class="display">Results</h1>
+    <p class="lede">Meet the founders we have backed, and see how far we have come. A result is something we have done. A target is a promise we have made. We show you where every figure comes from.</p>
   </div>
 </div>
 
 <section class="section" style="padding-top: 0">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h1">Enterprise and Skills</h2>
+  <div class="wrap tabs" data-tabs="Results by area">
+    <div class="tab-panel" id="founders" data-tab="Founders">
+      <div class="head"><h2 class="h1">Founders</h2><p class="lede measure">The people behind the businesses. Open a story to see where they started and what changed.</p></div>
+      <ul class="story-cards"><li><a class="story-card" href="story-freshchain.html">
+  <figure class="portrait has-photo">
+    <img src="assets/portraits/founder-3-crop-960.webp" srcset="assets/portraits/founder-3-crop-480.webp 480w, assets/portraits/founder-3-crop-960.webp 960w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 30vw, 230px" alt="Portrait of Chidinma Okafor" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 16%">
+    <span class="tag">AgriTech</span>
+    <figcaption><span class="who">Chidinma Okafor</span><span class="what">FreshChain, Enugu</span></figcaption>
+  </figure>
+  <span class="story-card-terms">BOI–iDICE Debt Fund</span>
+</a></li><li><a class="story-card" href="story-medisight.html">
+  <figure class="portrait has-photo">
+    <img src="assets/portraits/amina-bello-960.webp" srcset="assets/portraits/amina-bello-480.webp 480w, assets/portraits/amina-bello-960.webp 960w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 30vw, 230px" alt="Portrait of Amina Bello" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 0%">
+    <span class="tag">HealthTech</span>
+    <figcaption><span class="who">Amina Bello</span><span class="what">Medisight Diagnostics, Kano</span></figcaption>
+  </figure>
+  <span class="story-card-terms">IsDB–iDICE Debt Fund</span>
+</a></li><li><a class="story-card" href="story-kola.html">
+  <figure class="portrait has-photo">
+    <img src="assets/portraits/founder-2-crop-960.webp" srcset="assets/portraits/founder-2-crop-480.webp 480w, assets/portraits/founder-2-crop-960.webp 960w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 30vw, 230px" alt="Portrait of Tunde Adeyemi" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 18%">
+    <span class="tag">Animation</span>
+    <figcaption><span class="who">Tunde Adeyemi</span><span class="what">Kola Animation Studio, Lagos</span></figcaption>
+  </figure>
+  <span class="story-card-terms">BOI–iDICE Debt Fund</span>
+</a></li><li><a class="story-card" href="story-adire.html">
+  <figure class="portrait has-photo">
+    <img src="assets/portraits/founder-4-960.webp" srcset="assets/portraits/founder-4-480.webp 480w, assets/portraits/founder-4-960.webp 960w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 30vw, 230px" alt="Portrait of Zainab Yusuf" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 18%">
+    <span class="tag">Fashion</span>
+    <figcaption><span class="who">Zainab Yusuf</span><span class="what">Adire House, Ogun</span></figcaption>
+  </figure>
+  <span class="story-card-terms">BOI–iDICE Debt Fund</span>
+</a></li><li><a class="story-card" href="story-ledgerly.html">
+  <figure class="portrait has-photo">
+    <img src="assets/portraits/founder-5-960.webp" srcset="assets/portraits/founder-5-480.webp 480w, assets/portraits/founder-5-960.webp 960w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 30vw, 230px" alt="Portrait of Emeka Nwosu" width="720" height="900" loading="lazy" decoding="async" style="object-position: 50% 0%">
+    <span class="tag">Fintech</span>
+    <figcaption><span class="who">Emeka Nwosu</span><span class="what">Ledgerly, the FCT</span></figcaption>
+  </figure>
+  <span class="story-card-terms">BOI–iDICE Debt Fund</span>
+</a></li></ul><p class="list-after"><a class="btn btn-ghost" href="stories.html">See all 24 founders <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
     </div>
-    <ul class="ledger reveal"><li><span class="kind result">Result</span><span class="fig num">185</span><span class="what">founders joined the first Founders Lab cohort, chosen from more than 7,000 applications. 38% are women, against a target of 30%.<small>Source: idice.ng news, June 2026</small></span></li><li><span class="kind result">Result</span><span class="fig num">6 zones</span><span class="what">Skills to Jobs opened in every zone of the country on 29 September 2026.<small>Source: Nairametrics, 29 September 2026</small></span></li><li><span class="kind result">Result</span><span class="fig num">50,000</span><span class="what">young people mobilised for Skills to Jobs in the North-Central zone.<small>Source: Nairametrics, 4 December 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">300,000</span><span class="what">young people trained through Skills to Jobs, at least 4 in 10 of them women.<small>Source: idice.ng, Skills to Jobs page, 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">66</span><span class="what">innovation centres in universities and polytechnics.<small>Source: idice.ng questions page, 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">75</span><span class="what">hubs, accelerators and incubators strengthened.<small>Source: idice.ng questions page, 2026</small></span></li></ul><p class="funds-foot"><a class="textlink" href="programmes.html#skills"><span>See the programmes in this area</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h1">Access to Finance</h2>
+    <div class="tab-panel" id="skills" data-tab="Enterprise and Skills">
+      <div class="head"><h2 class="h1">Enterprise and Skills</h2></div>
+      <ul class="ledger reveal"><li><span class="kind result">Result</span><span class="fig num">185</span><span class="what">founders joined the first Founders Lab cohort, chosen from more than 7,000 applications. 38% are women, against a target of 30%.<small>Source: idice.ng news, June 2026</small></span></li><li><span class="kind result">Result</span><span class="fig num">6 zones</span><span class="what">Skills to Jobs opened in every zone of the country on 29 September 2026.<small>Source: Nairametrics, 29 September 2026</small></span></li><li><span class="kind result">Result</span><span class="fig num">50,000</span><span class="what">young people mobilised for Skills to Jobs in the North-Central zone.<small>Source: Nairametrics, 4 December 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">300,000</span><span class="what">young people trained through Skills to Jobs, at least 4 in 10 of them women.<small>Source: idice.ng, Skills to Jobs page, 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">66</span><span class="what">innovation centres in universities and polytechnics.<small>Source: idice.ng questions page, 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">75</span><span class="what">hubs, accelerators and incubators strengthened.<small>Source: idice.ng questions page, 2026</small></span></li></ul><p class="funds-foot"><a class="textlink" href="programmes.html#skills"><span><span class="tl">See the programmes in this area</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
     </div>
-    <ul class="ledger reveal"><li><span class="kind result">Result</span><span class="fig num">2 funds</span><span class="what">are open to businesses: the BOI–iDICE and IsDB–iDICE debt funds, worth US$110 million together.<small>Source: idice.ng opportunities page, December 2026</small></span></li><li><span class="kind result">Result</span><span class="fig num">1 July 2026</span><span class="what">Kuramo Capital was appointed to manage the Fund of Funds.<small>Source: Daily Trust, July 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">US$170.6M</span><span class="what">minimum size of the Fund of Funds: half from the Federal Government, half from private investors.<small>Source: Daily Trust, July 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">451</span><span class="what">digital startups supported.<small>Source: idice.ng questions page, 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">226</span><span class="what">creative businesses financed.<small>Source: idice.ng questions page, 2026</small></span></li></ul><p class="funds-foot"><a class="textlink" href="programmes.html#finance"><span>See the programmes in this area</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h1">Enabling Environment</h2>
+    <div class="tab-panel" id="finance" data-tab="Access to Finance">
+      <div class="head"><h2 class="h1">Access to Finance</h2></div>
+      <ul class="ledger reveal"><li><span class="kind result">Result</span><span class="fig num">2 funds</span><span class="what">are open to businesses: the BOI–iDICE and IsDB–iDICE debt funds, worth US$110 million together.<small>Source: idice.ng opportunities page, December 2026</small></span></li><li><span class="kind result">Result</span><span class="fig num">1 July 2026</span><span class="what">Kuramo Capital was appointed to manage the Fund of Funds.<small>Source: Daily Trust, July 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">US$170.6M</span><span class="what">minimum size of the Fund of Funds: half from the Federal Government, half from private investors.<small>Source: Daily Trust, July 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">451</span><span class="what">digital startups supported.<small>Source: idice.ng questions page, 2026</small></span></li><li><span class="kind target">Target</span><span class="fig num">226</span><span class="what">creative businesses financed.<small>Source: idice.ng questions page, 2026</small></span></li></ul><p class="funds-foot"><a class="textlink" href="programmes.html#finance"><span><span class="tl">See the programmes in this area</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
     </div>
-    <div class="prose"><p>Here we work with government agencies on the Nigeria Startup Act, investment and intellectual property rules, and skills standards. No results have been published for it yet.</p></div><p class="funds-foot"><a class="textlink" href="programmes.html#environment"><span>See what this area covers</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
-  </div>
-</section>
-
-<section class="section wash shapes shapes-a">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h1">The whole programme</h2>
+    <div class="tab-panel" id="environment" data-tab="Enabling Environment">
+      <div class="head"><h2 class="h1">Enabling Environment</h2></div>
+      <div class="prose"><p>Here we work with government agencies on the Nigeria Startup Act, investment and intellectual property rules, and skills standards. No results have been published for it yet.</p></div><p class="funds-foot"><a class="textlink" href="programmes.html#environment"><span><span class="tl">See what this area covers</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
     </div>
-    <ul class="ledger reveal"><li><span class="kind target">Target</span><span class="fig num">6.1 million</span><span class="what">jobs, counting those created directly and indirectly over the life of the programme.<small>Source: African Development Bank appraisal report, 2021</small></span></li><li><span class="kind target">Target</span><span class="fig num">US$6.4B</span><span class="what">added to Nigeria's economy.<small>Source: African Development Bank appraisal report, 2021</small></span></li></ul>
+    <div class="tab-panel" id="programme" data-tab="Whole programme">
+      <div class="head"><h2 class="h1">Whole programme</h2></div>
+      <ul class="ledger reveal"><li><span class="kind target">Target</span><span class="fig num">6.1 million</span><span class="what">jobs, counting those created directly and indirectly over the life of the programme.<small>Source: African Development Bank appraisal report, 2021</small></span></li><li><span class="kind target">Target</span><span class="fig num">US$6.4B</span><span class="what">added to Nigeria's economy.<small>Source: African Development Bank appraisal report, 2021</small></span></li></ul>
+    </div>
   </div>
 </section>
 
@@ -122,14 +146,14 @@
         <p>We have not yet published how many people have finished training, how many jobs have been created, how many centres have opened, or how much the debt funds have lent.</p>
         <p>Those figures will appear here, with their date and source, when we release them. Nothing on this page is an estimate.</p>
       </div>
-      <p class="funds-foot"><a class="textlink" href="stories.html"><span>Read stories from founders we have backed</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p><p class="funds-foot"><a class="textlink" href="resources.html"><span>Reports and documents</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
+      <p class="funds-foot"><a class="textlink" href="resources.html"><span><span class="tl">Reports and documents</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
     </div>
     <aside class="contact">
           <h2 class="h3">Still unsure? Ask a person.</h2>
           <p>We reply within 2&nbsp;working days.</p>
           <ul>
-            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
-            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme<wbr>@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264<small>Bank of Industry, for debt fund applications</small></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
           </ul>
       <div class="contact-sub">
         <h3>Something gone wrong? Make a complaint.</h3>
@@ -141,7 +165,7 @@
         </aside>
   </div>
 </section>
-<section class="close shapes shapes-b">
+<section class="close shapes shapes-a">
   <canvas class="close-stars" aria-hidden="true" data-stars="night"></canvas>
   <div class="wrap">
     <h2 class="display">See what is open now.</h2>
@@ -156,7 +180,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -180,7 +204,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -228,9 +252,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

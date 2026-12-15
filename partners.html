@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>For partners | iDICE</title>
 <meta name="description" content="Information for implementing partners, investors, fund managers and development partners working with iDICE.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -73,8 +73,8 @@
 
 <div class="wrap">
   <div class="page-head seq" style="padding-top: clamp(32px, 5vw, 64px)">
-    <h1 class="display" data-sk>For partners</h1>
-    <p class="lede" data-sk>For organisations that deliver, fund or invest alongside iDICE. If you want funding or training for yourself, start with Opportunities.</p>
+    <h1 class="display">For partners</h1>
+    <p class="lede">For organisations that deliver, fund or invest alongside iDICE. If you want funding or training for yourself, start with Opportunities.</p>
   </div>
 </div>
 
@@ -84,12 +84,12 @@
       <h2 class="h1">Find your route</h2>
     </div>
     <div class="quick reveal">
-      <a class="textlink" href="#deliver"><span>Universities, polytechnics, hubs and training providers</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="#invest"><span>Fund managers and investors</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="#funders"><span>Development partners</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="#notices"><span>Procurement notices</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="opportunities.html"><span>Founders and young people: see opportunities</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="news.html"><span>Press</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="#deliver"><span><span class="tl">Universities, polytechnics, hubs and training providers</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="#invest"><span><span class="tl">Fund managers and investors</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="#funders"><span><span class="tl">Development partners</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="#notices"><span><span class="tl">Procurement notices</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="opportunities.html"><span><span class="tl">Founders and young people: see opportunities</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="news.html"><span><span class="tl">Press</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
@@ -143,10 +143,10 @@
       <p class="lede measure">Results, documents and notices, no more than two clicks from here.</p>
     </div>
     <div class="quick reveal">
-      <a class="textlink" href="results.html"><span>Results and targets, with sources</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="resources.html"><span>Programme documents</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="#notices"><span>Procurement notices</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
-      <a class="textlink" href="https://grm.idice.ng"><span>The complaints desk</span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="results.html#skills"><span><span class="tl">Results and targets, with sources</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="resources.html"><span><span class="tl">Programme documents</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="#notices"><span><span class="tl">Procurement notices</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink" href="https://grm.idice.ng"><span><span class="tl">The complaints desk</span></span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a>
     </div>
     <p class="src-note">A link to our monitoring system will be added here for partners who have an account.</p>
   </div>
@@ -163,8 +163,8 @@
           <h2 class="h3">Still unsure? Ask a person.</h2>
           <p>We reply within 2&nbsp;working days.</p>
           <ul>
-            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
-            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme<wbr>@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264<small>Bank of Industry, for debt fund applications</small></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
           </ul>
       <div class="contact-sub">
         <h3>Something gone wrong? Make a complaint.</h3>
@@ -191,7 +191,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -215,7 +215,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -263,9 +263,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

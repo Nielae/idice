@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>Skills to Jobs | iDICE</title>
 <meta name="description" content="Free digital, creative and workplace training for Nigerians aged 15 to 35, with help finding work. Applications are open.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -74,33 +74,66 @@
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="programmes.html">Programmes</a><span aria-hidden="true">/</span><a href="programmes.html#skills">Enterprise and Skills</a><span aria-hidden="true">/</span><span>Skills to Jobs</span></nav>
   <div class="page-head seq">
-    <span class="status open" data-sk>Open for applications</span>
-    <h1 class="display" data-sk>Skills to Jobs</h1>
-    <p class="lede" data-sk>Free training in digital, creative and workplace skills for young Nigerians, with help finding work afterwards.</p>
+    <span class="status open">Open for applications</span>
+    <h1 class="display">Skills to Jobs</h1>
+    <p class="lede">Free training in digital, creative and workplace skills for young Nigerians, with help finding work afterwards.</p>
   </div>
 
   <div class="fund-layout">
     <div>
       <dl class="facts"><div><dt>Cost</dt><dd>Free</dd></div><div><dt>Age</dt><dd>15 to 35</dd></div><div><dt>Places</dt><dd>300,000<small>Target, across six zones</small></dd></div><div><dt>Where</dt><dd>Six zones<small>You apply for the zone you live in</small></dd></div></dl>
 
-      <section class="block">
-        <div class="notice good">
-          <span class="ic ic-info-circle" style="--s: 28px" aria-hidden="true"></span>
-          <div>
-            <h2 class="h3">Applications are open</h2>
-            <p>You apply on a form for the zone you live in. Applying is free. We will never ask you for money to apply or to get a place.</p>
-          </div>
+      <section class="block" id="apply">
+        <h2 class="h2">Apply for your zone</h2>
+        <div class="prose"><p>Each of the six zones has its own form. Tell us your state and we will take you to the right one. Applying is free, and we will never ask you for money to get a place.</p></div>
+        <div class="zone-pick" data-zone-pick>
+          <label for="zone-state">Which state do you live in?</label>
+          <span class="select"><select id="zone-state" autocomplete="off"><option value="">Choose your state</option><option value="south-east">Abia</option><option value="north-east">Adamawa</option><option value="south-south">Akwa Ibom</option><option value="south-east">Anambra</option><option value="north-east">Bauchi</option><option value="south-south">Bayelsa</option><option value="north-central">Benue</option><option value="north-east">Borno</option><option value="south-south">Cross River</option><option value="south-south">Delta</option><option value="south-east">Ebonyi</option><option value="south-south">Edo</option><option value="south-west">Ekiti</option><option value="south-east">Enugu</option><option value="north-central">FCT (Abuja)</option><option value="north-east">Gombe</option><option value="south-east">Imo</option><option value="north-west">Jigawa</option><option value="north-west">Kaduna</option><option value="north-west">Kano</option><option value="north-west">Katsina</option><option value="north-west">Kebbi</option><option value="north-central">Kogi</option><option value="north-central">Kwara</option><option value="south-west">Lagos</option><option value="north-central">Nasarawa</option><option value="north-central">Niger</option><option value="south-west">Ogun</option><option value="south-west">Ondo</option><option value="south-west">Osun</option><option value="south-west">Oyo</option><option value="north-central">Plateau</option><option value="south-south">Rivers</option><option value="north-west">Sokoto</option><option value="north-east">Taraba</option><option value="north-east">Yobe</option><option value="north-west">Zamfara</option></select></span>
+          <p class="vh" role="status" data-zone-say></p>
+          <div class="zone-got" data-zone-got hidden><p><b data-zone-state></b> is in the <b data-zone-name></b> zone.</p><a class="btn btn-main" data-zone-go href="#zones"><span data-zone-btn></span> <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></div>
         </div>
+        <h3 class="h3 zone-or" id="zones">All six zones</h3>
+        <ul class="zones"><li><a href="https://www.activityinfo.org/c/chlhps4mseisp7suc/3303a3" data-zone="north-central"><span><b>North-Central</b><small>Benue, FCT (Abuja), Kogi, Kwara, Nasarawa, Niger, Plateau</small></span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></li><li><a href="https://www.activityinfo.org/c/c44do6imseisnpuub/9c6d1f" data-zone="north-east"><span><b>North-East</b><small>Adamawa, Bauchi, Borno, Gombe, Taraba, Yobe</small></span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></li><li><a href="https://www.activityinfo.org/c/ci0vzd6mseisjr9fo/e026f9" data-zone="north-west"><span><b>North-West</b><small>Jigawa, Kaduna, Kano, Katsina, Kebbi, Sokoto, Zamfara</small></span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></li><li><a href="https://www.activityinfo.org/c/cif8rkemseissxrud/946930" data-zone="south-east"><span><b>South-East</b><small>Abia, Anambra, Ebonyi, Enugu, Imo</small></span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></li><li><a href="https://www.activityinfo.org/c/c8gxwt6mseisu57ue/4cda0f" data-zone="south-south"><span><b>South-South</b><small>Akwa Ibom, Bayelsa, Cross River, Delta, Edo, Rivers</small></span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></li><li><a href="https://www.activityinfo.org/c/czdef32mquxqezemvd/2767a3" data-zone="south-west"><span><b>South-West</b><small>Ekiti, Lagos, Ogun, Ondo, Osun, Oyo</small></span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></li></ul>
+        <p class="zone-note">The forms are on activityinfo.org, the service that collects Skills to Jobs applications.</p>
+      </section>
+
+      <section class="block">
+        <h2 class="h2">What to have ready</h2>
+        <ul class="checks">
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>Your National Identification Number (NIN).</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>A passport photograph.</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>A photo or scan of your ID, such as a driver's licence, voter's card or passport.</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>Your phone number, WhatsApp number, email and home address.</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>Your CV or examples of your work, if you have any. You can apply without them.</span></li>
+        </ul>
       </section>
 
       <section class="block">
         <h2 class="h2">Who it is for</h2>
         <ul class="checks">
-          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You are aged 15 to 35.</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You are a Nigerian citizen, aged 15 to 35.</span></li>
           <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You live in Nigeria.</span></li>
           <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You want to learn digital or creative skills and use them to find work.</span></li>
         </ul>
         <div class="prose" style="margin-top: 20px"><p>Women and people with disabilities are encouraged to apply. At least 4 in every 10 places are meant for women.</p></div>
+      </section>
+
+      <section class="block" id="check">
+        <div class="check" data-check>
+      <h2 class="h2">Check you qualify</h2>
+      <p class="quiet" style="margin-top: 8px">Four quick questions. Nothing is saved or sent.</p>
+      <ol class="qs"><li data-q="citizen" data-why="Skills to Jobs is for Nigerian citizens."><div class="q-text"><p id="q-citizen">Are you a Nigerian citizen?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-citizen"><label><input type="radio" name="citizen" value="yes"><span>Yes</span></label><label><input type="radio" name="citizen" value="no"><span>No</span></label></span></li><li data-q="age" data-why="Skills to Jobs is for people aged 15 to 35."><div class="q-text"><p id="q-age">Are you aged 15 to 35?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-age"><label><input type="radio" name="age" value="yes"><span>Yes</span></label><label><input type="radio" name="age" value="no"><span>No</span></label></span></li><li data-q="lives" data-why="You need to live in Nigeria, because each form is for the zone you live in."><div class="q-text"><p id="q-lives">Do you live in Nigeria?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-lives"><label><input type="radio" name="lives" value="yes"><span>Yes</span></label><label><input type="radio" name="lives" value="no"><span>No</span></label></span></li><li data-q="commit" data-why="Places are for people who can finish the training."><div class="q-text"><p id="q-commit">Can you commit to finishing the training?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-commit"><label><input type="radio" name="commit" value="yes"><span>Yes</span></label><label><input type="radio" name="commit" value="no"><span>No</span></label></span></li></ol>
+      <p class="vh" role="status" data-verdict-say></p>
+      <div class="verdict" data-pass="" hidden><div class="notice good"><span class="ic ic-shield-tick" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">You look eligible</h3><p>Choose your state next and we will open the right form. Your zone's training partner makes the final decision.</p></div></div><div class="hero-actions"><a class="btn btn-main" href="#apply">Choose your state <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div></div>
+      <div class="verdict" data-fail hidden>
+        <div class="notice"><span class="ic ic-info-circle" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">Skills to Jobs is not the right fit now</h3><ul class="reasons" data-reasons></ul><p>Something else we offer may suit you better.</p></div></div>
+        <div class="hero-actions" data-next="citizen" hidden><a class="btn btn-ink" href="opportunities.html">See all opportunities <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div><div class="hero-actions" data-next="age" hidden><a class="btn btn-ink" href="opportunities.html">See all opportunities <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div><div class="hero-actions" data-next="lives" hidden><a class="btn btn-ink" href="opportunities.html">See all opportunities <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div><div class="hero-actions" data-next="commit" hidden><a class="btn btn-ink" href="opportunities.html">See all opportunities <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div>
+      </div>
+    </div>
       </section>
 
       <section class="block">
@@ -112,11 +145,8 @@
       </section>
 
       <section class="block">
-        <h2 class="h2">How to apply</h2>
-        <div class="prose">
-          <p>Choose the zone you live in: North-Central, North-East, North-West, South-East, South-South or South-West. Each zone has its own form and its own training partners.</p>
-          <p>Fill in the form for your zone. The training partner for your zone will contact you about the next step.</p>
-        </div>
+        <h2 class="h2">After you apply</h2>
+        <div class="prose"><p>Each zone has its own training partners. The partner for your zone will contact you about the next step.</p></div>
       </section>
 
       <section class="block">
@@ -133,8 +163,8 @@
           <h2 class="h3">Still unsure? Ask a person.</h2>
           <p>We reply within 2&nbsp;working days.</p>
           <ul>
-            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
-            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme<wbr>@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264<small>Bank of Industry, for debt fund applications</small></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
           </ul>
       <div class="contact-sub">
         <h3>Something gone wrong? Make a complaint.</h3>
@@ -149,15 +179,15 @@
 
     <aside class="apply-panel seq-late" aria-label="What to do next">
       <h2 class="h3">Applications are open</h2>
-      <p>Free to apply. You choose your zone on the application page.</p>
-      <a class="btn btn-main" href="https://idice.ng/skills-training-to-jobs">Apply for a place <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a>
-      <p class="ext">The form is on idice.ng, our official website.</p>
+      <p>Choose your state and we will open the right form.</p>
+      <a class="btn btn-main" href="#apply">Apply for a place <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <p class="ext">Applying is free.</p>
     </aside>
   </div>
 </div>
 <div class="apply-bar">
   <span class="small"><b>Open</b><br><span class="quiet">Free to apply</span></span>
-  <a class="btn btn-main" href="https://idice.ng/skills-training-to-jobs">Apply for a place</a>
+  <a class="btn btn-main" href="#apply">Apply for a place</a>
 </div>
 <script>document.body.classList.add('has-apply-bar');</script>
 </main>
@@ -167,7 +197,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -191,7 +221,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -239,9 +269,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

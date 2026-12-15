@@ -1,5 +1,9 @@
 {
   "cleanUrls": false,
+  "redirects": [
+    { "source": "/handoff.html", "destination": "https://idice.boi.ng/", "permanent": false },
+    { "source": "/funding.html", "destination": "/opportunities.html", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

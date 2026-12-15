@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Programmes | iDICE</title>
-<meta name="description" content="Everything iDICE does, in three components: Enterprise and Skills, Access to Finance, and Enabling Environment.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<meta name="description" content="Every iDICE programme, who it is for and whether it is open, in three areas: Enterprise and Skills, Access to Finance, and Enabling Environment.">
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -72,95 +72,96 @@
 <main id="main">
 
 <div class="wrap">
-  <div class="page-head seq" style="padding-top: clamp(32px, 5vw, 64px)">
-    <h1 class="display" data-sk>Everything iDICE does</h1>
-    <p class="lede" data-sk>iDICE is a Federal Government programme of about US$618 million for Nigeria's tech and creative industries. Its work is in three components. Each row shows who it is for and whether it is open.</p>
+  <div class="page-head seq is-wide" style="padding-top: clamp(32px, 5vw, 64px)">
+    <h1 class="display">Our programmes</h1>
+    <p class="lede">We offer training, funding and support for Nigeria's tech and creative industries. Choose an area to see its programmes, who each one is for and whether it is open.</p>
   </div>
 </div>
 
 <section class="section" style="padding-top: 0">
   <div class="wrap">
-    <div class="comp" id="skills">
+    <div class="tabs" data-tabs="Programmes by component">
+    <div class="comp tab-panel" id="skills" data-tab="Enterprise and Skills" data-tab-icon="monitor">
       <div class="comp-head">
         <div><h2 class="h2">Enterprise and Skills</h2><p>Training, innovation centres and early support that build talent and new businesses.</p><p>For young people aged 15 to 35, the institutions that teach them, and the hubs that support new founders.</p></div>
         <dl class="comp-fig"><dt>Budget</dt><dd class="num">US$155.0M</dd></dl>
       </div>
-      <ul class="funds"><li><a class="fund" href="programme-skills-to-jobs.html">
-  <span class="name-cell"><span class="name">Skills to Jobs<span class="vh">. </span><span class="sum">Free digital, creative and workplace training, with help finding work.</span></span></span>
-  <dl><div><dt>For</dt><dd>Young people aged 15 to 35</dd></div><div><dt>Cost</dt><dd class="num">Free</dd></div></dl>
+      <ul class="funds funds-lead is-even reveal"><li><a class="fund" href="programme-skills-to-jobs.html">
   <span class="state"><span class="status open">Open</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-monitor fund-ic" aria-hidden="true"></span>Skills to Jobs<span class="vh">. </span><span class="sum">Free digital, creative and workplace training, with help finding work.</span></span></span>
+  <dl><div><dt>For</dt><dd>Young people aged 15 to 35</dd></div><div><dt>Cost</dt><dd class="num">Free</dd></div></dl>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
 </a></li><li><a class="fund" href="fund-founders-lab.html">
-  <span class="name-cell"><span class="name">Startup Bridge: Founders Lab<span class="vh">. </span><span class="sum">Training, mentoring and grants for idea-stage founders.</span></span></span>
-  <dl><div><dt>For</dt><dd>Founders aged 18 to 35</dd></div><div><dt>Next round</dt><dd class="num">To be announced</dd></div></dl>
   <span class="state"><span class="status closed">Closed</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-cap fund-ic" aria-hidden="true"></span>Startup Bridge: Founders Lab<span class="vh">. </span><span class="sum">Training, mentoring and grants for idea-stage founders.</span></span></span>
+  <dl><div><dt>For</dt><dd>Founders aged 18 to 35</dd></div><div><dt>Next round</dt><dd class="num">To be announced</dd></div></dl>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
-</a></li><li><div class="fund is-quiet">
-  <span class="name-cell"><span class="name">Startup Bridge: Growth Lab<span class="vh">. </span><span class="sum">A 12-week accelerator with equity funding for startups that have a working product.</span></span></span>
-  <dl><div><dt>For</dt><dd>Startups with a working product</dd></div><div><dt>Dates</dt><dd class="num">To be announced</dd></div></dl>
+</a></li><li><a class="fund" href="programme-growth-lab.html">
   <span class="state"><span class="status upcoming">Upcoming</span></span>
-  <span class="go"></span>
-</div></li><li><a class="fund" href="programme-ice-centres.html">
-  <span class="name-cell"><span class="name">ICE Centres<span class="vh">. </span><span class="sum">Innovation centres being set up in universities and polytechnics.</span></span></span>
-  <dl><div><dt>For</dt><dd>Students, universities and polytechnics</dd></div><div><dt>Centres planned</dt><dd class="num">66</dd></div></dl>
+  <span class="name-cell"><span class="name"><span class="ic ic-trend fund-ic" aria-hidden="true"></span>Startup Bridge: Growth Lab<span class="vh">. </span><span class="sum">A 12-week accelerator with equity funding for startups that have a working product.</span></span></span>
+  <dl><div><dt>For</dt><dd>Startups with a working product</dd></div><div><dt>Dates</dt><dd class="num">To be announced</dd></div></dl>
+  <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
+</a></li><li><a class="fund" href="programme-ice-centres.html">
   <span class="state"><span class="status upcoming">Being set up</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-cpu fund-ic" aria-hidden="true"></span>ICE Centres<span class="vh">. </span><span class="sum">Innovation centres being set up in universities and polytechnics.</span></span></span>
+  <dl><div><dt>For</dt><dd>Students, universities and polytechnics</dd></div><div><dt>Centres planned</dt><dd class="num">66</dd></div></dl>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
 </a></li><li><a class="fund" href="programme-hackathons.html">
-  <span class="name-cell"><span class="name">Hackathons and Creathons<span class="vh">. </span><span class="sum">Challenge events for tech and creative talent, with mentoring for the winners.</span></span></span>
-  <dl><div><dt>For</dt><dd>Developers, designers and creatives</dd></div><div><dt>Dates</dt><dd class="num">To be announced</dd></div></dl>
   <span class="state"><span class="status upcoming">Upcoming</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-brush fund-ic" aria-hidden="true"></span>Hackathons and Creathons<span class="vh">. </span><span class="sum">Challenge events for tech and creative talent, with mentoring for the winners.</span></span></span>
+  <dl><div><dt>For</dt><dd>Developers, designers and creatives</dd></div><div><dt>Dates</dt><dd class="num">To be announced</dd></div></dl>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
 </a></li><li><a class="fund" href="programme-support-for-hubs.html">
-  <span class="name-cell"><span class="name">Support for hubs<span class="vh">. </span><span class="sum">Training and one-to-one support for hubs, accelerators and incubators.</span></span></span>
-  <dl><div><dt>For</dt><dd>Hubs and accelerators</dd></div><div><dt>Places</dt><dd class="num">At least 40</dd></div></dl>
   <span class="state"><span class="status upcoming">Call to come</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-people fund-ic" aria-hidden="true"></span>Support for hubs<span class="vh">. </span><span class="sum">Training and one-to-one support for hubs, accelerators and incubators.</span></span></span>
+  <dl><div><dt>For</dt><dd>Hubs and accelerators</dd></div><div><dt>Places</dt><dd class="num">At least 40</dd></div></dl>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
 </a></li></ul>
     </div>
-    <div class="comp" id="finance">
+    <div class="comp tab-panel" id="finance" data-tab="Access to Finance" data-tab-icon="coins">
       <div class="comp-head">
         <div><h2 class="h2">Access to Finance</h2><p>Loans, grants and equity for tech and creative businesses at every stage.</p><p>Debt for businesses that are trading, grants for early founders, and equity through fund managers. Most of the money is here.</p></div>
         <dl class="comp-fig"><dt>Budget</dt><dd class="num">US$442.7M</dd></dl>
       </div>
-      <ul class="funds"><li><a class="fund" href="fund-boi-debt.html">
-  <span class="name-cell"><span class="name">BOI–iDICE Debt Fund<span class="vh">. </span><span class="sum">Affordable loans for businesses ready to grow.</span></span></span>
-  <dl><div><dt>For</dt><dd>Registered tech and creative businesses</dd></div><div><dt>Amount</dt><dd class="num">₦10M – ₦1B</dd></div></dl>
+      <ul class="funds funds-lead is-even reveal"><li><a class="fund" href="fund-boi-debt.html">
   <span class="state"><span class="status open">Open</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-coins fund-ic" aria-hidden="true"></span>BOI–iDICE Debt Fund<span class="vh">. </span><span class="sum">Affordable loans for businesses ready to grow.</span></span></span>
+  <dl><div><dt>For</dt><dd>Registered tech and creative businesses</dd></div><div><dt>Amount</dt><dd class="num">₦10M – ₦1B</dd></div></dl>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
 </a></li><li><a class="fund" href="fund-isdb-debt.html">
-  <span class="name-cell"><span class="name">IsDB–iDICE Debt Fund<span class="vh">. </span><span class="sum">Non-interest finance for equipment and other assets.</span></span></span>
-  <dl><div><dt>For</dt><dd>Registered tech and creative businesses</dd></div><div><dt>Cost</dt><dd class="num">Agreed markup, no interest</dd></div></dl>
   <span class="state"><span class="status open">Open</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-coins fund-ic" aria-hidden="true"></span>IsDB–iDICE Debt Fund<span class="vh">. </span><span class="sum">Non-interest finance for equipment and other assets.</span></span></span>
+  <dl><div><dt>For</dt><dd>Registered tech and creative businesses</dd></div><div><dt>Cost</dt><dd class="num">Agreed markup, no interest</dd></div></dl>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
 </a></li><li><a class="fund" href="programme-dice-funds.html">
-  <span class="name-cell"><span class="name">DICE Funds<span class="vh">. </span><span class="sum">Equity investment in startups, made through professional fund managers.</span></span></span>
-  <dl><div><dt>For</dt><dd>Fund managers and investors</dd></div><div><dt>Fund of Funds</dt><dd class="num">US$170.6M</dd></div></dl>
   <span class="state"><span class="status upcoming">Setting up</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-money fund-ic" aria-hidden="true"></span>DICE Funds<span class="vh">. </span><span class="sum">Equity investment in startups, made through professional fund managers.</span></span></span>
+  <dl><div><dt>For</dt><dd>Fund managers and investors</dd></div><div><dt>Fund of Funds</dt><dd class="num">US$170.6M</dd></div></dl>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
 </a></li></ul>
     </div>
-    <div class="comp" id="environment">
+    <div class="comp tab-panel" id="environment" data-tab="Enabling Environment" data-tab-icon="shield-tick">
       <div class="comp-head">
         <div><h2 class="h2">Enabling Environment</h2><p>The laws, policies and standards that let those businesses start and grow.</p><p>Work with government agencies and regulators. There is nothing to apply for, but its results affect every business.</p></div>
         <dl class="comp-fig"><dt>Budget</dt><dd class="num">US$13.7M</dd></dl>
       </div>
-      <ul class="funds"><li><div class="fund is-quiet">
-  <span class="name-cell"><span class="name">Policy and regulation<span class="vh">. </span><span class="sum">Putting the Nigeria Startup Act into practice, and reviewing investment and intellectual property rules.</span></span></span>
-  <dl><div><dt>For</dt><dd>Government agencies and regulators</dd></div><div><dt>Applications</dt><dd class="num">None</dd></div></dl>
+      <ul class="funds funds-lead is-even reveal"><li><div class="fund is-quiet">
   <span class="state"><span class="status closed">No public call</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-document-text fund-ic" aria-hidden="true"></span>Policy and regulation<span class="vh">. </span><span class="sum">Putting the Nigeria Startup Act into practice, and reviewing investment and intellectual property rules.</span></span></span>
+  <dl><div><dt>For</dt><dd>Government agencies and regulators</dd></div><div><dt>Applications</dt><dd class="num">None</dd></div></dl>
   <span class="go"></span>
 </div></li><li><div class="fund is-quiet">
-  <span class="name-cell"><span class="name">Skills standards<span class="vh">. </span><span class="sum">A national framework for ICT qualifications, and updated science and technology courses.</span></span></span>
-  <dl><div><dt>For</dt><dd>Universities and training bodies</dd></div><div><dt>Applications</dt><dd class="num">None</dd></div></dl>
   <span class="state"><span class="status closed">No public call</span></span>
+  <span class="name-cell"><span class="name"><span class="ic ic-shield-tick fund-ic" aria-hidden="true"></span>Skills standards<span class="vh">. </span><span class="sum">A national framework for ICT qualifications, and updated science and technology courses.</span></span></span>
+  <dl><div><dt>For</dt><dd>Universities and training bodies</dd></div><div><dt>Applications</dt><dd class="num">None</dd></div></dl>
   <span class="go"></span>
 </div></li></ul>
     </div>
-    <p class="src-note">Budgets are from the African Development Bank's appraisal report, 2021. They include money from every funder and from private investors.</p>
+    </div>
   </div>
 </section>
 
-<section class="section wash shapes shapes-c">
+<section class="section" style="padding-top: 0">
   <div class="wrap two">
     <div>
       <div class="head"><h2 class="h1">How we are run</h2></div>
@@ -168,14 +169,14 @@
         <p>We are the Programme Coordination Unit that runs iDICE inside the Bank of Industry. The African Development Bank, Agence Française de Développement and the Islamic Development Bank co-finance it with the Federal Government.</p>
         <p>We report on results, publish our procurement notices, and run a complaints desk open to anyone our work affects.</p>
       </div>
-      <p class="funds-foot"><a class="textlink" href="about.html"><span>About iDICE and who funds it</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
+      <p class="funds-foot"><a class="textlink" href="about.html"><span><span class="tl">About iDICE and who funds it</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></p>
     </div>
     <aside class="contact">
           <h2 class="h3">Still unsure? Ask a person.</h2>
           <p>We reply within 2&nbsp;working days.</p>
           <ul>
-            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
-            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="mailto:idiceprogramme@boi.ng"><span class="contact-k">Email</span><span class="contact-v">idiceprogramme<wbr>@boi.ng</span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
+            <li><a class="contact-row" href="tel:07002255264"><span class="contact-k">Call</span><span class="contact-v num">0700 225 5264<small>Bank of Industry, for debt fund applications</small></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></li>
           </ul>
       <div class="contact-sub">
         <h3>Something gone wrong? Make a complaint.</h3>
@@ -187,7 +188,7 @@
         </aside>
   </div>
 </section>
-<section class="close shapes shapes-a">
+<section class="close shapes shapes-c">
   <canvas class="close-stars" aria-hidden="true" data-stars="night"></canvas>
   <div class="wrap">
     <h2 class="display">See what is open now.</h2>
@@ -202,7 +203,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -226,7 +227,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -274,9 +275,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

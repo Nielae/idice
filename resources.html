@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>Resources | iDICE</title>
 <meta name="description" content="Programme documents, notices and guides for iDICE, with where each one is published.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -73,8 +73,8 @@
 
 <div class="wrap">
   <div class="page-head seq" style="padding-top: clamp(32px, 5vw, 64px)">
-    <h1 class="display" data-sk>Resources</h1>
-    <p class="lede" data-sk>Documents about the programme, and guides for applying. Each link opens the document where it is officially published.</p>
+    <h1 class="display">Resources</h1>
+    <p class="lede">Documents about the programme, and guides for applying. Each link opens the document where it is officially published.</p>
   </div>
 </div>
 
@@ -83,7 +83,19 @@
     <div class="head">
       <h2 class="h1">Programme documents</h2>
     </div>
-    <ul class="ledger news keys reveal"><li><span class="when">Appraisal report</span><span class="what"><a href="https://www.afdb.org/sites/default/files/documents/projects-and-operations/nigeria_-_investment_in_digital_and_creative_enterprises_i-dice_programme_-_program_appraisal_report.pdf">iDICE Program Appraisal Report</a><small>African Development Bank, 2021. Sets out the components, budgets and targets. PDF.</small></span></li><li><span class="when">Notice</span><span class="what"><a href="https://www.boi.ng/wp-content/uploads/2026/05/Terms-of-Reference_Creative-Fund-Manager.pdf">Terms of reference: Creative Fund manager</a><small>Bank of Industry, 27 April 2026. PDF.</small></span></li><li><span class="when">Notice</span><span class="what"><a href="https://www.boi.ng/wp-content/uploads/2026/07/ToR-ESOs-Capacity-Development-for-Startups-Services-Delivery.pdf">Terms of reference: training provider for hubs and accelerators</a><small>Bank of Industry, 15 July 2026. PDF.</small></span></li></ul>
+    <ul class="choices doc-cards reveal" role="list"><li class="choice-cell"><a class="choice doc-card" href="https://www.afdb.org/sites/default/files/documents/projects-and-operations/nigeria_-_investment_in_digital_and_creative_enterprises_i-dice_programme_-_program_appraisal_report.pdf">
+        <span class="choice-ic"><span class="ic ic-document-text" style="--s: 22px" aria-hidden="true"></span></span>
+        <span class="choice-text"><b>iDICE Program Appraisal Report</b><span>African Development Bank, 2021. Sets out the components, budgets and targets.</span></span>
+        <span class="doc-foot"><span>Appraisal report, PDF</span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></span>
+      </a></li><li class="choice-cell"><a class="choice doc-card" href="https://www.boi.ng/wp-content/uploads/2026/05/Terms-of-Reference_Creative-Fund-Manager.pdf">
+        <span class="choice-ic"><span class="ic ic-brush" style="--s: 22px" aria-hidden="true"></span></span>
+        <span class="choice-text"><b>Terms of reference: Creative Fund manager</b><span>Bank of Industry, 27 April 2026</span></span>
+        <span class="doc-foot"><span>Notice, PDF</span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></span>
+      </a></li><li class="choice-cell"><a class="choice doc-card" href="https://www.boi.ng/wp-content/uploads/2026/07/ToR-ESOs-Capacity-Development-for-Startups-Services-Delivery.pdf">
+        <span class="choice-ic"><span class="ic ic-cap" style="--s: 22px" aria-hidden="true"></span></span>
+        <span class="choice-text"><b>Terms of reference: training provider for hubs and accelerators</b><span>Bank of Industry, 15 July 2026</span></span>
+        <span class="doc-foot"><span>Notice, PDF</span><span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></span>
+      </a></li></ul>
   </div>
 </section>
 
@@ -92,7 +104,15 @@
     <div class="head">
       <h2 class="h1">Guides for applicants</h2>
     </div>
-    <ul class="ledger news keys reveal"><li><span class="when">Guide</span><span class="what"><a href="how-to-apply.html">How to apply for a debt fund</a><small>Check you qualify, the steps and timings, and the documents you need.</small></span></li><li><span class="when">Guide</span><span class="what"><a href="funding.html">Find your funding</a><small>Three questions to see which fund fits your business.</small></span></li><li><span class="when">Guide</span><span class="what"><a href="programme-skills-to-jobs.html">Skills to Jobs: who it is for and how to apply</a></span></li></ul>
+    <ul class="choices guide-cards reveal" role="list"><li class="choice-cell"><a class="choice guide-card" href="how-to-apply.html">
+        <span class="choice-ic"><span class="ic ic-money" style="--s: 22px" aria-hidden="true"></span></span>
+        <span class="choice-text"><b>How to apply for a debt fund</b><span>Check you qualify, the steps and timings, and the documents you need.</span></span>
+        <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span>
+      </a></li><li class="choice-cell"><a class="choice guide-card" href="programme-skills-to-jobs.html">
+        <span class="choice-ic"><span class="ic ic-cap" style="--s: 22px" aria-hidden="true"></span></span>
+        <span class="choice-text"><b>Skills to Jobs: who it is for and how to apply</b><span>Check you qualify, what to have ready, and the form for your state.</span></span>
+        <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span>
+      </a></li></ul>
   </div>
 </section>
 
@@ -109,7 +129,7 @@
   <div class="wrap">
     <h2 class="display">Looking for the numbers?</h2>
     <p>Results and targets are on one page, each with its source.</p>
-    <div class="hero-actions"><a class="btn btn-main" href="results.html">See results <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div>
+    <div class="hero-actions"><a class="btn btn-main" href="results.html#skills">See results <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div>
   </div>
 </section>
 </main>
@@ -119,7 +139,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -143,7 +163,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -191,9 +211,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

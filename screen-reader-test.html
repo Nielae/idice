@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>Screen-reader test script | iDICE</title>
 <meta name="description" content="A step-by-step check of the founder journey with TalkBack, VoiceOver and NVDA.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -154,24 +154,11 @@
 </section>
 <section class="section sr-task" id="t5">
   <div class="wrap">
-    <div class="head"><h2 class="h2">5. Finding funding</h2><p class="lede measure">Start on <a href="funding.html">Funding</a>.</p></div>
+    <div class="head"><h2 class="h2">5. A fund page</h2><p class="lede measure">Start on <a href="fund-boi-debt.html">the BOI–iDICE Debt Fund</a>.</p></div>
     <div class="scroll-x"><table class="table sr-table">
       <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
       <tbody>
-        <tr><td class="num">1</td><td>Move through the finder.</td><td>Three groups of choices, each with its question read as the group name.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-        <tr><td class="num">2</td><td>Pick an answer in each group.</td><td>After each pick, a short update such as <q>3 options fit your answers</q>, without focus moving.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-        <tr><td class="num">3</td><td>Pick answers that rule everything out.</td><td><q>No match for those answers</q>, and a link to what to do next.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-<section class="section sr-task" id="t6">
-  <div class="wrap">
-    <div class="head"><h2 class="h2">6. A fund page</h2><p class="lede measure">Start on <a href="fund-boi-debt.html">the BOI–iDICE Debt Fund</a>.</p></div>
-    <div class="scroll-x"><table class="table sr-table">
-      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
-      <tbody>
-        <tr><td class="num">1</td><td>Read from the top.</td><td>The breadcrumb (<q>Funding, BOI–iDICE Debt Fund</q>), <q>Applications open</q>, then the headline and the four facts: amount, cost, repayment, breathing space.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">1</td><td>Read from the top.</td><td>The breadcrumb (<q>Opportunities, BOI–iDICE Debt Fund</q>), <q>Applications open</q>, then the headline and the four facts: amount, cost, repayment, breathing space.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
         <tr><td class="num">2</td><td>Move to <q>See all 18 eligible sectors</q>.</td><td><q>Collapsed</q>. Activate it: <q>expanded</q>, and the sectors are read as a list.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
         <tr><td class="num">3</td><td>Move to a question at the bottom, for example <q>How much can I borrow?</q></td><td><q>Collapsed</q>. Activate it and the answer follows.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
         <tr><td class="num">4</td><td>On a phone, swipe to the end of the page.</td><td>The bar fixed at the bottom: <q>Free to apply, About 25 minutes, Check if you qualify, link</q>. Nothing it covers is skipped.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
@@ -179,46 +166,24 @@
     </table></div>
   </div>
 </section>
-<section class="section sr-task" id="t7">
+<section class="section sr-task" id="t6">
   <div class="wrap">
-    <div class="head"><h2 class="h2">7. Checking you qualify</h2><p class="lede measure">Start on <a href="how-to-apply.html#check">How to apply</a>. Reload the page between rounds to start clean.</p></div>
+    <div class="head"><h2 class="h2">6. Checking you qualify</h2><p class="lede measure">Start on <a href="how-to-apply.html#check">How to apply</a>. Reload the page between rounds to start clean.</p></div>
     <div class="scroll-x"><table class="table sr-table">
       <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
       <tbody>
         <tr><td class="num">1</td><td>Move to the first question.</td><td>The question, then <q>Yes, radio button</q> and <q>No, radio button</q>, in a group of 2.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-        <tr><td class="num">2</td><td>Answer Yes to all three.</td><td>After the third: <q>Result: you look eligible. You meet the three basic requirements. Start application is below.</q></td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-        <tr><td class="num">3</td><td>Change the second answer to No.</td><td><q>Result: the debt funds are not the right fit yet. The debt funds are for tech and creative businesses only. Other options are below.</q></td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">2</td><td>Answer Yes to the first three, then choose <q>To run or grow the business</q>.</td><td>A fifth question appears next: <q>Do you need ₦10 million or more?</q></td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">3</td><td>Answer Yes.</td><td>Once only: <q>Result: The BOI–iDICE Debt Fund looks right for you</q>, with the reason and <q>Your next steps are below</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">4</td><td>Change the second answer to No.</td><td><q>Result: The debt funds are not the right fit yet. The debt funds are for tech and creative businesses only. Your next steps are below.</q></td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
+        <tr><td class="num">5</td><td>Open another page, then go Back.</td><td>Your answers are still chosen, and the result is still on the page.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
       </tbody>
     </table></div>
   </div>
 </section>
-<section class="section sr-task" id="t8">
+<section class="section sr-task" id="t7">
   <div class="wrap">
-    <div class="head"><h2 class="h2">8. The document checklist</h2><p class="lede measure">Start on <a href="how-to-apply.html#documents">How to apply</a>.</p></div>
-    <div class="scroll-x"><table class="table sr-table">
-      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
-      <tbody>
-        <tr><td class="num">1</td><td>Move to the first document.</td><td>Its name and <q>checkbox, not checked</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-        <tr><td class="num">2</td><td>Tick it.</td><td><q>Checked</q>, and soon after: <q>1 of 5 ready</q>.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-        <tr><td class="num">3</td><td>Tick the rest.</td><td><q>All 5 ready. You can apply.</q></td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-<section class="section sr-task" id="t9">
-  <div class="wrap">
-    <div class="head"><h2 class="h2">9. Leaving for the bank's portal</h2><p class="lede measure">Start on <a href="how-to-apply.html">How to apply</a>.</p></div>
-    <div class="scroll-x"><table class="table sr-table">
-      <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
-      <tbody>
-        <tr><td class="num">1</td><td>Answer Yes to the three questions, then activate <q>Start application</q>.</td><td>A page saying you are about to leave for idice.boi.ng, what it is, and what it takes, before anything opens.</td><td class="sr-ok" aria-label="Result, to fill in"></td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-<section class="section sr-task" id="t10">
-  <div class="wrap">
-    <div class="head"><h2 class="h2">10. Text size and motion</h2><p class="lede measure">Start on <a href="notes.html#settings">the notes page, Test settings</a>.</p></div>
+    <div class="head"><h2 class="h2">7. Text size and motion</h2><p class="lede measure">Start on <a href="index.html">Home, then the Settings button</a>.</p></div>
     <div class="scroll-x"><table class="table sr-table">
       <thead><tr><th scope="col">Step</th><th scope="col">Do this</th><th scope="col">You should hear</th><th scope="col">OK?</th></tr></thead>
       <tbody>
@@ -237,7 +202,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -261,7 +226,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -309,9 +274,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

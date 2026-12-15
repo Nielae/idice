@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>Startup Bridge: Founders Lab | iDICE</title>
 <meta name="description" content="Training, mentoring and non-equity grants for idea-stage founders. Applications for Cohort 2 have closed.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -72,11 +72,11 @@
 <main id="main">
 
 <div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="funding.html">Funding</a><span aria-hidden="true">/</span><span>Startup Bridge: Founders Lab</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="opportunities.html">Opportunities</a><span aria-hidden="true">/</span><span>Startup Bridge: Founders Lab</span></nav>
   <div class="page-head seq">
-    <span class="status closed" data-sk>Applications closed</span>
-    <h1 class="display" data-sk>Startup Bridge: Founders Lab</h1>
-    <p class="lede" data-sk>Training, mentoring and the chance of a grant, for founders who have an idea and want to turn it into a business investors will back.</p>
+    <span class="status closed">Applications closed</span>
+    <h1 class="display">Startup Bridge: Founders Lab</h1>
+    <p class="lede">Training, mentoring and the chance of a grant, for founders who have an idea and want to turn it into a business investors will back.</p>
   </div>
 
   <div class="fund-layout">
@@ -93,32 +93,42 @@
           <span class="ic ic-info-circle" style="--s: 28px" aria-hidden="true"></span>
           <div>
             <h2 class="h3">Cohort 2 applications have closed</h2>
-            <p>Cohort 1 founders are in training now. We will announce the next round here. Leave your email and we will tell you the day it opens.</p>
+            <p>Cohort 1 founders are in training now. Join the waitlist and you will hear when the next round opens.</p>
           </div>
         </div>
-        <form data-notify novalidate style="margin-top: 24px">
-          <div class="form-row">
-            <div class="field">
-              <label for="email">Your email address</label>
-              <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@business.ng" aria-describedby="email-err">
-              <span class="err" id="email-err" role="alert">Enter an email address in the form name@business.ng</span>
-            </div>
-            <button class="btn btn-ink" type="submit">Tell me when it opens</button>
-          </div>
-          <div class="notice good sent" tabindex="-1">
-            <span class="ic ic-shield-tick" style="--s: 28px" aria-hidden="true"></span>
-            <div><h3 class="h3">You are on the list</h3><p>We will email <b data-email></b> the day applications open. Nothing else, and you can leave the list at any time.</p></div>
-          </div>
-        </form>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLSfpWngXVeM_wedFt7hjfBGzTZcmSFRpBsE-l51vruBVkHzk4g/viewform">Join the waitlist <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a>
+          <a class="btn btn-ghost" href="https://idicestartupbridge.ng/founders-lab/">See the full details <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a>
+        </div>
+        <p class="zone-note">The waitlist is a Google form, linked from idicestartupbridge.ng, our Startup Bridge site.</p>
       </section>
 
       <section class="block">
         <h2 class="h2">Who it is for</h2>
         <ul class="checks">
-          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You have an idea for a tech or creative business.</span></li>
-          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You are not yet trading, or have only just started.</span></li>
-          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You can commit to the training programme.</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You have an idea for a tech or creative business, or are testing one with customers.</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You are aged 18 to 35.</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>Your business will run in Nigeria.</span></li>
+          <li><span class="ic ic-tick-circle" style="--s: 24px" aria-hidden="true"></span><span>You can commit to all 12 weeks, including the sessions, assignments and Demo Day.</span></li>
         </ul>
+      </section>
+
+      <section class="block" id="check">
+        <div class="check" data-check>
+      <h2 class="h2">Check you qualify for the next round</h2>
+      <p class="quiet" style="margin-top: 8px">Four quick questions. Nothing is saved or sent.</p>
+      <ol class="qs"><li data-q="age" data-why="Founders Lab is for founders aged 18 to 35."><div class="q-text"><p id="q-age">Are you aged 18 to 35?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-age"><label><input type="radio" name="age" value="yes"><span>Yes</span></label><label><input type="radio" name="age" value="no"><span>No</span></label></span></li><li data-q="stage" data-why="Founders Lab is for businesses at the idea or testing stage. If you already have a working product, look at Growth Lab."><div class="q-text"><p id="q-stage">Is your business still an idea, or being tested with customers?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-stage"><label><input type="radio" name="stage" value="yes"><span>Yes</span></label><label><input type="radio" name="stage" value="no"><span>No</span></label></span></li><li data-q="nigeria" data-why="Your business needs to run in Nigeria."><div class="q-text"><p id="q-nigeria">Will your business run in Nigeria?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-nigeria"><label><input type="radio" name="nigeria" value="yes"><span>Yes</span></label><label><input type="radio" name="nigeria" value="no"><span>No</span></label></span></li><li data-q="commit" data-why="Founders need to take part in all 12 weeks."><div class="q-text"><p id="q-commit">Can you commit to a 12-week programme?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-commit"><label><input type="radio" name="commit" value="yes"><span>Yes</span></label><label><input type="radio" name="commit" value="no"><span>No</span></label></span></li></ol>
+      <p class="vh" role="status" data-verdict-say></p>
+      <div class="verdict" data-pass="" hidden><div class="notice good"><span class="ic ic-shield-tick" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">You look eligible</h3><p>Join the waitlist to hear when the next round opens. Places are limited, so meeting the rules does not guarantee one.</p></div></div><div class="hero-actions"><a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLSfpWngXVeM_wedFt7hjfBGzTZcmSFRpBsE-l51vruBVkHzk4g/viewform">Join the waitlist <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a></div></div>
+      <div class="verdict" data-fail hidden>
+        <div class="notice"><span class="ic ic-info-circle" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">Founders Lab is not the right fit now</h3><ul class="reasons" data-reasons></ul><p>Something else we offer may suit you better.</p></div></div>
+        <div class="hero-actions" data-next="stage" hidden><a class="btn btn-ink" href="programme-growth-lab.html">See Growth Lab <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="opportunities.html">See all opportunities</a></div><div class="hero-actions" data-next="age" hidden><a class="btn btn-ink" href="opportunities.html">See all opportunities <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div><div class="hero-actions" data-next="nigeria" hidden><a class="btn btn-ink" href="opportunities.html">See all opportunities <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div><div class="hero-actions" data-next="commit" hidden><a class="btn btn-ink" href="opportunities.html">See all opportunities <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a></div>
+      </div>
+    </div>
       </section>
 
       <section class="block">
@@ -136,26 +146,27 @@
   <dl><div><dt>Amount</dt><dd class="num">₦10M – ₦1B</dd></div><div><dt>Cost</dt><dd class="num">Max 10% a year</dd></div></dl>
   <span class="state"><span class="status open">Open</span></span>
   <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
-</a></li><li><div class="fund is-quiet" data-fund data-sector="tech creative" data-stage="growing" data-need="equity">
+</a></li><li><a class="fund is-quiet" href="programme-growth-lab.html" data-fund data-sector="tech creative" data-stage="growing" data-need="equity">
   <span class="name-cell"><span class="name">Startup Bridge: Growth Lab<span class="vh">. </span><span class="sum">Growth support and equity funding for startups with traction.</span></span></span>
   <dl><div><dt>Support</dt><dd class="num">Programme and equity</dd></div><div><dt>Dates</dt><dd class="num">To be announced</dd></div></dl>
   <span class="state"><span class="status upcoming">Upcoming</span></span>
-  <span class="go"></span>
-</div></li></ul>
+  <span class="go"><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></span>
+</a></li></ul>
       </section>
     </div>
 
     <aside class="apply-panel seq-late" aria-label="Apply">
       <h2 class="h3">Applications are closed</h2>
-      <p>The next round has not been announced. Other funding is open now.</p>
-      <a class="btn btn-ink" href="funding.html">See open funding <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
+      <p>Join the waitlist to hear when the next round opens.</p>
+      <a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLSfpWngXVeM_wedFt7hjfBGzTZcmSFRpBsE-l51vruBVkHzk4g/viewform">Join the waitlist <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a>
+      <a class="textlink small" href="opportunities.html"><span><span class="tl">See funding open now</span></span><span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a>
       <p class="ext">Applying to any of our funds or programmes is free.</p>
     </aside>
   </div>
 </div>
 <div class="apply-bar">
   <span class="small"><b>Closed</b><br><span class="quiet">Next round to come</span></span>
-  <a class="btn btn-ink" href="funding.html">See open funding</a>
+  <a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLSfpWngXVeM_wedFt7hjfBGzTZcmSFRpBsE-l51vruBVkHzk4g/viewform">Join the waitlist</a>
 </div>
 <script>document.body.classList.add('has-apply-bar');</script>
 </main>
@@ -165,7 +176,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -189,7 +200,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -237,9 +248,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>

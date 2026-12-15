@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <title>How to apply | iDICE</title>
 <meta name="description" content="Check you qualify, see the steps and timings, and gather your documents before you apply to an iDICE debt fund.">
-<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');d.classList.add('settled');},4000);})(document.documentElement);</script>
+<script>(function(d){try{var t=localStorage.getItem('idice-theme');if(t==='device')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';d.setAttribute('data-theme',t);}catch(e){d.setAttribute('data-theme','light');}try{var p=JSON.parse(localStorage.getItem('idice-test')||'{}');if(p.text)d.setAttribute('data-text',p.text);if(p.motion)d.setAttribute('data-motion',p.motion);if(p.font==='fraunces')d.setAttribute('data-font','fraunces');if(/^(protan|deutan|tritan)$/.test(p.cvd))d.setAttribute('data-cvd',p.cvd);var c=p.contrast;if(c!=='more'&&c!=='standard'&&c!=='bw')c=matchMedia('(prefers-contrast: more)').matches?'more':'standard';if(c==='more'||c==='bw')d.setAttribute('data-contrast','more');if(c==='bw')d.setAttribute('data-bw','');}catch(e){}d.classList.add('js','is-held');setTimeout(function(){d.classList.remove('is-held');d.classList.add('settled');},4000);})(document.documentElement);</script>
 <link rel="icon" href="assets/logo/logo-dark.png">
 <link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=239">
-<script src="assets/js/site.js?v=183" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=240">
+<script src="assets/js/site.js?v=184" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </div>
         <div class="set-foot">
           <button class="set-link" type="reset">Reset all</button>
-          <a class="set-link" href="notes.html#settings">What these do</a>
+          <button class="set-link" type="button" data-fullscreen hidden>Fullscreen</button>
           <button class="set-x" type="button" aria-label="Close settings" data-set-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </form>
@@ -71,43 +71,30 @@
 </header>
 <main id="main">
 
-<section class="page-head">
-  <div class="wrap seq" style="padding-top: clamp(28px, 5vw, 64px)">
-    <h1 class="display" data-sk>How to apply</h1>
-    <p class="lede" data-sk>Everything you need to know before you start: whether you qualify, what to have ready, and how long each stage takes. This guide covers the two debt funds.</p>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="opportunities.html">Opportunities</a><span aria-hidden="true">/</span><span aria-current="page">How to apply</span></nav>
+  <div class="page-head seq">
+    <h1 class="display">How to apply</h1>
+    <p class="lede">Everything you need to know before you start: whether you qualify, what to have ready, and how long each stage takes. This guide covers the two debt funds.</p>
   </div>
-</section>
+</div>
 
 <section class="section" id="check" style="padding-top: 0">
   <div class="wrap">
     <div class="check" data-check>
       <h2 class="h2">First, check you qualify</h2>
-      <p class="quiet" style="margin-top: 8px">Three questions. Nothing is saved or sent.</p>
-      <ol>
-        <li><p id="q-registered">Is your business registered with the Corporate Affairs Commission (CAC)?</p>
-  <span class="yn" role="radiogroup" aria-labelledby="q-registered">
-    <label><input type="radio" name="registered" value="yes"><span>Yes</span></label>
-    <label><input type="radio" name="registered" value="no"><span>No</span></label>
-  </span></li><li><p id="q-sector">Is it a tech or creative business?</p>
-  <span class="yn" role="radiogroup" aria-labelledby="q-sector">
-    <label><input type="radio" name="sector" value="yes"><span>Yes</span></label>
-    <label><input type="radio" name="sector" value="no"><span>No</span></label>
-  </span></li><li><p id="q-trading">Is it already trading?</p>
-  <span class="yn" role="radiogroup" aria-labelledby="q-trading">
-    <label><input type="radio" name="trading" value="yes"><span>Yes</span></label>
-    <label><input type="radio" name="trading" value="no"><span>No</span></label>
-  </span></li>
-      </ol>
-      <div role="status">
-        <p class="vh" role="status" data-verdict-say></p>
-        <div class="verdict" data-pass hidden>
-          <div class="notice good"><span class="ic ic-shield-tick" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">You look eligible</h3><p>You meet the three basic requirements. The bank makes the final decision when it reviews your application.</p></div></div>
-          <div class="hero-actions"><a class="btn btn-main" href="handoff.html">Start application <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="#documents">Check my documents first</a></div>
-        </div>
-        <div class="verdict" data-fail hidden>
-          <div class="notice"><span class="ic ic-info-circle" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">The debt funds are not the right fit yet</h3><ul class="reasons" data-why></ul><p>That is not the end of the road. Other support from us may suit you better now.</p></div></div>
-          <div class="hero-actions" data-next></div>
-        </div>
+      <p class="quiet" style="margin-top: 8px">A few quick questions. Nothing is saved or sent.</p>
+      <ol class="qs"><li data-q="registered" data-why="Your business needs to be registered with the Corporate Affairs Commission (CAC) first."><div class="q-text"><p id="q-registered">Is your business registered with the Corporate Affairs Commission (CAC)?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-registered"><label><input type="radio" name="registered" value="yes"><span>Yes</span></label><label><input type="radio" name="registered" value="no"><span>No</span></label></span></li><li data-q="sector" data-why="The debt funds are for tech and creative businesses only."><div class="q-text"><p id="q-sector">Is it a tech or creative business?</p><details class="q-help"><summary>See what counts</summary><p>FinTech, HealthTech, EdTech, AgriTech, ClimateTech, AI and data, E-commerce, Software and digital services, Film and television, Music, Animation and visual effects, Gaming, Fashion and beauty, Digital content, Publishing, Photography and cinematography, Performing arts, Visual arts.</p></details></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-sector"><label><input type="radio" name="sector" value="yes"><span>Yes</span></label><label><input type="radio" name="sector" value="no"><span>No</span></label></span></li><li data-q="trading" data-why="The debt funds are for businesses that are already trading."><div class="q-text"><p id="q-trading">Is it already trading?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-trading"><label><input type="radio" name="trading" value="yes"><span>Yes</span></label><label><input type="radio" name="trading" value="no"><span>No</span></label></span></li><li data-q="need" data-picks><div class="q-text"><p id="q-need">What do you need the money for?</p></div>
+          <span class="yn is-wide" role="radiogroup" aria-labelledby="q-need"><label><input type="radio" name="need" value="boi"><span>To run or grow the business</span></label><label><input type="radio" name="need" value="isdb"><span>To buy equipment</span></label></span></li><li data-q="amount" data-why="The BOI–iDICE Debt Fund starts at ₦10 million. If you need equipment, the IsDB–iDICE Debt Fund may suit you." data-when="need=boi" hidden><div class="q-text"><p id="q-amount">Do you need ₦10 million or more?</p></div>
+          <span class="yn" role="radiogroup" aria-labelledby="q-amount"><label><input type="radio" name="amount" value="yes"><span>Yes</span></label><label><input type="radio" name="amount" value="no"><span>No</span></label></span></li></ol>
+      <p class="vh" role="status" data-verdict-say></p>
+      <div class="verdict" data-pass="boi" hidden><div class="notice good"><span class="ic ic-shield-tick" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">The BOI–iDICE Debt Fund looks right for you</h3><p>It is a loan of ₦10 million to ₦1 billion, at no more than 10% a year. You meet the basic requirements, and the bank makes the final decision.</p></div></div><div class="hero-actions"><a class="btn btn-main" href="https://idice.boi.ng/">Start application <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="fund-boi-debt.html">Read about this fund</a></div></div><div class="verdict" data-pass="isdb" hidden><div class="notice good"><span class="ic ic-shield-tick" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">The IsDB–iDICE Debt Fund looks right for you</h3><p>It buys the equipment and sells it to you at an agreed price, with no interest. You meet the basic requirements, and the bank makes the final decision.</p></div></div><div class="hero-actions"><a class="btn btn-main" href="https://idice.boi.ng/">Start application <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="fund-isdb-debt.html">Read about this fund</a></div></div>
+      <div class="verdict" data-fail hidden>
+        <div class="notice"><span class="ic ic-info-circle" style="--s: 28px" aria-hidden="true"></span><div><h3 class="h3">The debt funds are not the right fit yet</h3><ul class="reasons" data-reasons></ul><p>Other support from us may suit you better now.</p></div></div>
+        <div class="hero-actions" data-next="trading" hidden><a class="btn btn-ink" href="fund-founders-lab.html">See Founders Lab and its waitlist <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="opportunities.html">See all opportunities</a></div><div class="hero-actions" data-next="sector" hidden><a class="btn btn-ink" href="contact.html#write" data-topic="question">Ask if your business counts</a><a class="btn btn-ghost" href="opportunities.html">See all opportunities</a></div><div class="hero-actions" data-next="registered" hidden><a class="btn btn-ink" href="https://www.cac.gov.ng/">Register on the CAC website <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="opportunities.html">See all opportunities</a></div><div class="hero-actions" data-next="amount" hidden><a class="btn btn-ink" href="fund-isdb-debt.html">See the IsDB–iDICE Debt Fund <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="opportunities.html">See all opportunities</a></div>
       </div>
     </div>
   </div>
@@ -119,11 +106,11 @@
       <h2 class="h1">The steps, and how long each takes</h2>
       <p class="lede measure">You apply on the Bank of Industry's portal. The bank reviews your application and makes the decision.</p>
     </div>
-    <ol class="steps reveal">
-      <li><h3 class="h3">Apply</h3><p>Fill in the form on idice.boi.ng and upload your documents. You can save it and come back.</p><span class="days">About 25 minutes</span></li>
-      <li><h3 class="h3">Review</h3><p>The bank checks your application and may ask you a question or two.</p><span class="days">10 working days</span></li>
-      <li><h3 class="h3">Decision</h3><p>You get a written answer. If it is no, the bank tells you why.</p><span class="days">Within 30 working days</span></li>
-      <li><h3 class="h3">Money sent</h3><p>Once you sign the offer, the money goes to your business account.</p><span class="days">Within 14 working days</span></li>
+    <ol class="flowline is-steps reveal">
+      <li><div class="flow-head"><span class="flow-ic num" aria-hidden="true">1</span><h3>Apply</h3></div><p>Go to idice.boi.ng, choose “Express Interest” and allow your location when it asks. Then fill in the form and upload your documents. You can save it and come back.</p><span class="days">About 25 minutes</span></li>
+      <li><div class="flow-head"><span class="flow-ic num" aria-hidden="true">2</span><h3>Review</h3></div><p>The bank checks your application and may ask you a question or two.</p><span class="days">10 working days</span></li>
+      <li><div class="flow-head"><span class="flow-ic num" aria-hidden="true">3</span><h3>Decision</h3></div><p>You get a written answer. If it is no, the bank tells you why.</p><span class="days">Within 30 working days</span></li>
+      <li class="is-us"><div class="flow-head"><span class="flow-ic num" aria-hidden="true">4</span><h3>Money sent</h3></div><p>Once you sign the offer, the money goes to your business account.</p><span class="days">Within 14 working days</span></li>
     </ol>
   </div>
 </section>
@@ -132,12 +119,11 @@
   <div class="wrap">
     <div class="head">
       <h2 class="h1">What to have ready</h2>
-      <p class="lede measure">Tick each one off as you find it. Your ticks stay while this page is open.</p>
+      <p class="lede measure">Five documents. Have them as PDF files or clear photos before you start.</p>
     </div>
-    <div class="docs" data-docs>
-      <label><input type="checkbox"><span><b>CAC registration certificate</b><small>The certificate you received when you registered the business.</small></span></label><label><input type="checkbox"><span><b>Bank statements for the last 12 months</b><small>From the business account, as PDF files.</small></span></label><label><input type="checkbox"><span><b>A one-page business plan</b><small>What you do, who buys it, and what the money is for.</small></span></label><label><input type="checkbox"><span><b>Valid ID for each director</b><small>National ID card, passport or driver's licence.</small></span></label><label><input type="checkbox"><span><b>Tax identification number (TIN)</b><small>The number on your tax registration.</small></span></label>
-    </div>
-    <div class="meter"><div class="bar"><i data-bar></i></div><span class="small num" data-tally aria-live="polite">0 of 5 ready</span></div>
+    <ul class="docs">
+      <li><span class="ic ic-certificate" style="--s: 24px" aria-hidden="true"></span><span><b>CAC registration certificate</b><small>The certificate you received when you registered the business.</small></span></li><li><span class="ic ic-bank" style="--s: 24px" aria-hidden="true"></span><span><b>Bank statements for the last 12 months</b><small>From the business account, as PDF files.</small></span></li><li><span class="ic ic-document-text" style="--s: 24px" aria-hidden="true"></span><span><b>A one-page business plan</b><small>What you do, who buys it, and what the money is for.</small></span></li><li><span class="ic ic-id-card" style="--s: 24px" aria-hidden="true"></span><span><b>Valid ID for each director</b><small>National ID card, passport or driver's licence.</small></span></li><li><span class="ic ic-receipt" style="--s: 24px" aria-hidden="true"></span><span><b>Tax identification number (TIN)</b><small>The number on your tax registration.</small></span></li>
+    </ul>
   </div>
 </section>
 
@@ -147,7 +133,7 @@
       <div class="head"><h2 class="h1">After you apply</h2></div>
       <div class="prose">
         <p>You get an email straight away to confirm the bank has your application, with a reference number. Keep it.</p>
-        <p>You can sign in to the portal at any time to see which stage your application has reached.</p>
+        <p>To see how far your application has got, go back to the portal and enter your phone number or RC number.</p>
         <p>If the bank needs anything more, it will email you. Reply quickly to keep things moving.</p>
       </div>
     </div>
@@ -156,7 +142,7 @@
       <div>
         <h2 class="h3">Applying is free</h2>
         <p>We will never ask you for a fee to apply, to be considered or to speed things up, and neither will the Bank of Industry.</p>
-        <p>The only official sites are <b>idice.ng</b> and <b>idice.boi.ng</b>. If anyone asks you for money, <a href="mailto:whistleblowing@afdb.org">report it</a>.</p>
+        <p>The only official sites are <b>idice.ng</b>, <b>idice.boi.ng</b>, <b>idicestartupbridge.ng</b> and <b>grm.idice.ng</b>. If anyone asks you for money, <a href="contact.html#write" data-topic="fraud">report it</a>.</p>
       </div>
     </div>
   </div>
@@ -166,7 +152,7 @@
   <div class="wrap">
     <h2 class="display">Got everything? Start your application.</h2>
     <p>It takes about 25 minutes, and you can save it and come back.</p>
-    <div class="hero-actions"><a class="btn btn-main" href="handoff.html">Start application <span class="ic ic-arrow-right" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="#check">Check if I qualify</a></div>
+    <div class="hero-actions"><a class="btn btn-main" href="https://idice.boi.ng/">Start application <span class="ic ic-export" style="--s: 20px" aria-hidden="true"></span></a><a class="btn btn-ghost" href="#check">Check if I qualify</a></div>
   </div>
 </section>
 </main>
@@ -176,7 +162,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" aria-label="iDICE home"><img src="assets/logo/logo-light.png" width="200" height="52" alt="iDICE"></a>
-        <p class="safe">Applying is free. The only official sites are idice.ng and idice.boi.ng.</p>
+        <p class="safe">Applying is free. The only official sites are idice.ng, idice.boi.ng, idicestartupbridge.ng and grm.idice.ng.</p>
       </div>
       <div>
         <h2>Programmes</h2>
@@ -200,7 +186,7 @@
         <h2 tabindex="-1">Contact</h2>
         <ul>
           <li><a href="mailto:idiceprogramme@boi.ng">idiceprogramme@<wbr>boi.ng</a></li>
-          <li><a href="tel:07002255264">0700 225 5264</a></li>
+          <li><a href="tel:07002255264"><span class="num">0700 225 5264</span> <small>for debt funds</small></a></li>
           <li><a href="https://grm.idice.ng">Make a complaint</a></li>
         </ul>
       </div>
@@ -248,9 +234,9 @@
     </div>
 <template id="talk-tpl"><div class="talk" data-talk>
       <h2 class="h2" id="write-h">Write to us</h2>
-      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. We reply within 2&nbsp;working days.</p>
+      <p class="talk-sub">Pick what it is about, so it reaches the right people first time. <span data-reply>We reply within 2&nbsp;working days.</span><span data-fraud hidden>Fraud reports go straight to the African Development Bank.</span></p>
       <form class="talk-form" novalidate>
-        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label></div></fieldset>
+        <fieldset class="talk-topics"><legend>What is it about?</legend><div class="chips"><label class="chip"><input type="radio" name="topic" value="question" data-to="idiceprogramme@boi.ng" checked><span>A question</span></label><label class="chip"><input type="radio" name="topic" value="debt" data-to="customercare@boi.ng"><span>A debt fund application</span></label><label class="chip"><input type="radio" name="topic" value="partner" data-to="idiceprogramme@boi.ng"><span>Partnership or investment</span></label><label class="chip"><input type="radio" name="topic" value="press" data-to="idiceprogramme@boi.ng"><span>Press</span></label><label class="chip"><input type="radio" name="topic" value="fraud" data-to="whistleblowing@afdb.org"><span>Fraud or a request for money</span></label></div></fieldset>
         <div class="field"><label for="talk-name">Your name</label><input id="talk-name" name="name" type="text" autocomplete="name" aria-describedby="talk-name-err" required><p class="err" id="talk-name-err">Enter your name.</p></div>
         <div class="field"><label for="talk-email">Your email</label><input id="talk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="talk-email-err" required><p class="err" id="talk-email-err">Enter an email address like name@business.ng.</p></div>
         <div class="field field-wide"><label for="talk-msg">Your message</label><textarea id="talk-msg" name="message" rows="5" aria-describedby="talk-msg-err" required></textarea><p class="err" id="talk-msg-err">Write your message.</p></div>
