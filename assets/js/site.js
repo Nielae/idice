@@ -377,6 +377,15 @@
       else { img.addEventListener("load", ok); img.addEventListener("error", no); }
     });
 
+    /* Motion can be switched while the page is open (settings panel, or the device's own setting), so anything that keeps moving
+       listens for it instead of reading it once. fn(true) when motion should stop, fn(false) when it may move again. */
+    function calmNow() { return (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce"; }
+    function onCalm(fn) {
+      var was = calmNow(), check = function () { var c = calmNow(); if (c !== was) { was = c; fn(c); } };
+      new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+      var mq = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)"); if (mq && mq.addEventListener) mq.addEventListener("change", check);
+    }
+
     /* ---- Founder stories on Home: a carousel that turns every 8 seconds ----
        It holds while a mouse is over it, while a keyboard user is inside it, while it is off screen
        and while the tab is hidden. A phone has no hover, so a tap on the controls or a swipe stops it
@@ -392,7 +401,7 @@
       var stage = fs.querySelector(".fs-stage");
       var touched = false;
       var now = 0;
-      var stopped = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || root.getAttribute("data-motion") === "reduce";
+      var stopped = calmNow(), byMotion = stopped;   /* byMotion: stopped by the motion setting, not by the visitor, so it may start again */
       var why = { hover: false, focus: false, away: true, hidden: document.hidden };
       var toggle = fs.querySelector(".fs-toggle");
       var hold = function () {
@@ -436,9 +445,13 @@
       fs.querySelector('[data-fs="prev"]').addEventListener("click", function () { steer(now - 1); });
       fs.querySelector('[data-fs="next"]').addEventListener("click", function () { steer(now + 1); });
       if (toggle) toggle.addEventListener("click", function () {
-        stopped = !stopped;
+        stopped = !stopped; byMotion = false;
         hold();
         if (!stopped) restart(rings[now]);   /* play: a fresh 8 seconds */
+      });
+      onCalm(function (calm) {
+        if (calm && !stopped) { stopped = byMotion = true; hold(); }
+        else if (!calm && byMotion) { stopped = byMotion = false; hold(); restart(rings[now]); }
       });
       rings.forEach(function (r, n) {
         if (r) r.addEventListener("animationend", function () { if (n === now && !stopped) go(now + 1); });
@@ -540,15 +553,19 @@
     if (row && !still && window.requestAnimationFrame && window.PointerEvent) {
       var firstList = row.querySelector(".logos");
       var pos = 0, vel = 0, dragging = false, hovering = false, lastX = 0, lastMove = 0, lastFrame = 0;
-      var paused = false, stripBtn = document.querySelector(".backers-toggle");
+      var paused = false, pausedByMotion = false, stripBtn = document.querySelector(".backers-toggle");
+      var setPaused = function (v) {
+        paused = v;
+        if (stripBtn) { stripBtn.classList.toggle("is-paused", v); stripBtn.setAttribute("aria-label", v ? "Play the moving logos" : "Pause the moving logos"); }
+      };
       if (stripBtn) {
         stripBtn.hidden = false;   /* only offered when the strip actually moves */
-        stripBtn.addEventListener("click", function () {
-          paused = !paused;
-          stripBtn.classList.toggle("is-paused", paused);
-          stripBtn.setAttribute("aria-label", paused ? "Play the moving logos" : "Pause the moving logos");
-        });
+        stripBtn.addEventListener("click", function () { pausedByMotion = false; setPaused(!paused); });
       }
+      onCalm(function (calm) {
+        if (calm && !paused) { pausedByMotion = true; setPaused(true); }
+        else if (!calm && pausedByMotion) { pausedByMotion = false; setPaused(false); }
+      });
       row.classList.add("is-driven");
       /* The page carries one list. Copy it (hidden from assistive technology) until the row is at least
          two screens plus one list wide, so the loop never runs out; again if the window grows. */
@@ -1009,7 +1026,7 @@
       var get = function (q) { return box.querySelector(q); };
       var list = get(".news-list"), cards = Array.prototype.slice.call(list.children), bar = get(".tab-bar");
       var tabs = Array.prototype.slice.call(bar.querySelectorAll(".tab")), input = get("#news-q"), count = get("[data-news-count]"), pager = get(".pager");
-      var panel = get("#news-panel"), none = get(".news-none"), size = +box.getAttribute("data-page") || 7, page = 1, type = "", query = "", base = document.title, typing;
+      var panel = get("#news-panel"), none = get(".news-none"), results = get(".news-results"), clear = get(".news-clear"), wider = get("[data-news-wider]"), size = +box.getAttribute("data-page") || 7, page = 1, type = "", query = "", base = document.title, typing;
       panel.setAttribute("role", "tabpanel");
       function line() { fitTabs(bar); var t = tabs.find(function (x) { return x.getAttribute("aria-selected") === "true"; }); if (t) { bar.style.setProperty("--x", t.offsetLeft); bar.style.setProperty("--w", t.offsetWidth); } }
       function read() {
@@ -1036,13 +1053,95 @@
         }
         prev.hidden = page === 1; prev.href = link(page - 1); next.hidden = page === total; next.href = link(page + 1);
       }
-      function draw(mine) {
-        var words = query.toLowerCase().split(/\s+/).filter(Boolean), hits = cards.filter(function (c) {
-          var w = c.getAttribute("data-words");
-          return (!type || c.getAttribute("data-type") === type) && words.every(function (q) { return w.indexOf(q) > -1; });
+      /* ---- Search. Every word must start a word somewhere in the story (so "ai" does not find "training"); a plural finds
+         the singular and 50000 finds 50,000. Best match first: title, then category and figures, then summary, then the story itself. */
+      var PER = 10, tabNames = tabs.map(function (t) { return t.textContent; });
+      var stories = cards.map(function (c, i) {
+        return { card: c, type: c.getAttribute("data-type"), i: i, title: c.querySelector(".ncard-title a").textContent, sum: c.querySelector(".ncard-sum").textContent,
+                 find: c.getAttribute("data-find") || "", body: (c.getAttribute("data-body") || "").split(" | ") };
+      });
+      function terms(q) {
+        var all = q.toLowerCase().replace(/[\u2018\u2019]/g, "'").split(/[^a-z0-9\u00c0-\u024f,.']+/).map(function (w) { return w.replace(/^[,.']+|[,.']+$/g, "").replace(/'s$/, ""); }).filter(Boolean);
+        var real = all.filter(function (w) { return !/^(a|an|and|the|of|for|to|in|on|is|are|how|what|who|when|do|does|i|with|by)$/.test(w); });
+        if (real.length) all = real;
+        var long = all.filter(function (w) { return w.length > 1; }); if (long.length) all = long;
+        return all.map(function (w) {
+          if (w.length < 3 && /^[a-z]+$/.test(w)) return w + "(?![A-Za-z0-9])";   /* two letters must be the whole word */
+          if (/^[\d,.]+$/.test(w)) return w.replace(/,/g, "").split("").map(function (d) { return d === "." ? "\\." : d; }).join(",?");
+          if (w.length > 3 && /[^s]s$/.test(w)) w = w.slice(0, -1) + "s?";
+          return w.replace(/\./g, "\\.").replace(/e/g, "[e\u00e8\u00e9]");
         });
+      }
+      function rx(t, flags) { return new RegExp("(^|[^A-Za-z0-9\\u00c0-\\u024f])(" + t + ")", flags || "i"); }
+      function look(q) {
+        var T = terms(q); if (!T.length) return { hits: [], terms: T, some: false };
+        var phrase = q.toLowerCase();
+        var scored = stories.map(function (s) {
+          var found = 0, pts = s.title.toLowerCase().indexOf(phrase) > -1 ? 20 : 0;
+          T.forEach(function (t) {
+            var r = rx(t), n = (r.test(s.title) ? 10 : 0) + (r.test(s.find) ? 5 : 0) + (r.test(s.sum) ? 4 : 0) + (s.body.some(function (p) { return r.test(p); }) ? 1 : 0);
+            if (n) { found++; pts += n; }
+          });
+          return { s: s, found: found, pts: pts };
+        });
+        var all = scored.filter(function (x) { return x.found === T.length; }), some = !all.length && T.length > 1;
+        if (some) all = scored.filter(function (x) { return x.found; });   /* nothing has every word: offer the closest */
+        all.sort(function (a, b) { return b.found - a.found || b.pts - a.pts || a.s.i - b.s.i; });
+        return { hits: all.map(function (x) { return x.s; }), terms: T, some: some };
+      }
+      /* the words that matched, marked; built from text nodes, so nothing typed is ever read as HTML */
+      function mark(el, text, T) {
+        var r = rx(T.join("|"), "gi"), at = 0, m; el.textContent = "";
+        while ((m = r.exec(text))) {
+          var a = m.index + m[1].length; if (!m[2]) { r.lastIndex++; continue; }
+          el.appendChild(document.createTextNode(text.slice(at, a)));
+          var k = document.createElement("mark"); k.textContent = m[2]; el.appendChild(k); at = a + m[2].length; r.lastIndex = at;
+        }
+        el.appendChild(document.createTextNode(text.slice(at)));
+      }
+      /* the summary if it has a match, otherwise the passage in the story that has most of them */
+      function passage(s, T) {
+        var score = function (p) { return T.filter(function (t) { return rx(t).test(p); }).length; };
+        var best = s.sum, n = score(s.sum); s.body.forEach(function (p) { if (score(p) > n) { best = p; n = score(p); } });
+        if (best.length < 190) return best;
+        var m = rx(T.join("|")).exec(best), a = Math.max(0, (m ? m.index : 0) - 70); if (a) a = best.indexOf(" ", a) + 1;
+        var z = Math.min(best.length, a + 180); if (z < best.length) z = best.lastIndexOf(" ", z);
+        return (a ? "\u2026 " : "") + best.slice(a, z) + (z < best.length ? " \u2026" : "");
+      }
+      function result(s, T) {
+        var li = s.card.cloneNode(true); li.hidden = false; li.className = "ncard is-result";
+        ["data-type", "data-find", "data-body"].forEach(function (a) { li.removeAttribute(a); });
+        var go = li.querySelector(".ncard-go"); if (go) go.remove();
+        li.querySelectorAll("img").forEach(function (i) { i.sizes = "200px"; i.loading = "lazy"; });
+        mark(li.querySelector(".ncard-title a"), s.title, T); mark(li.querySelector(".ncard-sum"), passage(s, T), T);
+        return li;
+      }
+      function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+      function drawSearch() {
+        var got = query ? look(query) : null, hits = got ? got.hits.filter(function (s) { return !type || s.type === type; }) : [];
+        box.classList.toggle("is-searching", !!query); clear.hidden = !query; results.hidden = !hits.length; get("[data-news-intro]").hidden = !!query;
+        tabs.forEach(function (t, i) {
+          var k = t.getAttribute("data-type"), n = got ? got.hits.filter(function (s) { return !k || s.type === k; }).length : 0;
+          t.textContent = tabNames[i];
+          if (got) { var b = document.createElement("span"); b.className = "tab-n"; b.textContent = n; t.append(b); t.setAttribute("aria-label", tabNames[i] + ", " + plural(n, "result")); } else t.removeAttribute("aria-label");
+        });
+        if (!got) { results.textContent = ""; return null; }
+        var total = Math.max(1, Math.ceil(hits.length / PER)); page = Math.min(page, total);
+        results.textContent = ""; hits.slice((page - 1) * PER, page * PER).forEach(function (s) { results.appendChild(result(s, got.terms)); });
+        var where = type ? " in " + tabNames[tabs.findIndex(function (t) { return t.getAttribute("data-type") === type; })] : "", q = "\u201c" + query + "\u201d";
+        count.textContent = !hits.length ? "No results for " + q + where : got.some ? "No story has every word in " + q + ". " + (hits.length === 1 ? "This one is close" : "These are the closest") + where + "." : plural(hits.length, "result") + " for " + q + where;
+        none.hidden = hits.length > 0; list.hidden = true;
+        var others = got.hits.length;
+        wider.hidden = !others; wider.textContent = others === 1 ? "See the 1 result in all news" : "See all " + others + " results";
+        get("[data-news-none]").textContent = others ? "Nothing in this category" : "Nothing matches that search";
+        get("[data-news-tip]").textContent = others ? "Other news does match." : "Check the spelling, or search for a fund, a place or a partner.";
+        get(".news-try").hidden = !!others;
+        return total;
+      }
+      function draw(mine) {
+        var found = drawSearch(), hits = cards.filter(function (c) { return !type || c.getAttribute("data-type") === type; });
         /* only the first page of All has a large story; it sits above the full rows, so that page holds one more */
-        var big = type ? 0 : 1, total = Math.max(1, Math.ceil((hits.length - big) / (size - 1))); page = Math.min(page, total);
+        var big = type ? 0 : 1, total = Math.max(1, Math.ceil((hits.length - big) / (size - 1))); if (!found) page = Math.min(page, total);
         var from = page === 1 ? 0 : big + (page - 1) * (size - 1), to = big + page * (size - 1);
         cards.forEach(function (c) { var i = hits.indexOf(c); c.hidden = i < from || i >= to; c.classList.toggle("is-lead", i === 0 && page === 1 && !type); });
         tabs.forEach(function (t) {
@@ -1050,11 +1149,12 @@
           t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
           if (on) {
             panel.setAttribute("aria-labelledby", t.id); get("[data-news-intro]").textContent = t.getAttribute("data-intro");
-            document.title = type ? t.textContent + " | " + base : base;
+            document.title = query ? "Search: " + query + " | " + base : type ? t.textContent + " | " + base : base;
           }
         });
-        count.textContent = hits.length + (hits.length === 1 ? " story" : " stories") + (query ? " for \u201c" + query + "\u201d" : "");
-        none.hidden = hits.length > 0; list.hidden = !hits.length; pages(total);
+        if (found) { pages(found); if (mine) { results.classList.remove("is-new"); void results.offsetWidth; results.classList.add("is-new"); } line(); return; }
+        count.textContent = hits.length + (hits.length === 1 ? " story" : " stories");
+        none.hidden = true; list.hidden = false; pages(total);
         /* a card that was hidden restarts its colour drift: put every category back on the page's clock, so they change together */
         if (list.getAnimations) list.querySelectorAll(".ncard-meta > span").forEach(function (k) { k.getAnimations().forEach(function (x) { x.startTime = 0; }); });
         if (mine) { list.classList.remove("is-new"); void list.offsetWidth; list.classList.add("is-new"); }
@@ -1071,14 +1171,21 @@
       function search() { clearTimeout(typing); query = input.value.trim(); page = 1; address(false); draw(false); }
       input.addEventListener("input", function () { clearTimeout(typing); typing = setTimeout(search, 180); });
       input.form.addEventListener("submit", function (e) { e.preventDefault(); search(); });
-      get("[data-news-clear]").addEventListener("click", function () { type = ""; query = ""; input.value = ""; page = 1; address(true); draw(true); input.focus(); });
+      function wipe() { clearTimeout(typing); query = ""; input.value = ""; page = 1; address(true); draw(true); input.focus(); }
+      clear.addEventListener("click", wipe);
+      input.addEventListener("keydown", function (e) { if (e.key === "Escape" && input.value) { e.preventDefault(); wipe(); } });
+      wider.addEventListener("click", function () { type = ""; page = 1; address(true); draw(true); tabs[0].focus({ preventScroll: true }); });
+      get(".news-try").addEventListener("click", function (e) {
+        var a = e.target.closest("a"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+        e.preventDefault(); type = ""; query = input.value = a.textContent; page = 1; address(true); draw(true); input.focus({ preventScroll: true });
+      });
       pager.addEventListener("click", function (e) {
         var a = e.target.closest("a");
         if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   /* opening a page in a new tab still works */
         e.preventDefault();
         page = Math.max(1, parseInt(new URL(a.href).searchParams.get("page"), 10) || 1); address(true); draw(true);
         box.scrollIntoView({ block: "start" });
-        var c = cards.filter(function (x) { return !x.hidden; })[0]; if (c) c.querySelector("a").focus({ preventScroll: true });
+        var c = query ? results.firstElementChild : cards.filter(function (x) { return !x.hidden; })[0]; if (c) c.querySelector("a").focus({ preventScroll: true });
       });
       window.addEventListener("popstate", function () { read(); draw(true); });
       get(".news-tools").hidden = false; get(".news-say").hidden = false;

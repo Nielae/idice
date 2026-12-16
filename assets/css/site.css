@@ -1130,6 +1130,12 @@ html[data-contrast="more"] .shapes::before, html[data-contrast="more"] .shapes::
 .facts dt { font-size: 0.875rem; color: var(--ink-3); }
 .facts dd { margin-top: 6px; font-size: clamp(1.25rem, 1.08rem + 0.8vw, 1.625rem); font-weight: 600; letter-spacing: -0.018em; line-height: 1.2; }
 .facts dd small { display: block; margin-top: 6px; font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2); line-height: 1.4; }
+/* beside the apply panel there is room for four only on a wide screen; below that they go two by two, so no word is cut */
+@media (max-width: 1240px) {
+  .fund-layout .facts { grid-template-columns: 1fr 1fr; }
+  .fund-layout .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fund-layout .facts div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+}
 .block { padding-top: clamp(48px, 6vw, 80px); }
 .block > .h2 { margin-bottom: 20px; }
 .checks { display: grid; gap: 14px; }
@@ -1541,6 +1547,9 @@ html[data-contrast="more"] .hero-swirl canvas { opacity: 0.35; }
   .hero .seq-late:has(> .hero-swirl), .hero-swirl { display: none; }
 }
 
+/* Resources cards: on hover and press the icon and its tile trade colours. */
+.choice:is(.doc-card, .guide-card):active .choice-ic { background: var(--ink-2); color: var(--mist); }
+@media (hover: hover) and (pointer: fine) { .choice:is(.doc-card, .guide-card):hover .choice-ic { background: var(--ink-2); color: var(--mist); } }
 /* Resources: the programme documents as cards. The foot is pinned to the bottom, so the three line up. */
 .doc-cards { list-style: none; margin: 0; padding: 0; }
 .doc-card .choice-text b { text-wrap: pretty; }
@@ -1844,7 +1853,7 @@ html[data-contrast="more"] .news-thumb { box-shadow: inset 0 0 0 1px var(--rule-
 html[data-contrast="more"] .ncard-title a { text-decoration: underline; }
 
 .news-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 40px); }
-.news-list [hidden] { display: none !important; }   /* also beats the large card's own display */
+.news-list[hidden], .news-list [hidden] { display: none !important; }   /* also beats the large card's own display */
 .news-list .is-lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
 .is-lead .news-thumb { margin: 0; aspect-ratio: 3 / 2; border-radius: 24px; }
 :is(.is-lead, .is-feature) .ncard-title { font-family: var(--font-display); font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
@@ -1867,8 +1876,36 @@ html[data-contrast="more"] .ncard-title a { text-decoration: underline; }
 .news-say[hidden] { display: none; }
 .news-say [data-news-count] { flex: none; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .news-list.is-new { animation: tab-in 260ms var(--ease-out); }
-.news-none { padding-block: 24px 40px; }
+/* Search results: a heading with the count, then one compact row for each story, best match first. */
+.news-find input::-webkit-search-cancel-button { display: none; }   /* "Clear search" does this, and Esc */
+.is-searching .news-say { align-items: center; margin-bottom: 20px; }
+.is-searching [data-news-count] { flex: 1 1 auto; min-width: 0; font-family: var(--font-display); font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--ink); overflow-wrap: anywhere; }
+.news-say [data-news-intro][hidden] { display: none; }
+.news-clear { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--link); font: inherit; font-weight: 500; cursor: pointer; }
+.news-clear svg { flex: none; width: 0.875em; height: 0.875em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.news-clear span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.news-clear[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .news-clear:hover span { text-decoration-thickness: 2px; } }
+.is-searching .tab { display: inline-flex; align-items: center; gap: 8px; }
+.tab-n { display: inline-grid; place-items: center; flex: none; min-width: 1.75em; height: 1.75em; padding: 0 0.45em; border-radius: 999px; background: color-mix(in srgb, currentColor 10%, transparent); font-size: 0.8125rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.news-results { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-open); }
+.news-results[hidden] { display: none; }
+.news-results.is-new { animation: tab-in 260ms var(--ease-out); }
+.is-result { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 28px; align-items: center; padding-block: 24px; border-bottom: 1px solid var(--rule); }
+.is-result .news-thumb { margin: 0; aspect-ratio: 3 / 2; border-radius: 16px; }
+.is-result .ncard-title { font-size: 1.25rem; max-width: 64ch; }
+.is-result .ncard-meta { margin-top: 8px; }
+.is-result .ncard-sum { margin-top: 8px; max-width: 72ch; -webkit-line-clamp: 3; }
+.is-result mark { padding: 0 1px; border-radius: 3px; background: color-mix(in srgb, var(--orange-soft) 45%, transparent); color: inherit; }
+html[data-theme="dark"] .is-result mark { background: color-mix(in srgb, var(--orange-soft) 34%, transparent); }
+html[data-contrast="more"] .is-result mark { background: none; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+.news-none { padding-block: 24px 40px; border-top: 1px solid var(--rule-open); }
+.news-none[hidden], .news-try[hidden], .news-none .btn[hidden] { display: none; }
 .news-none p { margin: 8px 0 24px; color: var(--ink-2); }
+.news-try > span { font-size: 0.875rem; color: var(--ink-3); }
+.news-try ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; padding: 0; }
+.news-try a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--ink); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .news-try a:hover { background: var(--wash); } }
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: clamp(48px, 6vw, 80px); padding-top: 24px; border-top: 1px solid var(--rule); }
 .pager[hidden] { display: none; }
 .pager ul { list-style: none; display: flex; gap: 6px; padding: 0; }
@@ -1932,7 +1969,13 @@ html[data-contrast="more"] .ncard-title a { text-decoration: underline; }
   .news-find { width: 100%; }
   .crumbs:has(+ .art-head) > :nth-child(n + 4) { display: none; }   /* the headline below says it */
   .news-say { flex-direction: column; }
+  .is-searching .news-say { align-items: flex-start; gap: 2px; margin-bottom: 14px; }
+  .is-result { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: start; padding-block: 20px; }
+  .is-result .news-thumb { aspect-ratio: 1; border-radius: 12px; }
+  .is-result .ncard-title { font-size: 1.0625rem; }
+  .is-result .ncard-sum { font-size: 0.9375rem; }
 }
+@media (max-width: 560px) { html[data-text="big"] .news-results .is-result { grid-template-columns: minmax(0, 1fr); } html[data-text="big"] .news-results .news-thumb { display: none; } }
 @media print { .news-tools, .news-say, .pager { display: none !important; } .news-list [hidden] { display: block !important; } }
 
 @media (max-width: 1060px) {
@@ -2012,6 +2055,8 @@ html[data-text="big"] { font-size: 200%; }
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
   animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+/* The carousel's ring is its 8-second timer: cut short like everything else, it would end at once and spin through the stories. */
+html[data-motion="reduce"] .fs-slide.is-on .fs-ring-fill { animation-duration: var(--fs-time) !important; }
 .settings { display: grid; gap: 28px; max-width: 760px; }
 .setting { margin: 0; padding: 0; border: 0; }
 .setting legend { padding: 0; margin-bottom: 6px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--ink); }
@@ -3106,6 +3151,11 @@ html[data-motion="reduce"] .head-apply:hover, html[data-contrast="more"] .head-a
   html[data-text="big"] .foot-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
   html[data-text="big"] .foot-grid > :first-child { grid-column: 1 / -1; }
 }
+@media (max-width: 2480px) {
+  html[data-text="big"] .fund-layout .facts { grid-template-columns: 1fr 1fr; }
+  html[data-text="big"] .fund-layout .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+  html[data-text="big"] .fund-layout .facts div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+}
 @media (max-width: 1960px) {
   html[data-text="big"] .fund-layout { grid-template-columns: 1fr; }
   html[data-text="big"] .apply-panel { display: none; }
@@ -3207,6 +3257,11 @@ html[data-motion="reduce"] .head-apply:hover, html[data-contrast="more"] .head-a
   html[data-text="big"] .news-find { width: 100%; }
   html[data-text="big"] .crumbs:has(+ .art-head) > :nth-child(n + 4) { display: none; }
   html[data-text="big"] .news-say { flex-direction: column; }
+  html[data-text="big"] .is-searching .news-say { align-items: flex-start; gap: 2px; margin-bottom: 14px; }
+  html[data-text="big"] .is-result { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: start; padding-block: 20px; }
+  html[data-text="big"] .is-result .news-thumb { aspect-ratio: 1; border-radius: 12px; }
+  html[data-text="big"] .is-result .ncard-title { font-size: 1.0625rem; }
+  html[data-text="big"] .is-result .ncard-sum { font-size: 0.9375rem; }
 }
 @media (max-width: 2120px) {
   html[data-text="big"] .split { grid-template-columns: minmax(0, 1fr); }
