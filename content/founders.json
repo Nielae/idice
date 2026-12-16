@@ -1,0 +1,603 @@
+{
+  "listed": 24,
+  "quarters": [
+    "Q1 2025",
+    "Q2 2025",
+    "Q3 2025",
+    "Q4 2025",
+    "Q1 2026",
+    "Q2 2026",
+    "Q3 2026",
+    "Q4 2026"
+  ],
+  "loanAt": 4,
+  "founders": [
+    {
+      "name": "Chidinma Okafor",
+      "business": "FreshChain",
+      "place": "Enugu",
+      "sector": "AgriTech",
+      "quote": "I knew the full cost before I applied. That is why I trusted it enough to try.",
+      "photo": "founder-3-crop",
+      "focus": "50% 16%",
+      "fund": "BOI–iDICE Debt Fund",
+      "year": "2026",
+      "value": "₦1.5 billion",
+      "backing": "Backed with a ₦120 million growth loan",
+      "growth": [
+        380,
+        420,
+        470,
+        520,
+        640,
+        860,
+        1150,
+        1500
+      ],
+      "slug": "freshchain",
+      "line": "Cold rooms and an app that get farmers’ harvests to market while they are still fresh.",
+      "state": "Enugu",
+      "fundKey": "boi",
+      "kind": "Growth loan",
+      "amount": "₦120M",
+      "amountLong": "₦120 million growth loan",
+      "story": [
+        {
+          "title": "Where it started",
+          "text": [
+            "Chidinma Okafor grew up in Nsukka watching tomatoes rot by the roadside. Farmers had buyers in Enugu and Onitsha, but no way to keep their produce fresh for the two days it took to reach them.",
+            "In 2023 she started FreshChain with one rented cold room and an app that matches each harvest to a buyer. By 2025 the app had 1,800 farmers on it, and the business had hit a wall. Every new route needed another cold room, and each one cost more than a year’s profit."
+          ]
+        },
+        {
+          "title": "Why iDICE",
+          "text": [
+            "Two banks offered loans at more than 25% a year, secured against her family’s house. A friend sent her the iDICE page instead. The interest was capped at 10% a year, and the repayment period and the pause before repayments were on the same page.",
+            "She applied on the Bank of Industry portal in early 2026 with her CAC certificate, a year of bank statements and a one-page plan. The decision came five weeks later."
+          ]
+        },
+        {
+          "title": "What the money did",
+          "text": [
+            "The loan paid for six solar-powered cold rooms on the routes from Nsukka, Udi and Awgu, and two refrigerated vans. Because repayments started six months later, the rooms were full and earning before the first instalment was due."
+          ]
+        },
+        {
+          "title": "What changed",
+          "text": [
+            "FreshChain now moves produce for 4,200 farmers. Waste on its routes has fallen from about a third of each harvest to less than a tenth. The company employs 46 people, most of them drivers and cold-room staff from the villages it serves. Next, Chidinma wants to take the model to Benue and Ebonyi."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Amina Bello",
+      "business": "Medisight Diagnostics",
+      "place": "Kano",
+      "sector": "HealthTech",
+      "quote": "The pause before repayments gave us six months to install the machines and start earning from them.",
+      "photo": "amina-bello",
+      "focus": "50% 0%",
+      "fund": "IsDB–iDICE Debt Fund",
+      "year": "2026",
+      "value": "₦900 million",
+      "backing": "Backed with ₦85 million in non-interest equipment finance",
+      "growth": [
+        260,
+        290,
+        310,
+        350,
+        420,
+        560,
+        720,
+        900
+      ],
+      "slug": "medisight",
+      "line": "Diagnostic labs that send patients their results by text message the same day.",
+      "state": "Kano",
+      "fundKey": "isdb",
+      "kind": "Non-interest equipment finance",
+      "amount": "₦85M",
+      "amountLong": "₦85 million in non-interest equipment finance",
+      "story": [
+        {
+          "title": "Where it started",
+          "text": [
+            "Amina Bello opened Medisight’s first lab in Kano in 2022. Patients were waiting up to a week for blood results, and many travelled to Abuja for a scan.",
+            "The lab had the staff to do more, but not the machines. A single digital ultrasound unit cost more than the lab earned in a year."
+          ]
+        },
+        {
+          "title": "Why iDICE",
+          "text": [
+            "Amina did not want an interest-based loan. The IsDB–iDICE Debt Fund works differently: the fund buys the equipment and sells it to the business at an agreed price, paid in instalments. This is called Murabaha. The price is fixed at the start, so it cannot rise.",
+            "She applied through a partner bank, which helped her prepare the equipment quotes the fund needed."
+          ]
+        },
+        {
+          "title": "What the money did",
+          "text": [
+            "The finance paid for two digital ultrasound machines and an automated blood analyser. Medisight had six months to install them, train staff and start earning before the first instalment."
+          ]
+        },
+        {
+          "title": "What changed",
+          "text": [
+            "Monthly tests have grown from 600 to 3,900, and most results now reach patients by text message on the same day. Medisight has opened a second lab in Kano and one in Kura. It employs 31 people, including 12 women lab scientists."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tunde Adeyemi",
+      "business": "Kola Animation Studio",
+      "place": "Lagos",
+      "sector": "Animation",
+      "quote": "We hired twelve artists and delivered our first series for a streaming service. A bank loan at 28% would have sunk us.",
+      "photo": "founder-2-crop",
+      "focus": "50% 18%",
+      "fund": "BOI–iDICE Debt Fund",
+      "year": "2026",
+      "value": "₦450 million",
+      "backing": "Backed with a ₦40 million growth loan",
+      "growth": [
+        120,
+        140,
+        150,
+        175,
+        230,
+        300,
+        380,
+        450
+      ],
+      "slug": "kola",
+      "line": "An animation studio making children’s series for streaming services.",
+      "state": "Lagos",
+      "fundKey": "boi",
+      "kind": "Growth loan",
+      "amount": "₦40M",
+      "amountLong": "₦40 million growth loan",
+      "story": [
+        {
+          "title": "Where it started",
+          "text": [
+            "Tunde Adeyemi started Kola in 2021 with five artists making short adverts. In 2025 the studio won its biggest job yet: a ten-episode children’s series for a streaming service.",
+            "The catch was cash. The studio had to hire artists and buy faster computers months before the first payment arrived."
+          ]
+        },
+        {
+          "title": "Why iDICE",
+          "text": [
+            "The only offer Tunde had was a bank loan at 28% a year. The BOI–iDICE Debt Fund capped interest at 10% a year, with up to five years to repay, so the series could pay for itself."
+          ]
+        },
+        {
+          "title": "What the money did",
+          "text": [
+            "The loan paid for twelve new artists, twenty workstations and a render server. The studio delivered every episode on time."
+          ]
+        },
+        {
+          "title": "What changed",
+          "text": [
+            "A second season has been commissioned, and Kola now employs 31 people. It also runs a paid six-month apprenticeship for new art graduates, ten of whom have stayed on."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Zainab Yusuf",
+      "business": "Adire House",
+      "place": "Abeokuta",
+      "sector": "Fashion",
+      "quote": "We went from dyeing cloth in my mother’s yard to a workshop with eighteen staff, and we export to three countries now.",
+      "photo": "founder-4",
+      "focus": "50% 18%",
+      "fund": "BOI–iDICE Debt Fund",
+      "year": "2026",
+      "value": "₦700 million",
+      "backing": "Backed with a ₦60 million growth loan",
+      "growth": [
+        210,
+        230,
+        260,
+        290,
+        350,
+        460,
+        580,
+        700
+      ],
+      "slug": "adire",
+      "line": "Hand-dyed adire cloth and clothing, sold online and exported.",
+      "state": "Ogun",
+      "fundKey": "boi",
+      "kind": "Growth loan",
+      "amount": "₦60M",
+      "amountLong": "₦60 million growth loan",
+      "story": [
+        {
+          "title": "Where it started",
+          "text": [
+            "Zainab Yusuf learned adire from her mother in Abeokuta. In 2022 she began selling their indigo cloth online, and orders arrived from Nigerians abroad faster than two women in a yard could dye it."
+          ]
+        },
+        {
+          "title": "Why iDICE",
+          "text": [
+            "Zainab needed a proper workshop and money to buy cloth before orders were paid. The BOI–iDICE Debt Fund lent to registered creative businesses that were already trading, which Adire House was.",
+            "She applied on the Bank of Industry portal with her sales records from the online shop as evidence that the business was growing."
+          ]
+        },
+        {
+          "title": "What the money did",
+          "text": [
+            "The loan paid for a workshop with dye vats and drying lines, eight sewing machines, and the first large stock of cotton. The pause before repayments covered the months it took to train new staff."
+          ]
+        },
+        {
+          "title": "What changed",
+          "text": [
+            "Adire House now employs eighteen people, most of them women from Abeokuta. It sells cloth and clothing to customers in the UK, the United States and Ghana, and supplies two Lagos fashion labels."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Emeka Nwosu",
+      "business": "Ledgerly",
+      "place": "Abuja",
+      "sector": "Fintech",
+      "quote": "The loan paid for our servers and a support team. Three thousand market traders now keep their books on our app.",
+      "photo": "founder-5",
+      "focus": "50% 0%",
+      "fund": "BOI–iDICE Debt Fund",
+      "year": "2026",
+      "value": "₦2.1 billion",
+      "backing": "Backed with a ₦150 million growth loan",
+      "growth": [
+        520,
+        600,
+        680,
+        790,
+        980,
+        1300,
+        1700,
+        2100
+      ],
+      "slug": "ledgerly",
+      "line": "A bookkeeping app for market traders that works offline and in four languages.",
+      "state": "FCT",
+      "fundKey": "boi",
+      "kind": "Growth loan",
+      "amount": "₦150M",
+      "amountLong": "₦150 million growth loan",
+      "story": [
+        {
+          "title": "Where it started",
+          "text": [
+            "Emeka Nwosu built Ledgerly after watching traders in Abuja’s markets keep their accounts in exercise books. The app works without data, in English, Pidgin, Hausa and Yoruba.",
+            "By 2025 it had 600 traders using it every day, but the servers kept failing at month-end and there was nobody to answer the phone."
+          ]
+        },
+        {
+          "title": "Why iDICE",
+          "text": [
+            "Investors wanted a large share of the company for a small cheque. A loan from the BOI–iDICE Debt Fund let Emeka keep ownership, at no more than 10% a year."
+          ]
+        },
+        {
+          "title": "What the money did",
+          "text": [
+            "The loan paid for reliable servers, a support team of fourteen who visit markets in person, and the work to add Igbo to the app."
+          ]
+        },
+        {
+          "title": "What changed",
+          "text": [
+            "Three thousand traders now keep their books on Ledgerly. Two microfinance banks accept its records when traders apply for loans, so many are borrowing for the first time."
+          ]
+        }
+      ]
+    }
+  ],
+  "directory": [
+    {
+      "name": "Chidinma Okafor",
+      "business": "FreshChain",
+      "sector": "AgriTech",
+      "group": "tech",
+      "state": "Enugu",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦120M",
+      "year": 2026,
+      "slug": "freshchain",
+      "photo": "founder-3-crop",
+      "focus": "50% 16%"
+    },
+    {
+      "name": "Amina Bello",
+      "business": "Medisight Diagnostics",
+      "sector": "HealthTech",
+      "group": "tech",
+      "state": "Kano",
+      "fund": "IsDB–iDICE Debt Fund",
+      "fundKey": "isdb",
+      "amount": "₦85M",
+      "year": 2026,
+      "slug": "medisight",
+      "photo": "amina-bello",
+      "focus": "50% 0%"
+    },
+    {
+      "name": "Tunde Adeyemi",
+      "business": "Kola Animation Studio",
+      "sector": "Animation",
+      "group": "creative",
+      "state": "Lagos",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦40M",
+      "year": 2026,
+      "slug": "kola",
+      "photo": "founder-2-crop",
+      "focus": "50% 18%"
+    },
+    {
+      "name": "Zainab Yusuf",
+      "business": "Adire House",
+      "sector": "Fashion",
+      "group": "creative",
+      "state": "Ogun",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦60M",
+      "year": 2026,
+      "slug": "adire",
+      "photo": "founder-4",
+      "focus": "50% 18%"
+    },
+    {
+      "name": "Emeka Nwosu",
+      "business": "Ledgerly",
+      "sector": "Fintech",
+      "group": "tech",
+      "state": "FCT",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦150M",
+      "year": 2026,
+      "slug": "ledgerly",
+      "photo": "founder-5",
+      "focus": "50% 0%"
+    },
+    {
+      "name": "Kemi Afolabi",
+      "business": "Shoplane",
+      "sector": "E-commerce",
+      "group": "tech",
+      "state": "Lagos",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦250M",
+      "year": 2026,
+      "hue": 6
+    },
+    {
+      "name": "Chukwudi Nnamdi",
+      "business": "CargoLink",
+      "sector": "Logistics",
+      "group": "tech",
+      "state": "Rivers",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦200M",
+      "year": 2026,
+      "hue": 7
+    },
+    {
+      "name": "Hauwa Mohammed",
+      "business": "SkyFarm Drones",
+      "sector": "AgriTech",
+      "group": "tech",
+      "state": "Sokoto",
+      "fund": "IsDB–iDICE Debt Fund",
+      "fundKey": "isdb",
+      "amount": "₦130M",
+      "year": 2026,
+      "hue": 1
+    },
+    {
+      "name": "Musa Abdullahi",
+      "business": "Sahel Solar Grid",
+      "sector": "ClimateTech",
+      "group": "tech",
+      "state": "Kaduna",
+      "fund": "IsDB–iDICE Debt Fund",
+      "fundKey": "isdb",
+      "amount": "₦110M",
+      "year": 2026,
+      "hue": 2
+    },
+    {
+      "name": "Fatima Lawal",
+      "business": "PayBridge",
+      "sector": "Fintech",
+      "group": "tech",
+      "state": "Kwara",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦95M",
+      "year": 2026,
+      "hue": 3
+    },
+    {
+      "name": "Blessing Etim",
+      "business": "CareLine Health",
+      "sector": "HealthTech",
+      "group": "tech",
+      "state": "Akwa Ibom",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦65M",
+      "year": 2026,
+      "hue": 4
+    },
+    {
+      "name": "Ngozi Umeh",
+      "business": "Nneka Studio",
+      "sector": "Fashion",
+      "group": "creative",
+      "state": "Abia",
+      "fund": "IsDB–iDICE Debt Fund",
+      "fundKey": "isdb",
+      "amount": "₦55M",
+      "year": 2026,
+      "hue": 5
+    },
+    {
+      "name": "Halima Sani",
+      "business": "Tsari Market",
+      "sector": "E-commerce",
+      "group": "tech",
+      "state": "Bauchi",
+      "fund": "IsDB–iDICE Debt Fund",
+      "fundKey": "isdb",
+      "amount": "₦45M",
+      "year": 2026,
+      "hue": 6
+    },
+    {
+      "name": "Ebuka Obi",
+      "business": "Pixel Forge Games",
+      "sector": "Gaming",
+      "group": "creative",
+      "state": "Enugu",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦30M",
+      "year": 2026,
+      "hue": 7
+    },
+    {
+      "name": "Ibrahim Danjuma",
+      "business": "Highland Visuals",
+      "sector": "Photography",
+      "group": "creative",
+      "state": "Plateau",
+      "fund": "IsDB–iDICE Debt Fund",
+      "fundKey": "isdb",
+      "amount": "₦20M",
+      "year": 2026,
+      "hue": 1
+    },
+    {
+      "name": "Tobi Adewale",
+      "business": "StoryBox Digital",
+      "sector": "Digital content",
+      "group": "creative",
+      "state": "Osun",
+      "fund": "Startup Bridge: Founders Lab",
+      "fundKey": "lab",
+      "amount": "Grant",
+      "year": 2026,
+      "hue": 2
+    },
+    {
+      "name": "Oluwaseun Bakare",
+      "business": "Reelhouse Films",
+      "sector": "Film and television",
+      "group": "creative",
+      "state": "Lagos",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦90M",
+      "year": 2025,
+      "hue": 3
+    },
+    {
+      "name": "Yusuf Ibrahim",
+      "business": "FarmTrack",
+      "sector": "AgriTech",
+      "group": "tech",
+      "state": "Niger",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦70M",
+      "year": 2025,
+      "hue": 4
+    },
+    {
+      "name": "Ifeoma Eze",
+      "business": "Lumen Learn",
+      "sector": "EdTech",
+      "group": "tech",
+      "state": "Anambra",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦35M",
+      "year": 2025,
+      "hue": 5
+    },
+    {
+      "name": "Funmilayo Adebayo",
+      "business": "Ìlù Records",
+      "sector": "Music",
+      "group": "creative",
+      "state": "Oyo",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦25M",
+      "year": 2025,
+      "hue": 6
+    },
+    {
+      "name": "Uche Okeke",
+      "business": "Mural Collective",
+      "sector": "Visual arts",
+      "group": "creative",
+      "state": "Delta",
+      "fund": "BOI–iDICE Debt Fund",
+      "fundKey": "boi",
+      "amount": "₦15M",
+      "year": 2025,
+      "hue": 7
+    },
+    {
+      "name": "Aisha Garba",
+      "business": "Nurture AI",
+      "sector": "AI and data",
+      "group": "tech",
+      "state": "FCT",
+      "fund": "Startup Bridge: Founders Lab",
+      "fundKey": "lab",
+      "amount": "Grant",
+      "year": 2025,
+      "hue": 1
+    },
+    {
+      "name": "Temitope Ogunleye",
+      "business": "Scribe Press",
+      "sector": "Publishing",
+      "group": "creative",
+      "state": "Ekiti",
+      "fund": "Startup Bridge: Founders Lab",
+      "fundKey": "lab",
+      "amount": "Grant",
+      "year": 2025,
+      "hue": 2
+    },
+    {
+      "name": "Daniel Okon",
+      "business": "Carnival Stage Company",
+      "sector": "Performing arts",
+      "group": "creative",
+      "state": "Cross River",
+      "fund": "Startup Bridge: Founders Lab",
+      "fundKey": "lab",
+      "amount": "Grant",
+      "year": 2025,
+      "hue": 3
+    }
+  ]
+}

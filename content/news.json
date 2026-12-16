@@ -1,0 +1,516 @@
+{
+  "types": [
+    {
+      "key": "progress",
+      "tab": "Progress",
+      "label": "Progress",
+      "intro": "What the programme has done so far: people reached, founders chosen and partners brought in.",
+      "hue": "--mc-1"
+    },
+    {
+      "key": "launch",
+      "tab": "Launches",
+      "label": "Launch",
+      "intro": "New funds and programmes, and what each one offers.",
+      "hue": "--mc-6"
+    },
+    {
+      "key": "investment",
+      "tab": "Investment",
+      "label": "Investment",
+      "intro": "Equity funds, and the managers who will invest alongside us.",
+      "hue": "--mc-5"
+    },
+    {
+      "key": "notice",
+      "tab": "Notices",
+      "label": "Notice",
+      "intro": "Terms published for organisations that want to work with the programme.",
+      "hue": "--mc-4"
+    }
+  ],
+  "stories": [
+    {
+      "id": "skills-to-jobs-north-central",
+      "type": "progress",
+      "date": "2026-12-04",
+      "title": "50,000 young people mobilised for Skills to Jobs in the North-Central zone",
+      "short": "Skills to Jobs in the North-Central zone",
+      "excerpt": "Young people from six states and the FCT are joining 11 months of digital training, with help finding work at the end of it.",
+      "img": "skills-lab",
+      "alt": "A trainer talking to a class of young people seated at computers",
+      "focus": "50% 60%",
+      "figures": [
+        {
+          "value": "50,000",
+          "label": "young people mobilised in the zone"
+        },
+        {
+          "value": "11 months",
+          "label": "of training and work preparation"
+        },
+        {
+          "value": "80%",
+          "label": "of trained people helped into work: the programme's target"
+        }
+      ],
+      "body": [
+        {
+          "p": "Skills to Jobs has mobilised 50,000 young people in the North-Central zone. They come from Benue, Kogi, Kwara, Nasarawa, Niger and Plateau states, and the Federal Capital Territory."
+        },
+        {
+          "p": "Technology for Social Change and Development (Tech4Dev) is delivering the training in this zone, with TeleSoftas and Taltrix."
+        },
+        {
+          "h": "How the training works"
+        },
+        {
+          "ul": [
+            "Orientation, set to begin on 30 November 2026",
+            "Two weeks of foundation skills",
+            "A mix of online and in-person training for the rest of the 11 months"
+          ]
+        },
+        {
+          "p": "Alongside technical skills, people learn how to work in a professional setting. They also get CV reviews, interview practice, job simulations and introductions to employers."
+        },
+        {
+          "h": "Part of a national programme"
+        },
+        {
+          "p": "Skills to Jobs aims to train 300,000 people across the six geopolitical zones, with 50,000 places in each. It makes a particular effort to include women, people with disabilities and young people from underserved communities."
+        }
+      ],
+      "related": {
+        "label": "See Skills to Jobs",
+        "page": "programme-skills-to-jobs.html"
+      },
+      "source": {
+        "label": "Read the report on Nairametrics",
+        "url": "https://nairametrics.com/2026/12/04/federal-government-mobilises-50000-young-nigerians-across-north-central-for-job-ready-digital-and-creative-skills/"
+      }
+    },
+    {
+      "id": "skills-to-jobs-launch",
+      "type": "launch",
+      "date": "2026-09-29",
+      "title": "Skills to Jobs opens in all six zones",
+      "excerpt": "Free digital and creative training for 300,000 people aged 15 to 35, with a partner in each zone to link them to work.",
+      "img": "skills-class",
+      "alt": "A trainer standing in front of a screen in a classroom",
+      "focus": "50% 35%",
+      "figures": [
+        {
+          "value": "300,000",
+          "label": "people to be trained"
+        },
+        {
+          "value": "40%",
+          "label": "of places, at least, for women"
+        },
+        {
+          "value": "80%",
+          "label": "of trained people linked to jobs: the target"
+        }
+      ],
+      "body": [
+        {
+          "p": "Skills to Jobs has opened in all six geopolitical zones at once, covering the 36 states and the Federal Capital Territory. It is for people aged 15 to 35 who live in Nigeria and want to work in the digital and creative economy."
+        },
+        {
+          "p": "Six partners, one in each zone, were chosen through a competitive process. They train people and link them to jobs in Nigeria and in global outsourcing."
+        },
+        {
+          "q": "We are building the bridge from skills to employment",
+          "by": "Vice President Kashim Shettima"
+        },
+        {
+          "h": "What the training covers"
+        },
+        {
+          "p": "There are three levels: basic, intermediate and advanced. Training is part online and part in person, so people in rural areas and people without their own device can take part."
+        },
+        {
+          "h": "Who it must reach"
+        },
+        {
+          "ul": [
+            "At least 40% of the people trained will be women",
+            "At least 5% will be people living with disabilities and young people who are not in work, education or training"
+          ]
+        },
+        {
+          "p": "The partners screen applications, overseen by the Bank of Industry."
+        }
+      ],
+      "related": {
+        "label": "See Skills to Jobs",
+        "page": "programme-skills-to-jobs.html"
+      },
+      "source": {
+        "label": "Read the report on Nairametrics",
+        "url": "https://nairametrics.com/2026/09/29/fg-launches-idice-skills-to-jobs-programme-for-300000-young-nigerians/"
+      }
+    },
+    {
+      "id": "debt-funds-open",
+      "type": "launch",
+      "date": "2026-07-28",
+      "title": "Two debt funds open with US$110 million for tech and creative businesses",
+      "short": "Two debt funds open",
+      "excerpt": "One offers loans at no more than 10% a year. The other buys equipment and other assets for businesses, with no interest.",
+      "figures": [
+        {
+          "value": "US$45M",
+          "label": "in the BOI–iDICE Debt Fund"
+        },
+        {
+          "value": "US$65M",
+          "label": "in the IsDB–iDICE Debt Fund"
+        },
+        {
+          "value": "10%",
+          "label": "a year, the most a BOI–iDICE loan can cost"
+        }
+      ],
+      "body": [
+        {
+          "p": "Two debt funds are now open to tech and creative businesses in all 36 states and the Federal Capital Territory. Together they are worth US$110 million. They work in different ways, so check which one fits before you apply."
+        },
+        {
+          "h": "The BOI–iDICE Debt Fund"
+        },
+        {
+          "ul": [
+            "Loans from ₦10 million to ₦1 billion",
+            "Interest of no more than 10% a year",
+            "Up to five years to repay, with a pause of up to six months before repayments start"
+          ]
+        },
+        {
+          "p": "It is for businesses that are already trading and want to grow."
+        },
+        {
+          "h": "The IsDB–iDICE Debt Fund"
+        },
+        {
+          "p": "This fund follows Islamic finance principles and is open to everyone, whatever their beliefs. It buys equipment, technology or another asset for the business, then sells it to the business at an agreed price that includes a stated markup."
+        },
+        {
+          "h": "Where to apply"
+        },
+        {
+          "p": "Applications for both funds are made on idice.boi.ng. Applying is free."
+        }
+      ],
+      "related": {
+        "label": "See what is open now",
+        "page": "opportunities.html"
+      },
+      "source": {
+        "label": "Read the report on Nairametrics",
+        "url": "https://nairametrics.com/2026/07/28/fgn-opens-110-million-debt-financing-window-for-tech-creative-startups-under-the-idice-programme/"
+      }
+    },
+    {
+      "id": "hubs-training-terms",
+      "type": "notice",
+      "date": "2026-07-15",
+      "title": "Terms published for a partner to train hubs and accelerators",
+      "excerpt": "The partner will choose at least 40 hubs, accelerators and incubators, then help them give startups better support.",
+      "figures": [],
+      "body": [
+        {
+          "p": "The Bank of Industry has published the terms of reference for a partner to strengthen the organisations that support startups: technology hubs, accelerators and incubators."
+        },
+        {
+          "h": "What the partner will do"
+        },
+        {
+          "ul": [
+            "Find the gaps in the support startups get today",
+            "Choose at least 40 organisations to take part",
+            "Run workshops, and work with each organisation on its own plan",
+            "Follow a test period in which they put the training to use"
+          ]
+        },
+        {
+          "p": "Organisations will be chosen on their experience, their track record, their team and the difference they can make to startups. The whole assignment is expected to take about 24 months."
+        },
+        {
+          "p": "The full document sets out the scope and what the partner must deliver. Check it before preparing a response."
+        }
+      ],
+      "related": {
+        "label": "See support for hubs",
+        "page": "programme-support-for-hubs.html"
+      },
+      "source": {
+        "label": "Read the terms of reference (PDF)",
+        "url": "https://www.boi.ng/wp-content/uploads/2026/07/ToR-ESOs-Capacity-Development-for-Startups-Services-Delivery.pdf"
+      }
+    },
+    {
+      "id": "kuramo-fund-of-funds",
+      "type": "investment",
+      "date": "2026-07-01",
+      "title": "Kuramo Capital appointed to manage the US$170.6 million Fund of Funds",
+      "short": "Kuramo Capital to manage the Fund of Funds",
+      "excerpt": "The Federal Government puts in half. Kuramo Capital will raise the same again from private investors, dollar for dollar.",
+      "img": "fund-meeting",
+      "alt": "People in discussion around a meeting table",
+      "focus": "50% 40%",
+      "figures": [
+        {
+          "value": "US$170.6M",
+          "label": "minimum size of the fund"
+        },
+        {
+          "value": "US$85.3M",
+          "label": "from the Federal Government"
+        },
+        {
+          "value": "36 states",
+          "label": "and the FCT covered"
+        }
+      ],
+      "body": [
+        {
+          "p": "Kuramo Capital Management will manage the DICE Fund of Funds. The contract was signed in Abuja."
+        },
+        {
+          "p": "The fund is expected to reach at least US$170.6 million. The Federal Government is putting in US$85.3 million through iDICE, and Kuramo Capital is to raise the same amount from private investors."
+        },
+        {
+          "h": "How the money reaches startups"
+        },
+        {
+          "p": "The Fund of Funds does not invest in startups directly. It invests in venture capital funds, including small ones, and those funds back technology businesses across the 36 states and the Federal Capital Territory. The aim is to reach founders beyond the places where investors usually look."
+        },
+        {
+          "h": "Sharing the risk"
+        },
+        {
+          "p": "To encourage private investors, the Government's share takes losses first, up to 30%."
+        }
+      ],
+      "related": {
+        "label": "See the DICE Funds",
+        "page": "programme-dice-funds.html"
+      },
+      "source": {
+        "label": "Read the report in Daily Trust",
+        "url": "https://dailytrust.com/boi-appoints-kuramo-capital-to-manage-170-6m-idice-fund-of-funds/"
+      }
+    },
+    {
+      "id": "founders-lab-first-cohort",
+      "type": "progress",
+      "date": "2026-06-10",
+      "title": "185 founders join the first Founders Lab",
+      "excerpt": "They were chosen from more than 7,000 applications and come from all six zones. Women make up 38% of the group.",
+      "figures": [
+        {
+          "value": "185",
+          "label": "founders chosen"
+        },
+        {
+          "value": "7,000+",
+          "label": "completed applications"
+        },
+        {
+          "value": "38%",
+          "label": "are women, against a target of 30%"
+        }
+      ],
+      "body": [
+        {
+          "p": "The first Founders Lab has 185 founders. More than 7,000 people completed an application after the portal opened in March 2026. Of those, 500 were shortlisted."
+        },
+        {
+          "p": "The final group was chosen on how promising the idea is, how well it fits the market, and whether the founder can carry it out. They come from all six geopolitical zones, not only Lagos and Abuja."
+        },
+        {
+          "h": "What they get"
+        },
+        {
+          "ul": [
+            "A 12-week programme of mentoring and business development",
+            "Help getting ready for investment",
+            "For those who do best, grants of up to ₦10 million"
+          ]
+        },
+        {
+          "p": "Founders Lab is one of two parts of Startup Bridge. The other, Growth Lab, is for startups with a working product and signs of demand."
+        }
+      ],
+      "related": {
+        "label": "See Founders Lab",
+        "page": "fund-founders-lab.html"
+      },
+      "source": {
+        "label": "Read the report on Nairametrics",
+        "url": "https://nairametrics.com/2026/06/10/nigerian-governments-idice-programme-onboards-185-founders-into-the-first-cohort-of-its-startup-bridge-initiative/"
+      }
+    },
+    {
+      "id": "talstack-learning-partner",
+      "type": "progress",
+      "date": "2026-06-05",
+      "title": "Talstack becomes the learning platform for Founders Lab",
+      "excerpt": "It helped design the course, and provides the platform founders learn on.",
+      "figures": [],
+      "body": [
+        {
+          "p": "Talstack has joined Founders Lab as its learning platform partner. It helped design and build the course, and its platform supports the teaching."
+        },
+        {
+          "p": "The first group started in May 2026. The course lasts 12 weeks and is taught by experienced business owners and operators."
+        },
+        {
+          "h": "Who Founders Lab is for"
+        },
+        {
+          "p": "It is for founders with an idea, a prototype or an early product, building digital or technology businesses anywhere in Nigeria. Those who reach set milestones and show strong progress can unlock grants of up to ₦10 million."
+        }
+      ],
+      "related": {
+        "label": "See Founders Lab",
+        "page": "fund-founders-lab.html"
+      },
+      "source": {
+        "label": "Read the report on Nairametrics",
+        "url": "https://nairametrics.com/2026/06/05/talstack-joins-idice-startup-bridge-founders-lab-as-learning-platform-partner/"
+      }
+    },
+    {
+      "id": "creative-fund-terms",
+      "type": "notice",
+      "date": "2026-04-27",
+      "title": "Terms published for a manager for the DICE Creative Fund",
+      "excerpt": "The manager will match the Federal Government's share with private money, then invest in creative startups across Nigeria.",
+      "figures": [
+        {
+          "value": "US$39.4M",
+          "label": "minimum size of the fund"
+        },
+        {
+          "value": "US$19.7M",
+          "label": "from the Federal Government, at least"
+        },
+        {
+          "value": "US$53M",
+          "label": "what the fund could grow to"
+        }
+      ],
+      "body": [
+        {
+          "p": "The Bank of Industry has published the terms of reference for a manager to set up and run the DICE Creative Fund, which will invest in creative startups."
+        },
+        {
+          "p": "The fund is to reach at least US$39.4 million. The Federal Government will put in at least half of that through iDICE, and the manager is expected to raise the rest from private investors."
+        },
+        {
+          "h": "What the fund will back"
+        },
+        {
+          "ul": [
+            "Creative startups from their earliest stage to early growth",
+            "Businesses in all 36 states and the Federal Capital Territory",
+            "Equity, and funding that works in a similar way"
+          ]
+        },
+        {
+          "p": "Managers need to show that they can raise private money, and to invest at least 2% of the fund themselves. The Government's share takes losses first, up to 30% of the fund."
+        }
+      ],
+      "related": {
+        "label": "See the DICE Funds",
+        "page": "programme-dice-funds.html"
+      },
+      "source": {
+        "label": "Read the terms of reference (PDF)",
+        "url": "https://www.boi.ng/wp-content/uploads/2026/05/Terms-of-Reference_Creative-Fund-Manager.pdf"
+      }
+    },
+    {
+      "id": "startup-bridge-launch",
+      "type": "launch",
+      "date": "2026-03-24",
+      "title": "Startup Bridge launches to support more than 500 startups",
+      "excerpt": "Founders Lab opens first, with training and grants for people at the idea stage. Growth Lab will follow for startups with traction.",
+      "figures": [
+        {
+          "value": "500+",
+          "label": "startups to be supported"
+        },
+        {
+          "value": "₦10M",
+          "label": "the largest Founders Lab grant"
+        },
+        {
+          "value": "US$100,000",
+          "label": "equity for each Growth Lab startup"
+        }
+      ],
+      "body": [
+        {
+          "p": "Startup Bridge is a national programme for new and early-stage tech founders. It aims to support more than 500 startups with training, grants and investment, in two parts."
+        },
+        {
+          "h": "Founders Lab"
+        },
+        {
+          "p": "For founders with an idea or an early prototype. It offers 12 weeks of training, mentoring, and grants of up to ₦10 million for those who do best. Applications for the first group were open until 20 April 2026."
+        },
+        {
+          "h": "Growth Lab"
+        },
+        {
+          "p": "For startups with a working product and signs of demand. It will offer US$100,000 in equity, with help to grow and to raise more. It opens in a later phase."
+        }
+      ],
+      "related": {
+        "label": "See what is open now",
+        "page": "opportunities.html"
+      },
+      "source": {
+        "label": "Read the report in Punch",
+        "url": "https://punchng.com/fg-unveils-idice-programme-to-support-startups/"
+      }
+    },
+    {
+      "id": "ventures-platform-fund",
+      "type": "investment",
+      "date": "2025-11-06",
+      "title": "iDICE makes its first investment in a venture capital fund",
+      "excerpt": "We are one of the investors in Ventures Platform's second fund, which has raised US$64 million so far.",
+      "figures": [],
+      "body": [
+        {
+          "p": "iDICE has invested in a venture capital fund for the first time. The fund is VP Pan-African Fund II, run by Ventures Platform."
+        },
+        {
+          "p": "It has raised US$64 million at its first close and is aiming for US$75 million. Other investors include the International Finance Corporation, Standard Bank of South Africa, British International Investment and Proparco."
+        },
+        {
+          "h": "What the fund will back"
+        },
+        {
+          "p": "The fund invests in early-stage startups in areas such as finance, health, farming, education and artificial intelligence. It will also invest at a later stage than before, and expand into Francophone and North Africa."
+        },
+        {
+          "p": "Ventures Platform has backed more than 90 startups since 2016, including Moniepoint and PiggyVest."
+        }
+      ],
+      "related": {
+        "label": "See the DICE Funds",
+        "page": "programme-dice-funds.html"
+      },
+      "source": {
+        "label": "Read the report on Nairametrics",
+        "url": "https://nairametrics.com/2025/11/06/ventures-platform-secures-64-million-first-close-for-second-pan-african-tech-fund/"
+      }
+    }
+  ]
+}

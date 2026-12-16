@@ -1,12 +1,8 @@
-# Local Vercel link and any env/token files the Vercel CLI may write
-.vercel/
-.env
-.env.*
-
-# OS clutter
-Thumbs.db
-desktop.ini
-.DS_Store
-
-# Impeccable critique snapshots and live-server state (internal notes, not for the public site)
-.impeccable/
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+AGENTS.md
+CLAUDE.md

@@ -1,13 +1,130 @@
 {
-  "cleanUrls": false,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/handoff.html", "destination": "https://idice.boi.ng/", "permanent": false },
-    { "source": "/funding.html", "destination": "/opportunities.html", "permanent": false }
-  ],
-  "headers": [
     {
-      "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-apply.html",
+      "destination": "/how-to-apply",
+      "permanent": false
+    },
+    {
+      "source": "/media.html",
+      "destination": "/media",
+      "permanent": false
+    },
+    {
+      "source": "/news.html",
+      "destination": "/news",
+      "permanent": false
+    },
+    {
+      "source": "/opportunities.html",
+      "destination": "/opportunities",
+      "permanent": false
+    },
+    {
+      "source": "/partners.html",
+      "destination": "/partners",
+      "permanent": false
+    },
+    {
+      "source": "/programmes.html",
+      "destination": "/programmes",
+      "permanent": false
+    },
+    {
+      "source": "/resources.html",
+      "destination": "/resources",
+      "permanent": false
+    },
+    {
+      "source": "/results.html",
+      "destination": "/results",
+      "permanent": false
+    },
+    {
+      "source": "/stories.html",
+      "destination": "/stories",
+      "permanent": false
+    },
+    {
+      "source": "/fund-boi-debt.html",
+      "destination": "/opportunities/boi-debt-fund",
+      "permanent": false
+    },
+    {
+      "source": "/fund-isdb-debt.html",
+      "destination": "/opportunities/isdb-debt-fund",
+      "permanent": false
+    },
+    {
+      "source": "/fund-founders-lab.html",
+      "destination": "/opportunities/founders-lab",
+      "permanent": false
+    },
+    {
+      "source": "/programme-skills-to-jobs.html",
+      "destination": "/programmes/skills-to-jobs",
+      "permanent": false
+    },
+    {
+      "source": "/programme-growth-lab.html",
+      "destination": "/programmes/growth-lab",
+      "permanent": false
+    },
+    {
+      "source": "/programme-ice-centres.html",
+      "destination": "/programmes/ice-centres",
+      "permanent": false
+    },
+    {
+      "source": "/programme-hackathons.html",
+      "destination": "/programmes/hackathons",
+      "permanent": false
+    },
+    {
+      "source": "/programme-support-for-hubs.html",
+      "destination": "/programmes/support-for-hubs",
+      "permanent": false
+    },
+    {
+      "source": "/programme-dice-funds.html",
+      "destination": "/programmes/dice-funds",
+      "permanent": false
+    },
+    {
+      "source": "/story-:slug(.*).html",
+      "destination": "/stories/:slug",
+      "permanent": false
+    },
+    {
+      "source": "/news-:id(.*).html",
+      "destination": "/news/:id",
+      "permanent": false
+    },
+    {
+      "source": "/funding.html",
+      "destination": "/opportunities",
+      "permanent": false
+    },
+    {
+      "source": "/handoff.html",
+      "destination": "https://idice.boi.ng/",
+      "permanent": false
     }
   ]
 }
